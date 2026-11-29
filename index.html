@@ -18,6 +18,7 @@
     --red: #ff3355;
     --gold: #f5c542;
     --cyan: #34d6d6;
+    --orange: #ff944d;
     --text: #a0b0c8;
     --text-bright: #d6efc1;
     --text-dim: #6a7a90;
@@ -279,6 +280,31 @@
     width: auto;
   }
 
+  .discord-btn {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    font-family: inherit;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    text-transform: lowercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    z-index: 2;
+  }
+
+  .discord-btn:hover,
+  .discord-btn:focus-visible {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    outline: none;
+  }
+
+  .discord-btn[data-hidden="true"] { display: none; }
+
   .eye-btn:hover,
   .eye-btn:focus-visible {
     opacity: 0.85;
@@ -396,6 +422,7 @@
   .tag-internal { color: var(--green); }
   .tag-external { color: var(--cyan); }
   .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
 
   .card-title {
     color: var(--text-bright);
@@ -575,6 +602,15 @@
 
     <div class="footer">
       provided by n0ne
+      <!-- Placeholder: data-hidden="true" hides the button, "false" shows it. Replace the href with the real invite. -->
+      <a
+        class="discord-btn"
+        id="discordBtn"
+        href="https://discord.gg/jHu2KURh3"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-hidden="true"
+      >join the discussion</a>
       <button
         type="button"
         class="eye-btn"
@@ -624,15 +660,15 @@ const CORE_MODULES = [
     external: false
   },
   {
-    id: "mandy-guide",
-    badge: "Mandyhub Guide",
-    badgeClass: "tag-future",
-    badge2: "wait for more progress",
-    badge2Class: "tag-external",
-    glowClass: "is-gold",
-    title: "Mandy Run & Shader Guide",
-    description: "Build, pre-warm shaders, and launch via Mandyhub, plus tips for managing repos and app.ron.",
-    href: "./mandy_run_guide.html",
+    id: "victory-guide",
+    badge: "VIctory-NVIDIA",
+    badgeClass: "tag-internal",
+    badge2: "Drop-in victory.exe",
+    badge2Class: "tag-orange",
+    glowFollowsTracker: true,
+    title: "VIctory-NVIDIA Build & Run Guide",
+    description: "Drop-in setup for the VIctory-NVIDIA release, shader warm-up, F1 menu & F3 stats, plus optional build from source.",
+    href: "./build_guide.html",
     external: false
   }
 ];
@@ -648,8 +684,12 @@ let gatewayAttemptCount = 0;
 
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "mandy-guide";
-  const glowHtml = hasGlowBox ? `<span class="glow-box${item.glowClass ? " " + item.glowClass : ""}" aria-hidden="true"></span>` : "";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "victory-guide";
+  // n0ne's tracker (data-finished on #other-tracker-widget) decides the colour for cards that follow it
+  const trackerEl = document.getElementById("other-tracker-widget");
+  const trackerFinished = !!trackerEl && trackerEl.dataset.finished === "true";
+  const glowClass = item.glowFollowsTracker ? (trackerFinished ? "" : "is-gold") : (item.glowClass || "");
+  const glowHtml = hasGlowBox ? `<span class="glow-box${glowClass ? " " + glowClass : ""}" aria-hidden="true"></span>` : "";
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";
   return `
     <a class="module-btn-card" href="${item.href}"${targetAttrs} data-link-id="${item.id}">

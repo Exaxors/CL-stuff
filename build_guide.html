@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's CYBERLEEK · VIctory-NVIDIA Build &amp; Run Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --purple: #b388ff;
+    --orange: #ff944d;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    padding: 0.75rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.04) 4px, rgba(0,0,0,0.04) 8px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    max-width: 1160px;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.95rem 1.15rem;
+    box-shadow: 0 0 40px rgba(0, 100, 236, 0.08);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(0, 100, 236, 0.25);
+  }
+
+  .header .sub {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.45rem;
+  }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .tag-internal { color: var(--green); }
+  .tag-external { color: var(--cyan); }
+  .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
+
+  .glow-box {
+    width: 8px; height: 8px;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+    animation: pwBlink 2.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pwBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+  .section-label {
+    font-size: 0.66rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 3px;
+    margin-bottom: 0.65rem;
+    margin-top: 1rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .collapsible-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .collapsible-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .collapsible-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .collapsible-body {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .collapsible-body.hidden { display: none; }
+
+  .box-cyan { border-color: var(--cyan); }
+  .box-cyan .collapsible-title { color: var(--cyan); }
+  .box-gold { border-color: var(--gold); }
+  .box-gold .collapsible-title { color: var(--gold); }
+  .box-blue { border-color: var(--neon); }
+  .box-blue .collapsible-title { color: var(--text-bright); }
+
+  .info-list {
+    padding-left: 1.15rem;
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .info-list li + li { margin-top: 0.35rem; }
+  .info-list strong { color: var(--text-bright); }
+
+  .panel-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 0.55rem;
+  }
+
+  .step-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border: 1px solid var(--neon);
+    background: var(--card);
+    color: var(--cyan);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .panel-title { color: var(--text-bright); font-size: 0.9rem; font-weight: 700; }
+  .panel-desc { color: var(--text-dim); font-size: 0.72rem; margin-top: 2px; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+  .btn.active { border-color: var(--green); color: var(--text-bright); background: rgba(96, 195, 58, 0.18); }
+  .btn.btn-repo { border-color: var(--orange); color: var(--orange); }
+  .btn.accent { color: var(--cyan); border-color: rgba(52, 214, 214, 0.45); }
+
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-top: 0.45rem;
+    overflow: hidden;
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0.35rem 0.65rem;
+    background: var(--card);
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  pre.code-pre {
+    padding: 0.68rem 0.78rem;
+    font-family: inherit;
+    font-size: 0.76rem;
+    color: var(--text-bright);
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  .path-copy-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    font-size: 0.72rem;
+  }
+
+  .verify-box {
+    margin-top: 0.5rem;
+    padding: 0.48rem 0.7rem;
+    background: var(--card);
+    border-left: 3px solid var(--green);
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+  .verify-box strong { color: var(--green); }
+
+  .note-box {
+    margin-top: 0.5rem;
+    padding: 0.48rem 0.7rem;
+    background: var(--card);
+    border-left: 3px solid var(--gold);
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+  .note-box strong { color: var(--gold); }
+
+  code { color: var(--cyan); font-family: inherit; }
+  a.inline-link { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed var(--cyan); }
+  a.inline-link:hover { color: var(--text-bright); border-bottom-color: var(--text-bright); }
+  .c-cmd { color: var(--cyan); font-weight: 700; }
+  .c-val { color: var(--green); }
+  .c-cmt { color: var(--text-dim); }
+
+  .toast {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--text-bright);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .footer {
+    text-align: center;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    margin-top: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.55rem;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { padding: 0.7rem 0.75rem; }
+    .header h1 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>CYBERLEEK · VICTORY-NVIDIA GUIDE</h1>
+        <div class="sub">BUILD &amp; RUN · TRUSTNO1-CODER/VICTORY-NVIDIA · WINDOWS 10/11 · RYZEN 9 5900X + RTX 3060 12GB</div>
+        <div class="badge-row">
+          <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>VIctory-NVIDIA</span>
+          <span class="card-tag tag-orange">Drop-in victory.exe</span>
+          <span class="card-tag tag-external">F1 Menu · F3 HUD</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <a href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ VICTORY-NVIDIA RELEASES ↗</a>
+        <a href="./index.html" class="btn accent">← HUB</a>
+      </div>
+    </header>
+
+    <section class="collapsible-box box-cyan">
+      <div class="collapsible-head">
+        <div class="collapsible-title">◈ MY RIG &amp; EXPERIENCE REPORT</div>
+        <button type="button" class="btn toggle-box-btn" data-target="rig-report-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="rig-report-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA.</li>
+          <li><strong>Current Update:</strong> Currently the <code>ReVIctory</code> fork doesn't run well for me, so I swapped back to the newest <code>VIctory-NVIDIA</code> release and am currently warming shaders—which will also take around an hour—and will update with more details as I test further. Earlier runs on this setup hit stuttery ~25fps with frame gen or low single-digit FPS depending on build/settings, still far from smooth/playable.</li>
+          <li><strong>Runtime &amp; Save Storage:</strong> Default data/logs/caches live under <code>%LOCALAPPDATA%\victory</code> (and crash logs under <code>%LOCALAPPDATA%\VIctory\data\7952987A</code> unless <code>VICTORY_HOME</code> / <code>VICTORY_DATA_DIR</code> / <code>VICTORY_CACHE_DIR</code> is set).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-gold">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ HEADS-UP BEFORE RUNNING</div>
+        <button type="button" class="btn toggle-box-btn" data-target="headsup-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="headsup-body" class="collapsible-body">
+        <ul class="info-list">
+          <li>You need your own legally dumped Xbox game files (😉) with <code>game_scarlett_master.exe</code> inside; if the game executable ended up placed elsewhere for some reason, locate that folder first and put <code>victory.exe</code> right beside it.</li>
+          <li>Grab the latest <code>victory.exe</code> from <a href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" target="_blank" rel="noopener noreferrer" class="inline-link">VIctory-NVIDIA Releases</a>—or, if you don't trust prebuilt binaries and have the know-how, build it yourself and place your self-built <code>victory.exe</code> in the game folder.</li>
+          <li>RTX 20/30 cards lack native NVIDIA DLSS frame generation (RTX 40+ for DLSS FG); FSR 3 frame generation (up to 2x) or community mods like MFG Unlocker are used on RTX 20/30 cards, and closing heavy apps/browsers helps free RAM/VRAM.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-label">Easy Drop-In Steps (Release Binary)</div>
+
+    <!-- STEP 1 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">1</span>
+          <div>
+            <div class="panel-title">Prepare Your Game Files &amp; Find game_scarlett_master.exe</div>
+            <div class="panel-desc">Est. time: ~1–2 min · Bring your own legally dumped Xbox files and locate the folder holding the game <code>.exe</code>.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-external">Game Dump</span>
+      </div>
+      <p class="panel-desc" style="color: var(--text);">
+        Use your own legally dumped Xbox files (😉) and check the folder containing <code>game_scarlett_master.exe</code> (if it got placed elsewhere for some reason, find that exact folder first).
+      </p>
+      <div class="verify-box">
+        <strong>Check:</strong> You can see <code>game_scarlett_master.exe</code> inside your game folder.
+      </div>
+    </article>
+
+    <!-- STEP 2 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">2</span>
+          <div>
+            <div class="panel-title">Grab Latest victory.exe (or Self-Build) &amp; Place in Game Folder</div>
+            <div class="panel-desc">Est. time: ~1 min download · Drop <code>victory.exe</code> next to <code>game_scarlett_master.exe</code> (or build yourself and copy <code>victory.exe</code> there).</div>
+          </div>
+        </div>
+        <span class="card-tag tag-orange">victory.exe</span>
+      </div>
+      <p class="panel-desc" style="color: var(--text);">
+        Download <code>victory.exe</code> from <a href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" target="_blank" rel="noopener noreferrer" class="inline-link">trustno1-coder/VIctory-NVIDIA/releases</a> and put it inside the same folder as <code>game_scarlett_master.exe</code>. If you don't trust prebuilt binaries and have the know-how, build it from source instead and put your self-built <code>victory.exe</code> in the game folder.
+      </p>
+      <div class="verify-box">
+        <strong>Check:</strong> Both <code>victory.exe</code> and <code>game_scarlett_master.exe</code> sit in the same folder.
+      </div>
+    </article>
+
+    <!-- STEP 3 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">3</span>
+          <div>
+            <div class="panel-title">Start victory.exe &amp; Warm Shaders</div>
+            <div class="panel-desc">Est. time: up to ~1 hour on first shader build/warm · Double-click <code>victory.exe</code> (or run via PowerShell).</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">~1 hr Shader Warm</span>
+      </div>
+      <div class="code-block">
+        <div class="code-head">
+          <span>POWERSHELL · ALTERNATIVE LAUNCH IN GAME FOLDER</span>
+          <button type="button" class="btn copy-btn" data-target="cmd-exe-start">COPY</button>
+        </div>
+        <pre id="cmd-exe-start" class="code-pre"><span class="c-cmd">.\victory.exe</span></pre>
+      </div>
+      <div class="note-box">
+        <strong>First-start prompts &amp; shader warming:</strong> Windows SmartScreen may show "More info" → "Run anyway" on an unsigned binary. First start may prompt once about downloading NVIDIA's DLSS/FG files (~70 MB) or Windows 10's D3D12 Agility SDK (~22 MB), and translating/building shaders on a fresh version can take around an hour (a warm mark is saved under <code>%LOCALAPPDATA%\victory\warmed</code> once done).
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> <code>victory.exe</code> starts without SmartScreen or missing-DLL blocks and begins shader translation/warming.
+      </div>
+    </article>
+
+    <!-- STEP 4 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">4</span>
+          <div>
+            <div class="panel-title">Open Settings With F1 (and Stats With F3)</div>
+            <div class="panel-desc">Est. time: ~10 sec in-game · Press <code>F1</code> for the settings menu and <code>F3</code> for the stats panel.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">F1 Menu</span>
+      </div>
+      <p class="panel-desc" style="color: var(--text);">
+        Once in-game, press <strong>F1</strong> to open the settings menu (arrow keys to navigate/change, <code>Enter</code> to select—adjust upscaling, frame generation, frame rate cap, controls, and other options). Press <strong>F3</strong> anytime to toggle the stats panel.
+      </p>
+      <div class="verify-box">
+        <strong>Check:</strong> Pressing <strong>F1</strong> opens the settings menu and <strong>F3</strong> toggles the stats readout.
+      </div>
+    </article>
+
+    <section class="collapsible-box box-blue" style="margin-top: 1rem;">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚙ OPTIONAL: BUILD FROM SOURCE &amp; SCRIPT LAUNCHER</div>
+        <button type="button" class="btn toggle-box-btn" data-target="optional-source-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
+      </div>
+      <div id="optional-source-body" class="collapsible-body hidden">
+        <p class="panel-desc" style="color: var(--text); margin-bottom: 0.45rem;">
+          Est. time: a few minutes first build · Requires Rust + Visual Studio Build Tools ("Desktop development with C++").
+        </p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>POWERSHELL · CLONE, GET DLSS &amp; LAUNCH SCRIPT</span>
+            <button type="button" class="btn copy-btn" data-target="cmd-source-run">COPY</button>
+          </div>
+          <pre id="cmd-source-run" class="code-pre"><span class="c-cmd">git clone</span> <span class="c-val">https://github.com/trustno1-coder/VIctory-NVIDIA</span>
+<span class="c-cmd">cd</span> <span class="c-val">VIctory-NVIDIA</span>
+<span class="c-cmd">.\Get-NVIDIA-DLSS.cmd</span>
+<span class="c-cmd">powershell</span> -ExecutionPolicy Bypass -File scripts\play-nvidia.ps1 -Exe <span class="c-val">'D:\Games\MyDump\game_scarlett_master.exe'</span></pre>
+        </div>
+        <div class="verify-box">
+          <strong>Check:</strong> The script builds the layer and launches <code>game_scarlett_master.exe</code> with your chosen options (such as <code>-Preload</code>, <code>-FrameGen</code>, or <code>-Dlss</code>).
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">Game Saves (Optional)</div>
+    <section class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">S</span>
+          <div>
+            <div class="panel-title">Community / Personal Save Pack (Spoiler Warning)</div>
+            <div class="panel-desc">Download from <a href="https://gofile.io/d/JYAtKWRT" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/JYAtKWRT</a> after starting the game once so save folders are created.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Spoilers Possible</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>What is in the pack:</strong> Includes a save right after reaching the save option (with full folder substructure included so you can skip the prison prologue), plus three saves from Whiplash's team—one at the same point, one at the boat scene for testing water, and one around ~70% completion (skip if you want to avoid spoilers).</li>
+        <li><strong>Where to place saves:</strong> Start the game once first so the folders exist, then drop them into the path below (for the two Chapter 1 saves, dig a bit deeper into the folders).</li>
+      </ul>
+      <div class="path-copy-bar">
+        <code id="save-dest-path">%USERPROFILE%\AppData\Local\revictory\data\7952987A</code>
+        <button type="button" class="btn copy-btn" data-target="save-dest-path">COPY PATH</button>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> Save files sit inside <code>%USERPROFILE%\AppData\Local\revictory\data\7952987A</code> (with matching subfolders) and appear in-game.
+      </div>
+    </section>
+
+    <div class="footer">provided by n0ne · r9 5900x + rtx 3060 12gb · <a href="https://github.com/trustno1-coder/VIctory-NVIDIA/releases" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/trustno1-coder/VIctory-NVIDIA/releases</a></div>
+    <div class="footer-links">
+      <a href="./mandy_run_guide.html" class="btn">◈ OLD MANDYHUB GUIDE →</a>
+    </div>
+  </div>
+
+  <div id="copy-toast" class="toast">✓ Copied to clipboard</div>
+
+  <script>
+    function copyText(text, btnEl) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = 'COPIED!';
+          btnEl.classList.add('active');
+          setTimeout(() => {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('active');
+          }, 1400);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-target'));
+          if (target) copyText(target.innerText.trim(), btn);
+        });
+      });
+
+      document.querySelectorAll('.toggle-box-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById(btn.getAttribute('data-target'));
+          if (!body) return;
+          const isHidden = body.classList.toggle('hidden');
+          const openLabel = btn.getAttribute('data-open-label') || 'Collapse';
+          const closedLabel = btn.getAttribute('data-closed-label') || 'Extend';
+          btn.textContent = isHidden ? closedLabel : openLabel;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

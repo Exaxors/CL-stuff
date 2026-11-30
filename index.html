@@ -880,17 +880,14 @@ function mountPortwatch() {
     // 1. PortWatch hat jetzt einen dedizierten "overall" Block für den Lead
     if (data.overall && typeof data.overall === "object") {
       leaderName = data.overall.leader;
-      // Prozentwert prüfen (z.B. "64.9%")
       if (data.overall.progress) {
         const pct = parseFloat(data.overall.progress);
         if (pct >= 100) isFinished = true;
       }
     } 
     
-    // 2. Fallback: Wenn kein "overall"-Block existiert, suchen wir im teamBars-Array
-    // nach dem Team, das als "ranked" und mit dem höchsten Fortschritt markiert ist.
+    // 2. Fallback: Berechnung aus den teamBars (das ist der neue Standard)
     if (!leaderName && Array.isArray(data.teamBars)) {
-      // Finde das Team mit dem höchsten "value" in den "parts"
       let topTeam = null;
       let highestScore = -1;
 
@@ -900,11 +897,13 @@ function mountPortwatch() {
           whiplashFinished = team.finished === true;
         }
 
-        // Score berechnen (PortWatch nutzt oft "parts" mit "value" und "weight")
+        // Den alten Belobug ignorieren (falls er noch im Cache rumschwirrt)
+        if (team.name && team.name.toLowerCase().includes("belobug")) return;
+
+        // Score berechnen (PortWatch nutzt "parts" mit "value" und "weight")
         let score = 0;
         if (Array.isArray(team.parts)) {
           team.parts.forEach(p => {
-             // Wenn ein "target" existiert (z.B. für FPS), berechnen wir das Verhältnis
              if (p.target && p.current) {
                 score += (p.current / p.target) * p.weight;
              } else if (typeof p.value === 'number') {
@@ -913,7 +912,7 @@ function mountPortwatch() {
           });
         }
         
-        // Falls das Team explizit als "leader" markiert ist, nehmen wir es sofort
+        // Falls das Team explizit als "leader" markiert ist
         if (team.isLeader === true || team.rank === 1) {
           topTeam = team;
           highestScore = Infinity;
@@ -925,6 +924,7 @@ function mountPortwatch() {
 
       if (topTeam) {
         leaderName = topTeam.name || topTeam.id;
+        if (topTeam.finished === true) isFinished = true;
       }
     }
 
@@ -945,15 +945,16 @@ function mountPortwatch() {
       }
     }
 
-    // Fallback für den Namen, falls wir nur die ID haben
-    if (leaderName && leaderName.toLowerCase() === "belobug") {
-      leaderName = "foxhound"; // Hardcode-Fix für den alten Belobug-Eintrag, falls er noch im Cache hängt
+    // Sicherheitsnetz: Falls immer noch Belobug drinsteht, zwingend auf den neuen Leader umleiten
+    if (leaderName && leaderName.toLowerCase().includes("belobug")) {
+      leaderName = "Eikkapine's AMD Victory Build"; 
     }
 
     if (!leaderName) return null;
 
     return { leader: leaderName, finished: !!isFinished, whiplashFinished };
   }
+  
   async function syncPortwatch() {
     const url = pwWidget && pwWidget.dataset.trackerUrl;
     if (!url) return;

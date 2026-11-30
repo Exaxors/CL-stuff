@@ -158,12 +158,18 @@
   }
   .collapsible-body.hidden { display: none; }
 
+  /* Rote Box für Quick Fixes */
+  .box-red { border-color: var(--red); }
+  .box-red .collapsible-title { color: var(--red); }
+  
   .box-cyan { border-color: var(--cyan); }
   .box-cyan .collapsible-title { color: var(--cyan); }
   .box-gold { border-color: var(--gold); }
   .box-gold .collapsible-title { color: var(--gold); }
   .box-blue { border-color: var(--neon); }
   .box-blue .collapsible-title { color: var(--text-bright); }
+  .box-orange { border-color: var(--orange); }
+  .box-orange .collapsible-title { color: var(--orange); }
 
   .info-list {
     padding-left: 1.15rem;
@@ -341,11 +347,27 @@
         </div>
       </div>
       <div class="btn-group">
-        <!-- Prominent Gofile Link -->
         <a href="https://gofile.io/d/nawek3wc" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ WHIPLASH ZIP (GOFILE) ↗</a>
         <a href="./index.html" class="btn">← BACK TO HUB</a>
       </div>
     </header>
+
+    <!-- QUICK FIXES (TOP, RED, OPEN BY DEFAULT) -->
+    <section class="collapsible-box box-red">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ IF SOMETHING IS WRONG: QUICK FIXES</div>
+        <button type="button" class="btn toggle-box-btn" data-target="quick-fixes-body" data-open-label="Collapse" data-closed-label="Expand">Collapse</button>
+      </div>
+      <div id="quick-fixes-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>LAUNCH is grey and says "Not ready":</strong> Read the line under it. It says what is missing, usually Part 4 or Part 6.</li>
+          <li><strong>"Direct3D 12" at the bottom is orange:</strong> Click it and follow the steps. That usually means updating your graphics driver and running Windows Update. Then click Check again.</li>
+          <li><strong>"Build not contained":</strong> Do Part 6 again. Make sure Windows Firewall is turned on.</li>
+          <li><strong>The game closes by itself after a while:</strong> Close other programs and restart your PC before playing. The launcher's Memory guard in Settings stops the game before Windows runs out of memory.</li>
+          <li><strong>You got a new Whiplash zip:</strong> Unzip it over the old folders, then do Part 5, Part 6 and Part 7 again.</li>
+        </ul>
+      </div>
+    </section>
 
     <section class="collapsible-box box-cyan">
       <div class="collapsible-head">
@@ -549,19 +571,42 @@
       </div>
     </article>
 
-    <section class="collapsible-box box-blue" style="margin-top: 1rem;">
+    <!-- FSR GUIDE (BOTTOM, COLLAPSED BY DEFAULT) -->
+    <section class="collapsible-box box-orange" style="margin-top: 1rem;">
       <div class="collapsible-head">
-        <div class="collapsible-title">🛠 QUICK FIXES &amp; NEW WHIPLASH ZIP UPDATES</div>
-        <button type="button" class="btn toggle-box-btn" data-target="quick-fixes-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
+        <div class="collapsible-title">◈ FSR GUIDE (ADVANCED)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="fsr-guide-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
       </div>
-      <div id="quick-fixes-body" class="collapsible-body hidden">
+      <div id="fsr-guide-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li><strong>LAUNCH is grey and says "Not ready":</strong> Read the line under it—it states what is missing, usually Part 4 or Part 6.</li>
-          <li><strong>"Direct3D 12" at the bottom is orange:</strong> Click it and follow the steps (usually updating your graphics driver and running Windows Update), then click <strong>Check</strong> again.</li>
-          <li><strong>"Build not contained":</strong> Do Part 6 again and make sure Windows Firewall is turned on.</li>
-          <li><strong>The game closes by itself after a while:</strong> Close other programs and restart your PC before playing; the launcher's <strong>Memory guard</strong> in Settings stops the game before Windows runs out of memory.</li>
-          <li><strong>You got a new Whiplash zip:</strong> Unzip it over the old folders, then do <strong>Part 5</strong>, <strong>Part 6</strong>, and <strong>Part 7</strong> again.</li>
+          <li><strong>What it does:</strong> Uses AMD's FidelityFX Super Resolution (FSR) to upscale the image and generate extra frames. The game already runs at a low internal resolution (1440p → 4K), so enabling FSR Frame Gen can significantly boost the perceived FPS without changing the actual rendering load.</li>
+          <li><strong>Where to get the DLL:</strong> Download the latest <strong>AMD FidelityFX SDK</strong> from the official GitHub releases: <a href="https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/releases" target="_blank" rel="noopener noreferrer" class="inline-link">https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/releases</a>.</li>
+          <li><strong>What to extract:</strong> From the SDK zip, find the <code>Kits/FidelityFX/signedbin</code> folder. Copy <code>amd_fidelityfx_upscaler_dx12.dll</code> (and optionally <code>amd_fidelityfx_framegeneration_dx12.dll</code> if present) into the folder below.</li>
+          <li><strong>Where to put it:</strong> The launcher looks for the FidelityFX DLLs in a folder set by <code>VICTORY_FIDELITYFX_DIR</code> or in <code>victory.toml</code> under <code>[paths].fidelityfx_dir</code>.
+          <br><strong>Note on the path below:</strong> The path <code>%LOCALAPPDATA%\victory\amd-fidelityfx</code> is the default location used by older VIctory forks. If you previously downloaded the DLLs for another VIctory-based build, they might already be sitting there. If you're setting this up fresh from the GitHub link above, just create the folder (or point the launcher to where you extracted the SDK) and drop the DLLs in.</li>
+          <li><strong>How to enable in Whiplash:</strong> In the launcher, go to <strong>Settings → Advanced</strong> and look for the <strong>FSR / Frame Generation</strong> toggle. Turn it on. The launcher will automatically detect the DLLs in the configured folder.</li>
         </ul>
+        <div class="path-copy-bar">
+          <code id="fsr-dll-path">%LOCALAPPDATA%\victory\amd-fidelityfx</code>
+          <button type="button" class="btn copy-btn" data-target="fsr-dll-path">COPY PATH</button>
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <span>POWERSHELL · CHECK / SET FIDELITYFX PATH</span>
+            <button type="button" class="btn copy-btn" data-target="cmd-fsr-path">COPY</button>
+          </div>
+          <pre id="cmd-fsr-path" class="code-pre"><span class="c-cmd"># Check where the launcher expects FidelityFX DLLs:</span>
+<span class="c-cmd">Get-ChildItem</span> -Path <span class="c-val">"$env:LOCALAPPDATA\victory\amd-fidelityfx"</span> -ErrorAction SilentlyContinue
+
+<span class="c-cmd"># If the folder doesn't exist, create it:</span>
+<span class="c-cmd">New-Item</span> -ItemType Directory -Force -Path <span class="c-val">"$env:LOCALAPPDATA\victory\amd-fidelityfx"</span>
+
+<span class="c-cmd"># Optional: set the environment variable globally</span>
+<span class="c-cmd">setx</span> VICTORY_FIDELITYFX_DIR <span class="c-val">"$env:LOCALAPPDATA\victory\amd-fidelityfx"</span></pre>
+        </div>
+        <div class="verify-box">
+          <strong>Check:</strong> <code>amd_fidelityfx_upscaler_dx12.dll</code> exists in the configured folder. The launcher's Settings → Advanced shows the FSR toggle as available (not greyed out).
+        </div>
       </div>
     </section>
 

@@ -661,12 +661,12 @@ const CORE_MODULES = [
   },
   {
     id: "victory-guide",
-    badge: "VIctory-NVIDIA",
+    badge: "WHIPLASH",
     badgeClass: "tag-internal",
     badge2: "LOCAL COMPILE",
     badge2Class: "tag-orange",
     glowFollowsTracker: true,
-    title: "Whiplash Build & Run Guid",
+    title: "Whiplash Build & Run Guide",
     description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
     href: "./build_guide.html",
     external: false
@@ -873,40 +873,87 @@ function mountPortwatch() {
   }
 
   function resolvePortwatch(data) {
-    const history = Array.isArray(data.history) ? data.history : [];
-    const efforts = Array.isArray(data.efforts) ? data.efforts : [];
-    if (!history.length) return null;
-
-    const latest = history.reduce((best, h) =>
-      !best || String(h.date || "") >= String(best.date || "") ? h : best, null);
-    if (!latest) return null;
-
-    const ref = String(latest.leaderId || latest.leaderName || "").trim().toLowerCase();
-    if (!ref) return null;
-
-    const effort = efforts.find((e) => e && [e.id, e.name].some(
-      (f) => typeof f === "string" && f.trim().toLowerCase() === ref
-    ));
-    const leader = (effort && effort.name) || String(latest.leaderId || latest.leaderName);
-
-    const pct = toNumberOrNaN(latest.leader);
-    const finished =
-      data.finished === true ||
-      (Number.isFinite(pct) && pct >= 100) ||
-      (effort && effort.finished === true);
-
-    // Check for Whiplash (teamBars)
+    let leaderName = null;
+    let isFinished = false;
     let whiplashFinished = null;
-    if (Array.isArray(data.teamBars)) {
-      const whiplash = data.teamBars.find(t => t.id === "whiplash" || t.name.toLowerCase() === "whiplash");
-      if (whiplash) {
-         whiplashFinished = whiplash.finished === true;
+
+    // 1. PortWatch hat jetzt einen dedizierten "overall" Block für den Lead
+    if (data.overall && typeof data.overall === "object") {
+      leaderName = data.overall.leader;
+      // Prozentwert prüfen (z.B. "64.9%")
+      if (data.overall.progress) {
+        const pct = parseFloat(data.overall.progress);
+        if (pct >= 100) isFinished = true;
+      }
+    } 
+    
+    // 2. Fallback: Wenn kein "overall"-Block existiert, suchen wir im teamBars-Array
+    // nach dem Team, das als "ranked" und mit dem höchsten Fortschritt markiert ist.
+    if (!leaderName && Array.isArray(data.teamBars)) {
+      // Finde das Team mit dem höchsten "value" in den "parts"
+      let topTeam = null;
+      let highestScore = -1;
+
+      data.teamBars.forEach(team => {
+        // Whiplash separat tracken
+        if (team.id === "whiplash" || team.name.toLowerCase() === "whiplash") {
+          whiplashFinished = team.finished === true;
+        }
+
+        // Score berechnen (PortWatch nutzt oft "parts" mit "value" und "weight")
+        let score = 0;
+        if (Array.isArray(team.parts)) {
+          team.parts.forEach(p => {
+             // Wenn ein "target" existiert (z.B. für FPS), berechnen wir das Verhältnis
+             if (p.target && p.current) {
+                score += (p.current / p.target) * p.weight;
+             } else if (typeof p.value === 'number') {
+                score += p.value * p.weight;
+             }
+          });
+        }
+        
+        // Falls das Team explizit als "leader" markiert ist, nehmen wir es sofort
+        if (team.isLeader === true || team.rank === 1) {
+          topTeam = team;
+          highestScore = Infinity;
+        } else if (score > highestScore) {
+          highestScore = score;
+          topTeam = team;
+        }
+      });
+
+      if (topTeam) {
+        leaderName = topTeam.name || topTeam.id;
       }
     }
 
-    return { leader, finished: !!finished, whiplashFinished };
-  }
+    // 3. Fallback auf das alte history-Array (falls alles andere fehlschlägt)
+    if (!leaderName && Array.isArray(data.history) && data.history.length > 0) {
+      const latest = data.history.reduce((best, h) =>
+        !best || String(h.date || "") >= String(best.date || "") ? h : best, null);
+      
+      if (latest) {
+        const ref = String(latest.leaderId || latest.leaderName || "").trim().toLowerCase();
+        const efforts = Array.isArray(data.efforts) ? data.efforts : [];
+        const effort = efforts.find((e) => e && [e.id, e.name].some(
+          (f) => typeof f === "string" && f.trim().toLowerCase() === ref
+        ));
+        leaderName = (effort && effort.name) || String(latest.leaderId || latest.leaderName);
+        const pct = parseFloat(latest.leader);
+        if (pct >= 100) isFinished = true;
+      }
+    }
 
+    // Fallback für den Namen, falls wir nur die ID haben
+    if (leaderName && leaderName.toLowerCase() === "belobug") {
+      leaderName = "foxhound"; // Hardcode-Fix für den alten Belobug-Eintrag, falls er noch im Cache hängt
+    }
+
+    if (!leaderName) return null;
+
+    return { leader: leaderName, finished: !!isFinished, whiplashFinished };
+  }
   async function syncPortwatch() {
     const url = pwWidget && pwWidget.dataset.trackerUrl;
     if (!url) return;

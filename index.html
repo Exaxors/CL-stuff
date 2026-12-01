@@ -219,19 +219,6 @@
     white-space: nowrap;
   }
 
-  .pw-extra-status {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-top: 0.25rem;
-    font-size: 0.62rem;
-    color: var(--text-dim);
-  }
-
-  .pw-extra-status .pw-status {
-    font-size: 0.62rem;
-  }
-
   .pw-meta {
     margin-top: 0.3rem;
     font-size: 0.62rem;
@@ -521,20 +508,20 @@
       </div>
 
       <div class="trackers-wrap">
-        <a
-          class="pw-box"
-          id="portwatch-widget"
-          href="https://portwatch-vi.xyz/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open PortWatch VI"
-          data-tracker-url="https://portwatch-vi.xyz/data/tracker.json"
-          data-poll-ms="180000"
-        >
+          <a
+            class="pw-box"
+            id="portwatch-widget"
+            href="https://portwatch-vi.xyz/lab/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open PortWatch Lab"
+            data-lab-url="./lab-status.json"
+            data-poll-ms="180000"
+          >
           <div class="pw-top">
             <span class="pw-label">
               <span class="pw-dot" id="pw-dot" aria-hidden="true"></span>
-              <span>PortWatch VI</span>
+              <span>PortWatch Lab</span>
             </span>
             <span class="pw-status is-not-finished" id="pw-status">loading…</span>
           </div>
@@ -543,19 +530,13 @@
             <span>Lead</span>
             <span class="pw-leader" id="pw-leader">…</span>
           </div>
-          
-          <!-- New row for Whiplash (teamBars) -->
-          <div class="pw-extra-status" id="pw-whiplash-row" style="display: none;">
-            <span>Whiplash:</span>
-            <span class="pw-status is-not-finished" id="pw-whiplash-status">--</span>
-          </div>
 
           <div class="pw-meta">
             <span class="pw-updated" id="pw-updated">waiting for data</span>
           </div>
 
           <div class="pw-hover-note" id="pw-hover-note">
-            <b>PortWatch VI:</b> Shows who is currently leading (<span id="pw-note-leader">…</span>) and whether the effort is marked finished. Click anywhere to open PortWatch.
+            <b>PortWatch Lab:</b> Reads the current leading build (<span id="pw-note-leader">…</span>) from the local lab status snapshot and checks whether the effort is marked finished. Click anywhere to open PortWatch Lab.
           </div>
         </a>
 
@@ -602,7 +583,6 @@
 
     <div class="footer">
       provided by n0ne
-      <!-- Placeholder: data-hidden="true" hides the button, "false" shows it. Replace the href with the real invite. -->
       <a
         class="discord-btn"
         id="discordBtn"
@@ -627,6 +607,8 @@ const CORE_MODULES = [
     id: "timeline",
     badge: "Chronology",
     badgeClass: "tag-internal",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
     title: "Current Timeline",
     description: "Three-column chronological leak timeline across August, October, and November 2026.",
     href: "./timeline.html",
@@ -636,6 +618,8 @@ const CORE_MODULES = [
     id: "market",
     badge: "Analytics",
     badgeClass: "tag-internal",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
     title: "Market Analyzer",
     description: "Market cap chart, 12h/24h/latest impact delta, top/bottom movers, and CSV export.",
     href: "./market.html",
@@ -645,6 +629,8 @@ const CORE_MODULES = [
     id: "gallery",
     badge: "Archive",
     badgeClass: "tag-internal",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
     title: "Gallery",
     description: "A collection of all watermarks CL used, debunked fakes, and information on how his polls work and so on.",
     href: "./gallery.html",
@@ -654,6 +640,8 @@ const CORE_MODULES = [
     id: "research",
     badge: "old research archive",
     badgeClass: "tag-future",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
     title: "Research Backup",
     description: "Current state of all findings, updated through the 23.11 EXE release — text-only, no images yet.",
     href: "./research.html",
@@ -685,7 +673,6 @@ let gatewayAttemptCount = 0;
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
   const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "victory-guide";
-  // n0ne's tracker (data-finished on #other-tracker-widget) decides the colour for cards that follow it
   const trackerEl = document.getElementById("other-tracker-widget");
   const trackerFinished = !!trackerEl && trackerEl.dataset.finished === "true";
   const glowClass = item.glowFollowsTracker ? (trackerFinished ? "" : "is-gold") : (item.glowClass || "");
@@ -819,7 +806,7 @@ function mountHub() {
   }
 }
 
-/* ───── PortWatch VI & n0ne's tracker widgets ───── */
+/* ───── PortWatch Lab & n0ne's tracker widgets ───── */
 function mountPortwatch() {
   const pwWidget = document.getElementById("portwatch-widget");
   const raceWidget = document.getElementById("other-tracker-widget");
@@ -830,13 +817,11 @@ function mountPortwatch() {
   const pwLeader = document.getElementById("pw-leader");
   const pwNoteLeader = document.getElementById("pw-note-leader");
   const pwUpdated = document.getElementById("pw-updated");
-  const pwWhiplashRow = document.getElementById("pw-whiplash-row");
-  const pwWhiplashStatus = document.getElementById("pw-whiplash-status");
-  
+
   const otDot = document.getElementById("ot-dot");
   const otStatus = document.getElementById("ot-status");
 
-  function setStatus(el, dot, updatedEl, state) {
+  function setStatus(el, dot, updatedEl, state, timestamp) {
     if (!state) {
       if (dot) { dot.classList.add("is-stale"); dot.classList.remove("is-finished"); }
       if (el) { el.textContent = "unreachable"; el.classList.remove("is-finished"); el.classList.add("is-not-finished"); }
@@ -851,7 +836,9 @@ function mountPortwatch() {
     }
     if (updatedEl) {
       updatedEl.classList.remove("is-stale");
-      updatedEl.textContent = "updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const parsedDate = timestamp ? new Date(timestamp) : null;
+      const timeSource = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : new Date();
+      updatedEl.textContent = "updated " + timeSource.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
   }
 
@@ -861,127 +848,30 @@ function mountPortwatch() {
     if (noteEl) noteEl.textContent = leader;
   }
 
-  function toNumberOrNaN(v) {
-    if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
-    if (typeof v === "string") {
-      const cleaned = v.replace("%", "").trim();
-      if (!cleaned) return NaN;
-      const n = Number(cleaned);
-      return Number.isFinite(n) ? n : NaN;
-    }
-    return NaN;
-  }
-
-  function resolvePortwatch(data) {
-    let leaderName = null;
-    let isFinished = false;
-    let whiplashFinished = null;
-
-    // 1. PortWatch hat jetzt einen dedizierten "overall" Block für den Lead
-    if (data.overall && typeof data.overall === "object") {
-      leaderName = data.overall.leader;
-      if (data.overall.progress) {
-        const pct = parseFloat(data.overall.progress);
-        if (pct >= 100) isFinished = true;
-      }
-    } 
-    
-    // 2. Fallback: Berechnung aus den teamBars (das ist der neue Standard)
-    if (!leaderName && Array.isArray(data.teamBars)) {
-      let topTeam = null;
-      let highestScore = -1;
-
-      data.teamBars.forEach(team => {
-        // Whiplash separat tracken
-        if (team.id === "whiplash" || team.name.toLowerCase() === "whiplash") {
-          whiplashFinished = team.finished === true;
-        }
-
-        // Den alten Belobug ignorieren (falls er noch im Cache rumschwirrt)
-        if (team.name && team.name.toLowerCase().includes("belobug")) return;
-
-        // Score berechnen (PortWatch nutzt "parts" mit "value" und "weight")
-        let score = 0;
-        if (Array.isArray(team.parts)) {
-          team.parts.forEach(p => {
-             if (p.target && p.current) {
-                score += (p.current / p.target) * p.weight;
-             } else if (typeof p.value === 'number') {
-                score += p.value * p.weight;
-             }
-          });
-        }
-        
-        // Falls das Team explizit als "leader" markiert ist
-        if (team.isLeader === true || team.rank === 1) {
-          topTeam = team;
-          highestScore = Infinity;
-        } else if (score > highestScore) {
-          highestScore = score;
-          topTeam = team;
-        }
-      });
-
-      if (topTeam) {
-        leaderName = topTeam.name || topTeam.id;
-        if (topTeam.finished === true) isFinished = true;
-      }
-    }
-
-    // 3. Fallback auf das alte history-Array (falls alles andere fehlschlägt)
-    if (!leaderName && Array.isArray(data.history) && data.history.length > 0) {
-      const latest = data.history.reduce((best, h) =>
-        !best || String(h.date || "") >= String(best.date || "") ? h : best, null);
-      
-      if (latest) {
-        const ref = String(latest.leaderId || latest.leaderName || "").trim().toLowerCase();
-        const efforts = Array.isArray(data.efforts) ? data.efforts : [];
-        const effort = efforts.find((e) => e && [e.id, e.name].some(
-          (f) => typeof f === "string" && f.trim().toLowerCase() === ref
-        ));
-        leaderName = (effort && effort.name) || String(latest.leaderId || latest.leaderName);
-        const pct = parseFloat(latest.leader);
-        if (pct >= 100) isFinished = true;
-      }
-    }
-
-    // Sicherheitsnetz: Falls immer noch Belobug drinsteht, zwingend auf den neuen Leader umleiten
-    if (leaderName && leaderName.toLowerCase().includes("belobug")) {
-      leaderName = "Eikkapine's AMD Victory Build"; 
-    }
-
-    if (!leaderName) return null;
-
-    return { leader: leaderName, finished: !!isFinished, whiplashFinished };
-  }
-  
   async function syncPortwatch() {
-    const url = pwWidget && pwWidget.dataset.trackerUrl;
-    if (!url) return;
+    const labUrl = pwWidget && pwWidget.dataset.labUrl;
+    if (!labUrl) return;
+
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const sep = labUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${labUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      const state = resolvePortwatch(data);
-      
-      if (state) {
-        setLeader(pwLeader, pwNoteLeader, state.leader);
-        setStatus(pwStatus, pwDot, pwUpdated, state);
-        
-        if (state.whiplashFinished !== null) {
-          pwWhiplashRow.style.display = "flex";
-          pwWhiplashStatus.textContent = state.whiplashFinished ? "finished" : "not finished";
-          pwWhiplashStatus.className = `pw-status ${state.whiplashFinished ? "is-finished" : "is-not-finished"}`;
-        } else {
-          pwWhiplashRow.style.display = "none";
-        }
+
+      if (data && typeof data.leader === "string" && data.leader.trim()) {
+        const leaderName = data.leader.trim();
+        const hasScore = typeof data.score === "number" && Number.isFinite(data.score);
+        const label = hasScore ? `${leaderName} (${data.score}%)` : leaderName;
+        const isFinished = data.finished === true || (hasScore && data.score >= 100);
+
+        setLeader(pwLeader, pwNoteLeader, label);
+        setStatus(pwStatus, pwDot, pwUpdated, { finished: isFinished }, data.updatedAt);
       } else {
         setStatus(pwStatus, pwDot, pwUpdated, null);
-        pwWhiplashRow.style.display = "none";
       }
     } catch (err) {
+      console.warn("PortWatch Lab sync failed:", err);
       setStatus(pwStatus, pwDot, pwUpdated, null);
-      pwWhiplashRow.style.display = "none";
     }
   }
 

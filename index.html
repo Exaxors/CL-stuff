@@ -23,6 +23,7 @@
     --gold: #f5c542;
     --cyan: #34d6d6;
     --orange: #ff944d;
+    --amd-red: #ed1c24;
     --text: #a0b0c8;
     --text-bright: #d6efc1;
     --text-dim: #6a7a90;
@@ -36,8 +37,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 0.75rem;
-    line-height: 1.4;
+    padding: 0.55rem;
+    line-height: 1.35;
     overflow-x: hidden;
   }
 
@@ -62,7 +63,7 @@
     max-width: 1600px;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 0.85rem 1.1rem;
+    padding: 0.65rem 0.95rem;
     box-shadow: 0 0 50px rgba(0, 100, 236, 0.1);
   }
 
@@ -71,26 +72,26 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.65rem;
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.48rem;
   }
 
   .header h1 {
     font-family: 'VT323', monospace;
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 400;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--neon);
     text-shadow: 0 0 10px rgba(0, 100, 236, 0.6);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.12rem;
     line-height: 1;
   }
 
   .header .sub {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     color: var(--text-dim);
     letter-spacing: 1.5px;
     margin-top: 2px;
@@ -99,14 +100,14 @@
   .trackers-wrap {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
     align-items: stretch;
   }
 
   .pw-box {
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.45rem 0.75rem;
+    padding: 0.36rem 0.66rem;
     width: 270px;
     max-width: 100%;
     user-select: none;
@@ -133,9 +134,9 @@
     max-width: calc(100vw - 1.5rem);
     background: var(--card);
     border: 1px solid var(--neon);
-    padding: 0.55rem 0.7rem;
+    padding: 0.5rem 0.65rem;
     font-size: 0.68rem;
-    line-height: 1.5;
+    line-height: 1.45;
     color: var(--text);
     box-shadow: 0 6px 20px rgba(0, 5, 13, 0.9);
     z-index: 200;
@@ -152,14 +153,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.22rem;
   }
 
   .pw-label {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -193,7 +194,7 @@
   }
 
   .pw-status {
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -209,15 +210,15 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    margin-top: 0.25rem;
-    padding-top: 0.25rem;
+    margin-top: 0.18rem;
+    padding-top: 0.2rem;
     border-top: 1px dashed var(--border);
-    font-size: 0.64rem;
+    font-size: 0.63rem;
     color: var(--text-dim);
   }
 
   .pw-leader {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 700;
     color: var(--text-bright);
     text-align: right;
@@ -227,8 +228,8 @@
   }
 
   .pw-meta {
-    margin-top: 0.25rem;
-    font-size: 0.6rem;
+    margin-top: 0.18rem;
+    font-size: 0.59rem;
     color: var(--text-dim);
     letter-spacing: 0.4px;
     display: flex;
@@ -241,12 +242,12 @@
   .footer {
     position: relative;
     text-align: center;
-    font-size: 0.62rem;
+    font-size: 0.61rem;
     color: var(--text-dim);
     letter-spacing: 2px;
     border-top: 1px solid var(--border);
-    padding-top: 0.4rem;
-    margin-top: 0.4rem;
+    padding-top: 0.34rem;
+    margin-top: 0.3rem;
     text-transform: uppercase;
   }
 
@@ -270,7 +271,7 @@
 
   .eye-btn img {
     display: block;
-    height: 1.1rem;
+    height: 1.08rem;
     width: auto;
   }
 
@@ -286,7 +287,7 @@
 
   .footer-btn {
     font-family: inherit;
-    font-size: 0.6rem;
+    font-size: 0.59rem;
     letter-spacing: 1px;
     text-transform: lowercase;
     color: var(--text-dim);
@@ -312,45 +313,45 @@
   }
 
   .section-label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 2.2px;
     text-transform: uppercase;
     color: var(--text-dim);
     border-bottom: 1px dashed var(--border);
-    padding-bottom: 3px;
-    margin-bottom: 0.5rem;
-    margin-top: 0.5rem;
+    padding-bottom: 2px;
+    margin-bottom: 0.4rem;
+    margin-top: 0.4rem;
   }
 
   .core-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.55rem;
-    margin-bottom: 0.75rem;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
   }
 
   .tools-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    margin-bottom: 0.55rem;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
   }
 
   .extra-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 0.55rem;
-    margin-bottom: 0.55rem;
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
   }
 
   .module-btn-card {
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.6rem 0.8rem;
+    padding: 0.48rem 0.68rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.35rem;
+    gap: 0.26rem;
     text-decoration: none;
     color: inherit;
     cursor: pointer;
@@ -370,11 +371,11 @@
   .hub-card {
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.65rem 0.8rem;
+    padding: 0.5rem 0.7rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: 0.34rem;
     transition: border-color 0.15s, background 0.15s;
     min-width: 0;
   }
@@ -388,8 +389,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 0.15rem;
+    gap: 5px;
+    margin-bottom: 0.12rem;
   }
 
   .tag-row .card-tag { margin-bottom: 0; }
@@ -404,7 +405,7 @@
   }
 
   .card-tag {
-    font-size: 0.6rem;
+    font-size: 0.59rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -412,41 +413,42 @@
     padding: 1px 5px;
     border: 1px solid currentColor;
     border-radius: 3px;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.12rem;
   }
 
   .tag-internal { color: var(--green); }
   .tag-external { color: var(--cyan); }
   .tag-future { color: var(--gold); }
   .tag-orange { color: var(--orange); }
+  .tag-amd { color: var(--amd-red); }
 
   .card-title {
     color: var(--text-bright);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.12rem;
   }
 
   .card-desc {
     color: var(--text-dim);
-    font-size: 0.72rem;
-    line-height: 1.4;
+    font-size: 0.71rem;
+    line-height: 1.35;
   }
 
   .card-go {
     color: var(--cyan);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.5px;
-    margin-top: 0.1rem;
+    margin-top: 0.06rem;
   }
 
   .card-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.38rem;
     align-items: center;
-    padding-top: 0.35rem;
+    padding-top: 0.28rem;
     border-top: 1px dashed var(--border);
   }
 
@@ -454,9 +456,9 @@
     background: var(--card);
     color: var(--text-bright);
     border: 1px solid var(--border);
-    padding: 4px 8px;
+    padding: 3.5px 7.5px;
     font-family: inherit;
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     letter-spacing: 0.4px;
     text-decoration: none;
     cursor: pointer;
@@ -478,9 +480,9 @@
   }
 
   .gateway-status {
-    font-size: 0.65rem;
+    font-size: 0.64rem;
     color: var(--gold);
-    margin-top: 0.2rem;
+    margin-top: 0.16rem;
   }
 
   @media (max-width: 1200px) {
@@ -495,14 +497,14 @@
   @media (max-width: 1000px) {
     body {
       display: block;
-      padding: 0.55rem;
+      padding: 0.45rem;
     }
     .wrapper {
       width: 100%;
       min-width: 0;
-      padding: 0.75rem;
+      padding: 0.6rem;
     }
-    .header h1 { font-size: 1.6rem; word-break: break-word; }
+    .header h1 { font-size: 1.58rem; word-break: break-word; }
     .trackers-wrap, .pw-box { width: 100%; }
     .core-grid { grid-template-columns: 1fr; }
   }
@@ -677,25 +679,39 @@ const CORE_MODULES = [
 
 const BUILD_GUIDES = [
   {
-    id: "whiplash-guide",
-    badge: "WHIPLASH",
-    badgeClass: "tag-internal",
-    badge2: "LOCAL COMPILE",
-    badge2Class: "tag-orange",
-    title: "Whiplash Build & Run Guide",
-    description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
-    href: "./build_guide_whiplash.html",
-    external: false
-  },
-  {
     id: "foxhound-guide",
     badge: "FOXHOUND",
     badgeClass: "tag-internal",
     badge2: "NVIDIA DLSS",
     badge2Class: "tag-external",
+    glowClass: "is-gold",
     title: "foxhound Build & Run Guide",
     description: "Ready-made release setup for foxhound (NVIDIA RTX), DLSS & Frame Gen, in-game F1 menu, and quick fixes.",
     href: "./build_guide_foxhound.html",
+    external: false
+  },
+  {
+    id: "revictory-guide",
+    badge: "ReVIctory",
+    badgeClass: "tag-internal",
+    badge2: "AMD RDNA 4",
+    badge2Class: "tag-amd",
+    glowClass: "is-gold",
+    title: "ReVIctory Build & Run Guide",
+    description: "Source build setup for ReVIctory (AMD RX 9070 XT), FSR upscaling, in-game overlay, and troubleshooting.",
+    href: "./build_guide_ReVIctory.html",
+    external: false
+  },
+  {
+    id: "whiplash-guide",
+    badge: "WHIPLASH",
+    badgeClass: "tag-internal",
+    badge2: "LOCAL COMPILE",
+    badge2Class: "tag-orange",
+    glowClass: "is-gold",
+    title: "Whiplash Build & Run Guide",
+    description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
+    href: "./build_guide_whiplash.html",
     external: false
   }
 ];
@@ -711,7 +727,7 @@ let gatewayAttemptCount = 0;
 
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "whiplash-guide" || item.id === "foxhound-guide";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "whiplash-guide" || item.id === "foxhound-guide" || item.id === "revictory-guide";
   const glowClass = item.glowClass || "is-gold"; // Defaults to gold for build guides
   const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";

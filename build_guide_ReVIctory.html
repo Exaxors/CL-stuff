@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's CYBERLEEK · ReVIctory Build &amp; Run Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --purple: #b388ff;
+    --orange: #ff944d;
+    --amd-red: #ed1c24; /* AMD Rot */
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    padding: 0.75rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.04) 4px, rgba(0,0,0,0.04) 8px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    max-width: 1160px;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.95rem 1.15rem;
+    box-shadow: 0 0 40px rgba(0, 100, 236, 0.08);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(0, 100, 236, 0.25);
+  }
+
+  .header .sub {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.45rem;
+  }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .tag-internal { color: var(--green); }
+  .tag-external { color: var(--cyan); }
+  .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
+  .tag-amd { color: var(--amd-red); }
+
+  .glow-box {
+    width: 8px; height: 8px;
+    background: var(--amd-red);
+    box-shadow: 0 0 8px rgba(237, 28, 36, 0.8);
+    animation: pwBlink 2.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pwBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+  .section-label {
+    font-size: 0.66rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 3px;
+    margin-bottom: 0.65rem;
+    margin-top: 1rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .collapsible-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .collapsible-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .collapsible-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .collapsible-body {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .collapsible-body.hidden { display: none; }
+
+  .box-red { border-color: var(--red); }
+  .box-red .collapsible-title { color: var(--red); }
+  .box-cyan { border-color: var(--cyan); }
+  .box-cyan .collapsible-title { color: var(--cyan); }
+  .box-gold { border-color: var(--gold); }
+  .box-gold .collapsible-title { color: var(--gold); }
+  .box-blue { border-color: var(--neon); }
+  .box-blue .collapsible-title { color: var(--text-bright); }
+  .box-orange { border-color: var(--orange); }
+  .box-orange .collapsible-title { color: var(--orange); }
+  .box-amd { border-color: var(--amd-red); }
+  .box-amd .collapsible-title { color: var(--amd-red); }
+
+  .info-list {
+    padding-left: 1.15rem;
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .info-list li + li { margin-top: 0.35rem; }
+  .info-list strong { color: var(--text-bright); }
+
+  .panel-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 0.55rem;
+  }
+
+  .step-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border: 1px solid var(--neon);
+    background: var(--card);
+    color: var(--cyan);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .panel-title { color: var(--text-bright); font-size: 0.9rem; font-weight: 700; }
+  .panel-desc { color: var(--text-dim); font-size: 0.72rem; margin-top: 2px; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+  .btn.active { border-color: var(--green); color: var(--text-bright); background: rgba(96, 195, 58, 0.18); }
+  .btn.btn-repo { border-color: var(--amd-red); color: var(--amd-red); }
+
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-top: 0.45rem;
+    overflow: hidden;
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0.35rem 0.65rem;
+    background: var(--card);
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  pre.code-pre {
+    padding: 0.68rem 0.78rem;
+    font-family: inherit;
+    font-size: 0.76rem;
+    color: var(--text-bright);
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  .path-copy-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    font-size: 0.72rem;
+  }
+
+  .verify-box {
+    margin-top: 0.5rem;
+    padding: 0.48rem 0.7rem;
+    background: var(--card);
+    border-left: 3px solid var(--green);
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+  .verify-box strong { color: var(--green); }
+
+  code { color: var(--cyan); font-family: inherit; }
+  a.inline-link { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed var(--cyan); }
+  a.inline-link:hover { color: var(--text-bright); border-bottom-color: var(--text-bright); }
+  .c-cmd { color: var(--cyan); font-weight: 700; }
+  .c-val { color: var(--green); }
+
+  .toast {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--text-bright);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .footer {
+    text-align: center;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    margin-top: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { padding: 0.7rem 0.75rem; }
+    .header h1 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>n0ne's CYBERLEEK · ReVIctory BUILD &amp; RUN GUIDE</h1>
+        <div class="sub">AMD RDNA 4 (RX 9070 XT) TUNED · LOCAL SOURCE BUILD · WINDOWS 10/11</div>
+        <div class="badge-row">
+          <span class="card-tag tag-amd">AMD Optimized</span>
+          <span class="card-tag tag-orange">VIctory Fork</span>
+          <span class="card-tag tag-external">Ryzen 9 9950X3D + RX 9070 XT</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <a href="https://github.com/ReTerryDavis/ReVIctory" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ REVICTORY GITHUB ↗</a>
+        <a href="./index.html" class="btn">← BACK TO HUB</a>
+      </div>
+    </header>
+
+    <!-- QUICK FIXES (TOP, RED, OPEN BY DEFAULT) -->
+    <section class="collapsible-box box-red">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ IF SOMETHING IS WRONG: QUICK FIXES</div>
+        <button type="button" class="btn toggle-box-btn" data-target="quick-fixes-body" data-open-label="Collapse" data-closed-label="Expand">Collapse</button>
+      </div>
+      <div id="quick-fixes-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Something is broken or crashing:</strong> Launch with the <code>-Safe</code> argument. It turns off newer, faster rendering paths and is the first thing to try.</li>
+          <li><strong>Streaming stutters or freezes:</strong> Try adding <code>-NoSoftPages</code> to use the older 11:55 streaming path (a fallback).</li>
+          <li><strong>Saved menu settings are causing issues:</strong> Delete <code>%LOCALAPPDATA%\revictory\overlay.txt</code> to drop all saved menu choices.</li>
+          <li><strong>Low FPS or stuttering:</strong> The first run of a new build is always slow while the driver compiles pipelines (Translate &amp; Warm used fixes this). Also, close browsers, Discord (hardware accel), and AMD Chat to free up VRAM.</li>
+          <li><strong>Missing DLLs or FSR not working:</strong> The AMD FidelityFX DLLs are bundled inside the <code>victory.exe</code> launcher now. If you used another build, set <code>VICTORY_FIDELITYFX_DIR</code> to your old FidelityFX folder.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-amd">
+      <div class="collapsible-head">
+        <div class="collapsible-title">◈ ABOUT REVICTORY (AMD RDNA 4 TARGET)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="about-revictory-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="about-revictory-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Goal:</strong> A steady 30 fps on an AMD Radeon RX 9070 XT, then higher frame rates with a correct picture.</li>
+          <li><strong>Performance (Test Rig):</strong> Ryzen 9 9950X3D, 64 GB RAM, RX 9070 XT (16 GB). Driving runs at <strong>25–30 fps</strong>, capped at 30. The frame-preparation thread and the GPU are about equally the limit now.</li>
+          <li><strong>Working well:</strong> No streaming freezes, TV and phone audio, car lamps, lit interiors, no popping objects, and the intro movie plays correctly.</li>
+          <li><strong>Known Issues:</strong> Ray tracing costs half the frame rate. Some cars lose their paint at angles. Mouths don't move in cutscenes yet. Frame generation can ghost slightly at low FPS.</li>
+          <li><strong>Requirements:</strong> 32 GB RAM minimum (64 GB recommended). Rust and MSVC build tools. Your own game dump.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-label">ReVIctory Setup &amp; Play Steps</div>
+
+    <!-- PART 1 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">1</span>
+          <div>
+            <div class="panel-title">Get the Source &amp; Setup Config</div>
+            <div class="panel-desc">Est. time: ~2 min · Clone the repo and set your game path.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-external">Part 1 · Source</span>
+      </div>
+      <ul class="info-list">
+        <li>Open PowerShell and clone the repository. Then copy the example config.</li>
+        <li>Edit <code>victory.toml</code> and set <code>[paths].game_dir</code> to the folder that holds <code>game_scarlett_master.exe</code>.</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-head">
+          <span>POWERSHELL · CLONE &amp; CONFIG</span>
+          <button type="button" class="btn copy-btn" data-target="cmd-revictory-clone">COPY</button>
+        </div>
+        <pre id="cmd-revictory-clone" class="code-pre"><span class="c-cmd">git</span> clone https://github.com/ReTerryDavis/ReVIctory
+<span class="c-cmd">cd</span> ReVIctory
+<span class="c-cmd">copy</span> victory.example.toml victory.toml</pre>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> <code>victory.toml</code> exists in the folder, and <code>game_dir</code> points to your game.
+      </div>
+    </article>
+
+    <!-- PART 2 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">2</span>
+          <div>
+            <div class="panel-title">Compile the Runtime</div>
+            <div class="panel-desc">Est. time: several minutes (first time) · Use the release profile for performance.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 2 · Compile</span>
+      </div>
+      <ul class="info-list">
+        <li>Run the build command. You need Rust and the MSVC Build Tools ("Desktop development with C++") installed.</li>
+        <li>Alternatively, use the <code>diag</code> build (logs detailed info, used for measurements) if you are testing or reporting bugs.</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-head">
+          <span>POWERSHELL · BUILD RELEASE</span>
+          <button type="button" class="btn copy-btn" data-target="cmd-revictory-build">COPY</button>
+        </div>
+        <pre id="cmd-revictory-build" class="code-pre"><span class="c-cmd">cargo</span> build --locked --release -p victory
+
+<span class="c-cmt"># (Optional) Diagnostics build for testing:</span>
+<span class="c-cmd">cargo</span> build --locked --profile diag -p victory --features diagnostics</pre>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> <code>target\release\victory.exe</code> is created without errors.
+      </div>
+    </article>
+
+    <!-- PART 3 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">3</span>
+          <div>
+            <div class="panel-title">Translate Shaders &amp; Warm Pipelines</div>
+            <div class="panel-desc">Est. time: 2-5 min (Translate), 10+ min (Warm All) · Doing this prevents stutters while playing.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Part 3 · Prepare</span>
+      </div>
+      <ul class="info-list">
+        <li>Move <code>victory.exe</code> into your game's folder (next to the game's <code>.exe</code>).</li>
+        <li>Run it without arguments to open the launcher.</li>
+        <li>Click <strong>Translate</strong> (can be stopped and resumed), then <strong>Warm used</strong>. "Warm all" makes every recorded pipeline (about an hour the first time).</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> The Translate and Warm progress bars complete successfully in the launcher.
+      </div>
+    </article>
+
+    <!-- PART 4 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">4</span>
+          <div>
+            <div class="panel-title">Launch the Game</div>
+            <div class="panel-desc">Est. time: 1 min · Press Play in the launcher.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 4 · Play</span>
+      </div>
+      <ul class="info-list">
+        <li>Press <strong>Play</strong> in the launcher. Defaults: capped at 30 fps, intro plays, game's own upscaler.</li>
+        <li><strong>Important:</strong> Close browsers, Discord, and screen recorders before playing. They steal VRAM from the game. Each game instance commits ~30 GB of RAM, so close old copies of <code>victory.exe</code>.</li>
+        <li>If you want to use the script instead, run <code>.\scripts\play.ps1 -Exe "path\to\game_scarlett_master.exe"</code>. Add <code>-Log</code> for logging or <code>-Fast</code> (default) for speed.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> The game opens and runs at ~30 fps in the starting area.
+      </div>
+    </article>
+
+    <!-- OVERLAY & MENU (COLLAPSED) -->
+    <section class="collapsible-box box-blue" style="margin-top: 1rem;">
+      <div class="collapsible-head">
+        <div class="collapsible-title">🛠 IN-GAME OVERLAY &amp; MENU (F1 / F3)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="overlay-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
+      </div>
+      <div id="overlay-body" class="collapsible-body hidden">
+        <p class="info-list" style="margin-bottom: 0.5rem;">ReVIctory has a built-in overlay for tuning and debugging.</p>
+        <ul class="info-list">
+          <li><strong>F3:</strong> Shows the HUD (fps, frame time, GPU busy, submit thread time, graphics memory usage, late lists, and compiling pipelines).</li>
+          <li><strong>F1:</strong> Opens the settings menu. Use <code>Q</code> and <code>E</code> to change tabs. The panel on the right explains what you are looking at.</li>
+          <li><strong>Game Settings Tab:</strong> Change upscaling (FSR 4 / FSR 3.1), frame generation, and quality levels. Press <strong>Apply</strong> to save changes, <strong>Force apply</strong> if they wait.</li>
+          <li><strong>Cheats Tab:</strong> Unlockable via Runtime -> Overlay &amp; Interface -> "Cheats tab". Includes god mode, money, wanted level, weather, and time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FSR GUIDE (BOTTOM, COLLAPSED BY DEFAULT) -->
+    <section class="collapsible-box box-orange" style="margin-top: 1rem;">
+      <div class="collapsible-head">
+        <div class="collapsible-title">◈ AMD FSR &amp; FRAME GENERATION (ADVANCED)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="fsr-guide-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
+      </div>
+      <div id="fsr-guide-body" class="collapsible-body hidden">
+        <ul class="info-list">
+          <li><strong>What it does:</strong> ReVIctory supports AMD FSR 3.1 and FSR 4 upscaling, as well as FSR Frame Generation. This can boost FPS significantly while keeping the image sharp.</li>
+          <li><strong>Bundled DLLs:</strong> The launcher already includes the AMD FidelityFX 2.4.0 DLLs inside the executable. It writes them to <code>%LOCALAPPDATA%\revictory\fidelityfx-2.4.0</code> automatically.</li>
+          <li><strong>Custom DLLs:</strong> If you want to use a different FidelityFX version, point <code>VICTORY_FIDELITYFX_DIR</code> or <code>fidelityfx_dir</code> in your <code>victory.toml</code> to that folder.</li>
+          <li><strong>How to enable:</strong> In the launcher, choose a profile (<code>quality</code>, <code>balanced</code>, <code>performance</code>). To turn on Frame Generation, use the corresponding checkbox in the launcher or in the in-game F1 menu under "Game Settings".</li>
+          <li><strong>Frame Gen Tips:</strong> It adds ~1 frame of latency. For even pacing, cap the game at half your display's refresh rate (e.g., <code>VICTORY_FRAME_INTERVAL_MS = '16.667'</code> on a 120 Hz monitor).</li>
+        </ul>
+        <div class="path-copy-bar">
+          <code id="fsr-dll-path">%LOCALAPPDATA%\revictory\fidelityfx-2.4.0</code>
+          <button type="button" class="btn copy-btn" data-target="fsr-dll-path">COPY PATH</button>
+        </div>
+        <div class="code-block">
+          <div class="code-head">
+            <span>POWERSHELL · SCRIPT LAUNCH WITH FSR</span>
+            <button type="button" class="btn copy-btn" data-target="cmd-fsr-script">COPY</button>
+          </div>
+          <pre id="cmd-fsr-script" class="code-pre"><span class="c-cmt"># Start with FSR 3.1 Quality and Frame Generation:</span>
+<span class="c-cmd">.\scripts\play.ps1</span> -Exe <span class="c-val">"C:\Games\GTA6\game_scarlett_master.exe"</span> -Fsr3 quality -FrameGen
+
+<span class="c-cmt"># Use FSR 4 (if your card supports it):</span>
+<span class="c-cmd">.\scripts\play.ps1</span> -Exe <span class="c-val">"C:\Games\GTA6\game_scarlett_master.exe"</span> -Fsr4K quality -FsrVersion 4 -FrameGen</pre>
+        </div>
+        <div class="verify-box">
+          <strong>Check:</strong> The in-game overlay (F3) shows "FSR 3.1" or "FSR 4" active in the top corner.
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">Logs &amp; Troubleshooting</div>
+    <section class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">L</span>
+          <div>
+            <div class="panel-title">Where to find Logs &amp; Crashes</div>
+            <div class="panel-desc">If you need to report a bug, these files help the devs.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Diagnostics</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>Run Logs:</strong> <code>%LOCALAPPDATA%\revictory\logs\play-*.log</code> (only written if you use <code>-Log</code>).</li>
+        <li><strong>Crash Records:</strong> <code>%LOCALAPPDATA%\revictory\data\&lt;title id&gt;\crashes.log</code>.</li>
+        <li><strong>Dumps:</strong> <code>%LOCALAPPDATA%\revictory\data\&lt;title id&gt;\dumps\</code>.</li>
+        <li><strong>Shader/Pipeline Cache:</strong> <code>%LOCALAPPDATA%\revictory\cache</code> (or your <code>cache_dir</code>).</li>
+      </ul>
+      <div class="path-copy-bar">
+        <code id="log-dest-path">%LOCALAPPDATA%\revictory\logs</code>
+        <button type="button" class="btn copy-btn" data-target="log-dest-path">COPY LOGS PATH</button>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> You know where to find the logs if the game crashes.
+      </div>
+    </section>
+
+    <div class="footer">provided by n0ne · optimized for AMD RDNA 4 · <a href="https://github.com/ReTerryDavis/ReVIctory" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/ReTerryDavis/ReVIctory</a></div>
+  </div>
+
+  <div id="copy-toast" class="toast">✓ Copied to clipboard</div>
+
+  <script>
+    function copyText(text, btnEl) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = 'COPIED!';
+          btnEl.classList.add('active');
+          setTimeout(() => {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('active');
+          }, 1400);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-target'));
+          if (target) copyText(target.innerText.trim(), btn);
+        });
+      });
+
+      document.querySelectorAll('.toggle-box-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById(btn.getAttribute('data-target'));
+          if (!body) return;
+          const isHidden = body.classList.toggle('hidden');
+          const openLabel = btn.getAttribute('data-open-label') || 'Collapse';
+          const closedLabel = btn.getAttribute('data-closed-label') || 'Extend';
+          btn.textContent = isHidden ? closedLabel : openLabel;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

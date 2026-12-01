@@ -15,25 +15,26 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v5
 
-      - name: Inspect lab-app.js
+      - name: Fetch lab endpoints
         run: |
           node -e '
             const fs = require("fs");
             (async () => {
-              const res = await fetch("https://portwatch-vi.xyz/assets/js/lab-app.js", {
-                headers: { "User-Agent": "Mozilla/5.0" }
-              });
-              console.log("lab-app.js status:", res.status);
-              const js = await res.text();
-              console.log("lab-app.js length:", js.length);
-
-              const urls = [...new Set(
-                [...js.matchAll(/(?:https?:\/\/[^\s"\x27`<>]+|\/[A-Za-z0-9_./-]+\.(?:json|csv|txt)|\/api\/[^\s"\x27`<>]*|\/lab[^\s"\x27`<>]*)/gi)]
-                  .map(m => m[0])
-              )];
-              console.log("URLs/endpoints in lab-app.js:", urls);
-              console.log("--- JS PREVIEW ---");
-              console.log(js.slice(0, 3000));
+              for (const url of [
+                "https://portwatch-vi.xyz/api/lab/builds",
+                "https://portwatch-vi.xyz/data/community.json"
+              ]) {
+                try {
+                  const res = await fetch(url, {
+                    headers: { "User-Agent": "Mozilla/5.0" }
+                  });
+                  const body = await res.text();
+                  console.log("=== URL:", url, "STATUS:", res.status, "===");
+                  console.log(body.slice(0, 1500));
+                } catch (e) {
+                  console.log("=== URL:", url, "ERR:", e.message, "===");
+                }
+              }
 
               fs.writeFileSync("lab-status.json", JSON.stringify({
                 updatedAt: new Date().toISOString(),

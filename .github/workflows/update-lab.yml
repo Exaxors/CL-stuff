@@ -15,30 +15,25 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v5
 
-      - name: Inspect scripts and endpoints on /lab/
+      - name: Inspect lab-app.js
         run: |
           node -e '
             const fs = require("fs");
             (async () => {
-              const res = await fetch("https://portwatch-vi.xyz/lab/", {
+              const res = await fetch("https://portwatch-vi.xyz/assets/js/lab-app.js", {
                 headers: { "User-Agent": "Mozilla/5.0" }
               });
-              const html = await res.text();
+              console.log("lab-app.js status:", res.status);
+              const js = await res.text();
+              console.log("lab-app.js length:", js.length);
 
-              const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].map((m, i) => ({
-                index: i,
-                src: (m[0].match(/src=["\x27]([^"\x27]+)["\x27]/i) || [])[1] || null,
-                inlineLen: m[1].trim().length,
-                inlinePreview: m[1].trim().slice(0, 400)
-              }));
-
-              console.log("Scripts:", JSON.stringify(scripts, null, 2));
-
-              const paths = [...new Set(
-                [...html.matchAll(/(?:https?:\/\/[^\s"\x27<>]+|\/(?:api|lab|data|v\d+)[^\s"\x27<>]*)/gi)]
+              const urls = [...new Set(
+                [...js.matchAll(/(?:https?:\/\/[^\s"\x27`<>]+|\/[A-Za-z0-9_./-]+\.(?:json|csv|txt)|\/api\/[^\s"\x27`<>]*|\/lab[^\s"\x27`<>]*)/gi)]
                   .map(m => m[0])
               )];
-              console.log("Interesting URLs/paths:", paths.slice(0, 40));
+              console.log("URLs/endpoints in lab-app.js:", urls);
+              console.log("--- JS PREVIEW ---");
+              console.log(js.slice(0, 3000));
 
               fs.writeFileSync("lab-status.json", JSON.stringify({
                 updatedAt: new Date().toISOString(),

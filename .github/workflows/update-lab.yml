@@ -1,0 +1,60 @@
+name: Update PortWatch Lab Status
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # läuft alle 15 Minuten
+  workflow_dispatch:       # erlaubt manuelles Starten unter "Actions"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Fetch PortWatch Lab and extract leader
+        run: |
+          node -e '
+            const fs = require("fs");
+            (async () => {
+              const res = await fetch("https://portwatch-vi.xyz/lab/", {
+                headers: { "User-Agent": "Mozilla/5.0" }
+              });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const html = await res.text();
+
+              // HTML-Tags entfernen und lesbaren Text prüfen
+              const text = html.replace(/<script[\s\S]*?<\/script>/gi, " ")
+                               .replace(/<style[\s\S]*?<\/style>/gi, " ")
+                               .replace(/<[^>]+>/g, " ")
+                               .replace(/\s+/g, " ");
+
+              // Sucht nach Build-Namen + Prozentwert (z. B. "VIctory-xmem ... 76.1%")
+              const matches = [...text.matchAll(/\b([A-Za-z0-9_.-]+-[A-Za-z0-9_.-]+)\b[^%]{0,80}?(\d{1,3}(?:\.\d+)?)\s*%/g)]
+                .map(m => ({ name: m[1], score: parseFloat(m[2]) }))
+                .filter(x => x.score >= 0 && x.score <= 100)
+                .sort((a, b) => b.score - a.score);
+
+              const top = matches[0] || null;
+              const payload = {
+                updatedAt: new Date().toISOString(),
+                leader: top ? top.name : null,
+                score: top ? top.score : null,
+                finished: top ? top.score >= 100 : false
+              };
+
+              fs.writeFileSync("lab-status.json", JSON.stringify(payload, null, 2));
+              console.log("Saved:", payload);
+            })();
+          '
+
+      - name: Commit updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lab-status.json
+          git diff --staged --quiet || git commit -m "chore: update lab-status.json"
+          git push

@@ -5,6 +5,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>n0ne's CYBERLEEK · Landing Hub</title>
+<!-- CRT Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -32,8 +36,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 1rem;
-    line-height: 1.45;
+    padding: 0.75rem;
+    line-height: 1.4;
     overflow-x: hidden;
   }
 
@@ -58,7 +62,7 @@
     max-width: 1600px;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 1.1rem 1.4rem;
+    padding: 0.85rem 1.1rem;
     box-shadow: 0 0 50px rgba(0, 100, 236, 0.1);
   }
 
@@ -67,40 +71,43 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 0.65rem;
-    margin-bottom: 0.85rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.65rem;
   }
 
   .header h1 {
-    font-size: 1.35rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
+    font-family: 'VT323', monospace;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--neon);
-    text-shadow: 0 0 30px rgba(0, 100, 236, 0.25);
+    text-shadow: 0 0 10px rgba(0, 100, 236, 0.6);
+    margin-bottom: 0.2rem;
+    line-height: 1;
   }
 
   .header .sub {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--text-dim);
     letter-spacing: 1.5px;
-    margin-top: 3px;
+    margin-top: 2px;
   }
 
   .trackers-wrap {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     align-items: stretch;
   }
 
   .pw-box {
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.55rem 0.85rem;
-    width: 285px;
+    padding: 0.45rem 0.75rem;
+    width: 270px;
     max-width: 100%;
     user-select: none;
     text-decoration: none;
@@ -144,15 +151,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 0.4rem;
+    gap: 8px;
+    margin-bottom: 0.3rem;
   }
 
   .pw-label {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -160,8 +167,8 @@
   }
 
   .pw-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     background: var(--red);
     box-shadow: 0 0 8px rgba(255, 51, 85, 0.85);
     animation: pwBlink 1.2s ease-in-out infinite;
@@ -186,7 +193,7 @@
   }
 
   .pw-status {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -201,16 +208,16 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 10px;
-    margin-top: 0.3rem;
-    padding-top: 0.3rem;
+    gap: 8px;
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
     border-top: 1px dashed var(--border);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     color: var(--text-dim);
   }
 
   .pw-leader {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     font-weight: 700;
     color: var(--text-bright);
     text-align: right;
@@ -220,8 +227,8 @@
   }
 
   .pw-meta {
-    margin-top: 0.3rem;
-    font-size: 0.62rem;
+    margin-top: 0.25rem;
+    font-size: 0.6rem;
     color: var(--text-dim);
     letter-spacing: 0.4px;
     display: flex;
@@ -234,12 +241,12 @@
   .footer {
     position: relative;
     text-align: center;
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     color: var(--text-dim);
     letter-spacing: 2px;
     border-top: 1px solid var(--border);
-    padding-top: 0.5rem;
-    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+    margin-top: 0.4rem;
     text-transform: uppercase;
   }
 
@@ -267,10 +274,17 @@
     width: auto;
   }
 
-  .discord-btn {
+  /* Sektion für linke Buttons im Footer */
+  .footer-left-btns {
     position: absolute;
     left: 0;
     bottom: 0;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+  }
+
+  .footer-btn {
     font-family: inherit;
     font-size: 0.6rem;
     letter-spacing: 1px;
@@ -280,17 +294,16 @@
     border: 1px solid var(--border);
     padding: 1px 6px;
     transition: color 0.15s ease, border-color 0.15s ease;
-    z-index: 2;
   }
 
-  .discord-btn:hover,
-  .discord-btn:focus-visible {
+  .footer-btn:hover,
+  .footer-btn:focus-visible {
     color: var(--cyan);
     border-color: var(--cyan);
     outline: none;
   }
 
-  .discord-btn[data-hidden="true"] { display: none; }
+  .footer-btn[data-hidden="true"] { display: none; }
 
   .eye-btn:hover,
   .eye-btn:focus-visible {
@@ -299,44 +312,45 @@
   }
 
   .section-label {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 2.2px;
     text-transform: uppercase;
     color: var(--text-dim);
     border-bottom: 1px dashed var(--border);
-    padding-bottom: 4px;
-    margin-bottom: 0.65rem;
+    padding-bottom: 3px;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
   }
 
   .core-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    gap: 0.55rem;
+    margin-bottom: 0.75rem;
   }
 
   .tools-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
   }
 
   .extra-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
   }
 
   .module-btn-card {
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.8rem 1rem;
+    padding: 0.6rem 0.8rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.45rem;
+    gap: 0.35rem;
     text-decoration: none;
     color: inherit;
     cursor: pointer;
@@ -356,11 +370,11 @@
   .hub-card {
     background: var(--bg);
     border: 1px solid var(--border);
-    padding: 0.85rem 1rem;
+    padding: 0.65rem 0.8rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.55rem;
+    gap: 0.45rem;
     transition: border-color 0.15s, background 0.15s;
     min-width: 0;
   }
@@ -374,36 +388,31 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 0.3rem;
+    gap: 6px;
+    margin-bottom: 0.15rem;
   }
 
   .tag-row .card-tag { margin-bottom: 0; }
 
   .glow-box {
-    width: 10px;
-    height: 10px;
-    background: var(--green);
-    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(245, 197, 66, 0.8);
     animation: pwBlink 2.6s ease-in-out infinite;
     flex-shrink: 0;
   }
 
-  .glow-box.is-gold {
-    background: var(--gold);
-    box-shadow: 0 0 8px rgba(245, 197, 66, 0.8);
-  }
-
   .card-tag {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     display: inline-block;
-    padding: 2px 6px;
+    padding: 1px 5px;
     border: 1px solid currentColor;
     border-radius: 3px;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.15rem;
   }
 
   .tag-internal { color: var(--green); }
@@ -413,31 +422,31 @@
 
   .card-title {
     color: var(--text-bright);
-    font-size: 0.98rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.15rem;
   }
 
   .card-desc {
     color: var(--text-dim);
-    font-size: 0.78rem;
-    line-height: 1.5;
+    font-size: 0.72rem;
+    line-height: 1.4;
   }
 
   .card-go {
     color: var(--cyan);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.5px;
-    margin-top: 0.2rem;
+    margin-top: 0.1rem;
   }
 
   .card-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
     align-items: center;
-    padding-top: 0.45rem;
+    padding-top: 0.35rem;
     border-top: 1px dashed var(--border);
   }
 
@@ -445,15 +454,15 @@
     background: var(--card);
     color: var(--text-bright);
     border: 1px solid var(--border);
-    padding: 5px 10px;
+    padding: 4px 8px;
     font-family: inherit;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     letter-spacing: 0.4px;
     text-decoration: none;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
 
@@ -469,9 +478,9 @@
   }
 
   .gateway-status {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
     color: var(--gold);
-    margin-top: 0.3rem;
+    margin-top: 0.2rem;
   }
 
   @media (max-width: 1200px) {
@@ -491,9 +500,9 @@
     .wrapper {
       width: 100%;
       min-width: 0;
-      padding: 0.85rem;
+      padding: 0.75rem;
     }
-    .header h1 { font-size: 1.15rem; word-break: break-word; }
+    .header h1 { font-size: 1.6rem; word-break: break-word; }
     .trackers-wrap, .pw-box { width: 100%; }
     .core-grid { grid-template-columns: 1fr; }
   }
@@ -503,8 +512,8 @@
   <div class="wrapper">
     <header class="header">
       <div>
-        <h1>UNOFFICIAL · CYBERLEEK · HUB</h1>
-        <div class="sub">LANDING PAGE · TIMELINE · MARKET ANALYZER · GALLERY &amp; GATEWAYS</div>
+        <h1>N0NE'S · CYBERLEEK HUB · GTA VI BUILD GUIDES</h1>
+        <div class="sub">LANDING PAGE · TIMELINE · MARKET ANALYZER · GALLERY · RESEARCH  · BUILD GUIDES &amp; GATEWAYS</div>
       </div>
 
       <div class="trackers-wrap">
@@ -575,6 +584,9 @@
     <div class="section-label">Core Modules</div>
     <div class="core-grid" id="coreGrid"></div>
 
+    <div class="section-label">Build Guides</div>
+    <div class="tools-grid" id="buildGuidesGrid"></div>
+
     <div class="section-label">Blockchain Viewer &amp; Gateway Tools</div>
     <div class="tools-grid" id="toolsGrid"></div>
 
@@ -583,14 +595,28 @@
 
     <div class="footer">
       provided by n0ne
-      <a
-        class="discord-btn"
-        id="discordBtn"
-        href="https://discord.gg/jHu2KURh3"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-hidden="true"
-      >join the discussion</a>
+      
+      <!-- Linke Seite: Discord & Legal Notice -->
+      <div class="footer-left-btns">
+        <a
+          class="footer-btn"
+          id="discordBtn"
+          href="https://discord.gg/jHu2KURh3"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-hidden="true"
+        >join the discussion</a>
+
+        <a
+          class="footer-btn"
+          id="legalBtn"
+          href="https://youtu.be/hr5Or-ESzsI"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-hidden="false"
+        >LEGAL NOTICE</a>
+      </div>
+
       <button
         type="button"
         class="eye-btn"
@@ -646,17 +672,30 @@ const CORE_MODULES = [
     description: "Current state of all findings, updated through the 23.11 EXE release — text-only, no images yet.",
     href: "./research.html",
     external: false
-  },
+  }
+];
+
+const BUILD_GUIDES = [
   {
-    id: "victory-guide",
+    id: "whiplash-guide",
     badge: "WHIPLASH",
     badgeClass: "tag-internal",
     badge2: "LOCAL COMPILE",
     badge2Class: "tag-orange",
-    glowFollowsTracker: true,
     title: "Whiplash Build & Run Guide",
     description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
-    href: "./build_guide.html",
+    href: "./build_guide_whiplash.html",
+    external: false
+  },
+  {
+    id: "foxhound-guide",
+    badge: "FOXHOUND",
+    badgeClass: "tag-internal",
+    badge2: "NVIDIA DLSS",
+    badge2Class: "tag-external",
+    title: "foxhound Build & Run Guide",
+    description: "Ready-made release setup for foxhound (NVIDIA RTX), DLSS & Frame Gen, in-game F1 menu, and quick fixes.",
+    href: "./build_guide_foxhound.html",
     external: false
   }
 ];
@@ -672,11 +711,9 @@ let gatewayAttemptCount = 0;
 
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "victory-guide";
-  const trackerEl = document.getElementById("other-tracker-widget");
-  const trackerFinished = !!trackerEl && trackerEl.dataset.finished === "true";
-  const glowClass = item.glowFollowsTracker ? (trackerFinished ? "" : "is-gold") : (item.glowClass || "");
-  const glowHtml = hasGlowBox ? `<span class="glow-box${glowClass ? " " + glowClass : ""}" aria-hidden="true"></span>` : "";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "whiplash-guide" || item.id === "foxhound-guide";
+  const glowClass = item.glowClass || "is-gold"; // Defaults to gold for build guides
+  const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";
   return `
     <a class="module-btn-card" href="${item.href}"${targetAttrs} data-link-id="${item.id}">
@@ -747,10 +784,14 @@ function renderBottomEntries() {
 function mountHub() {
   try {
     const coreGrid = document.getElementById("coreGrid");
+    const buildGuidesGrid = document.getElementById("buildGuidesGrid");
     const toolsGrid = document.getElementById("toolsGrid");
 
     if (coreGrid) {
       coreGrid.innerHTML = CORE_MODULES.map(renderModuleButton).join("");
+    }
+    if (buildGuidesGrid) {
+      buildGuidesGrid.innerHTML = BUILD_GUIDES.map(renderModuleButton).join("");
     }
     if (toolsGrid) {
       toolsGrid.innerHTML = renderBottomEntries();

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's CYBERLEEK · foxhound Build &amp; Run Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --purple: #b388ff;
+    --orange: #ff944d;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    padding: 0.75rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.04) 4px, rgba(0,0,0,0.04) 8px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    max-width: 1160px;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.95rem 1.15rem;
+    box-shadow: 0 0 40px rgba(0, 100, 236, 0.08);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(0, 100, 236, 0.25);
+  }
+
+  .header .sub {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.45rem;
+  }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .tag-internal { color: var(--green); }
+  .tag-external { color: var(--cyan); }
+  .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
+
+  .glow-box {
+    width: 8px; height: 8px;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+    animation: pwBlink 2.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pwBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+  .section-label {
+    font-size: 0.66rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 3px;
+    margin-bottom: 0.65rem;
+    margin-top: 1rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .collapsible-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .collapsible-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .collapsible-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .collapsible-body {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .collapsible-body.hidden { display: none; }
+
+  .box-red { border-color: var(--red); }
+  .box-red .collapsible-title { color: var(--red); }
+  .box-cyan { border-color: var(--cyan); }
+  .box-cyan .collapsible-title { color: var(--cyan); }
+  .box-gold { border-color: var(--gold); }
+  .box-gold .collapsible-title { color: var(--gold); }
+  .box-blue { border-color: var(--neon); }
+  .box-blue .collapsible-title { color: var(--text-bright); }
+  .box-orange { border-color: var(--orange); }
+  .box-orange .collapsible-title { color: var(--orange); }
+
+  .info-list {
+    padding-left: 1.15rem;
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .info-list li + li { margin-top: 0.35rem; }
+  .info-list strong { color: var(--text-bright); }
+
+  .panel-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 0.55rem;
+  }
+
+  .step-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border: 1px solid var(--neon);
+    background: var(--card);
+    color: var(--cyan);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .panel-title { color: var(--text-bright); font-size: 0.9rem; font-weight: 700; }
+  .panel-desc { color: var(--text-dim); font-size: 0.72rem; margin-top: 2px; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+  .btn.active { border-color: var(--green); color: var(--text-bright); background: rgba(96, 195, 58, 0.18); }
+  .btn.btn-repo { border-color: var(--orange); color: var(--orange); }
+
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-top: 0.45rem;
+    overflow: hidden;
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0.35rem 0.65rem;
+    background: var(--card);
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  pre.code-pre {
+    padding: 0.68rem 0.78rem;
+    font-family: inherit;
+    font-size: 0.76rem;
+    color: var(--text-bright);
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  .path-copy-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    font-size: 0.72rem;
+  }
+
+  .verify-box {
+    margin-top: 0.5rem;
+    padding: 0.48rem 0.7rem;
+    background: var(--card);
+    border-left: 3px solid var(--green);
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+  .verify-box strong { color: var(--green); }
+
+  code { color: var(--cyan); font-family: inherit; }
+  a.inline-link { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed var(--cyan); }
+  a.inline-link:hover { color: var(--text-bright); border-bottom-color: var(--text-bright); }
+  .c-cmd { color: var(--cyan); font-weight: 700; }
+  .c-val { color: var(--green); }
+
+  .toast {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--text-bright);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .footer {
+    text-align: center;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    margin-top: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { padding: 0.7rem 0.75rem; }
+    .header h1 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>n0ne's CYBERLEEK · FOXHOUND BUILD &amp; RUN GUIDE</h1>
+        <div class="sub">FOXHOUND LAUNCHER + LOCAL BUILD · WINDOWS 11 · NVIDIA RTX (DLSS)</div>
+        <div class="badge-row">
+          <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>foxhound</span>
+          <span class="card-tag tag-orange">GitHub Source / Releases</span>
+          <span class="card-tag tag-external">DLSS &amp; Frame Generation</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <a href="https://github.com/readmet3xt-lab/foxhound/releases" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ FOXHOUND RELEASES ↗</a>
+        <a href="./index.html" class="btn">← BACK TO HUB</a>
+      </div>
+    </header>
+
+    <!-- QUICK FIXES (TOP, RED, OPEN BY DEFAULT) -->
+    <section class="collapsible-box box-red">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ IF SOMETHING IS WRONG: QUICK FIXES</div>
+        <button type="button" class="btn toggle-box-btn" data-target="quick-fixes-body" data-open-label="Collapse" data-closed-label="Expand">Collapse</button>
+      </div>
+      <div id="quick-fixes-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>DLSS is greyed out:</strong> The launcher doesn't know where NVIDIA's Streamline SDK is. Download it once from <a href="https://github.com/NVIDIA-RTX/Streamline/releases" target="_blank" class="inline-link">GitHub</a>, unpack it, and point the launcher to the folder (or its <code>bin\x64</code>).</li>
+          <li><strong>Stuttering and missing objects in the first minute:</strong> This is normal on your very first run. The game is compiling shaders as it plays. Once it's done, the launcher remembers the pipelines and the next runs are smooth.</li>
+          <li><strong>"Access is denied" or "code 1":</strong> Make sure you selected the folder that contains the game's <code>.exe</code>, not the .exe itself. Don't use modified .exe files (like FPS patches).</li>
+          <li><strong>Black faces or missing textures:</strong> You are likely running out of VRAM. Go to the launcher, lower the resolution (try 1080p class), or turn off Frame Generation. The "Auto" texture loading helps on cards with less than 12 GB.</li>
+          <li><strong>Crash on Windows 10:</strong> foxhound needs the D3D12 Agility SDK. The launcher should offer to download it, but if it fails, grab it manually.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-cyan">
+      <div class="collapsible-head">
+        <div class="collapsible-title">◈ ABOUT FOXHOUND</div>
+        <button type="button" class="btn toggle-box-btn" data-target="about-foxhound-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="about-foxhound-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Tuned for NVIDIA:</strong> foxhound is specifically optimized for RTX cards. It replaces the game's upscaler with DLSS (Super Resolution and Frame Generation), runs at native 1440p, and has fewer stalls at scene cuts.</li>
+          <li><strong>Performance:</strong> On the test rig (RTX 4070 SUPER, Ryzen 7 7800X3D), 20 minutes of driving ran at a median of 33.3 ms (a locked 30 fps). It is heavily CPU-bound, so a fast CPU matters just as much as a good GPU.</li>
+          <li><strong>Limitations:</strong> No ray tracing (an estimate is used instead, which can make dark rooms too dark). Water reflects only the sky. Heavy scenes can still drop into the mid-20s.</li>
+          <li><strong>Safety:</strong> No game files are included or downloaded. The launcher and layer are built from open source. They do not go online and only write to local folders.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-gold">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ BEFORE YOU START &amp; STAY SAFE</div>
+        <button type="button" class="btn toggle-box-btn" data-target="headsup-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="headsup-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>What You Need:</strong> Windows 11 (or Windows 10), 32 GB of RAM, an SSD, and an NVIDIA RTX GPU (RTX 40 or later for Frame Generation). You also need your own copy of the game and around 10 GB of free disk space.</li>
+          <li><strong>Stay Safe:</strong> Only download the release from the official <a href="https://github.com/readmet3xt-lab/foxhound/releases" target="_blank" class="inline-link">foxhound GitHub Releases</a>. The programs are not signed, so Windows SmartScreen will warn you once ("More info" -> "Run anyway").</li>
+          <li><strong>Page File:</strong> Make sure your Windows Page File is managed by Windows, or set to at least 52 GB. The game uses a lot of RAM and will crash without it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-label">foxhound Setup &amp; Play Steps (Quick Start)</div>
+
+    <!-- PART 1 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">1</span>
+          <div>
+            <div class="panel-title">Download and Unpack the Launcher</div>
+            <div class="panel-desc">Est. time: ~1 min · Grab the ready-made zip from GitHub.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-external">Part 1 · Download</span>
+      </div>
+      <ul class="info-list">
+        <li>Download <code>foxhound-windows-x64.zip</code> from the <a href="https://github.com/readmet3xt-lab/foxhound/releases" target="_blank" class="inline-link">latest release</a>.</li>
+        <li>Unpack it anywhere you like (e.g., <code>C:\foxhound</code>).</li>
+        <li>Inside, you'll find <code>Foxhound.exe</code> (the launcher) and <code>victory.exe</code> (the layer).</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> You have both <code>Foxhound.exe</code> and <code>victory.exe</code> in the same folder.
+      </div>
+    </article>
+
+    <!-- PART 2 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">2</span>
+          <div>
+            <div class="panel-title">Run the Launcher and Point to Your Game</div>
+            <div class="panel-desc">Est. time: ~1 min · The launcher asks for the folder with your game copy.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 2 · First Run</span>
+      </div>
+      <ul class="info-list">
+        <li>Start <code>Foxhound.exe</code>. Windows may show a SmartScreen warning. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>The first start asks once for <strong>the folder that holds your copy of the title</strong> (the folder with the game's <code>.exe</code>).</li>
+        <li>It will also put a shortcut named "Foxhound" on your desktop.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> The launcher window opens and remembers your game folder for the next time.
+      </div>
+    </article>
+
+    <!-- PART 3 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">3</span>
+          <div>
+            <div class="panel-title">Configure DLSS &amp; Frame Generation</div>
+            <div class="panel-desc">Est. time: ~3–5 min · This is what makes foxhound special, but it requires an extra download.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Part 3 · DLSS Setup</span>
+      </div>
+      <ul class="info-list">
+        <li>DLSS is disabled by default. To enable it, download the <strong>NVIDIA Streamline SDK</strong> from <a href="https://github.com/NVIDIA-RTX/Streamline/releases" target="_blank" class="inline-link">NVIDIA's GitHub</a> (tested: v2.14.16).</li>
+        <li>Unpack it anywhere.</li>
+        <li>In the foxhound launcher, find the <strong>Streamline folder</strong> row and click the button. Select the unpacked folder (or its <code>bin\x64</code> subfolder, which contains <code>sl.interposer.dll</code>).</li>
+        <li>Now the DLSS dropdown and the Frame Generation toggle will be unlocked.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> The launcher does not grey out the DLSS options anymore.
+      </div>
+    </article>
+
+    <!-- PART 4 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">4</span>
+          <div>
+            <div class="panel-title">Pick Your Settings</div>
+            <div class="panel-desc">Est. time: ~1 min · Choose the best balance of quality and performance.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 4 · Settings</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>Resolution:</strong> 1440p is the tested Series X profile. If you have a weaker card, 1080p (Series S profile) runs faster.</li>
+        <li><strong>DLSS:</strong> "Quality" is a good balance. "Performance" takes more load off the card if you have a weaker GPU.</li>
+        <li><strong>Frame Generation:</strong> Turn on if you have an RTX 40 or 50 series card (doubles the perceived frame rate, needs +1.4 GB VRAM).</li>
+        <li><strong>Texture loading:</strong> Leave on "Auto". If you have 8 GB of VRAM, choose "detail on demand" to avoid black faces.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> You have a resolution, DLSS mode, and VRAM limit selected. Press <strong>Play</strong> when ready.
+      </div>
+    </article>
+
+    <!-- PART 5 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">5</span>
+          <div>
+            <div class="panel-title">First Launch &amp; Shader Compilation</div>
+            <div class="panel-desc">Est. time: 2–5 min loading screen · The game translates the shaders for your PC.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 5 · First Run</span>
+      </div>
+      <ul class="info-list">
+        <li>Press <strong>Play</strong>. Behind a loading screen, the launcher translates the title's shaders (2 to 5 minutes, once per version of foxhound).</li>
+        <li>It also compiles pipelines that earlier runs asked for (seconds; minutes after an update or a new driver).</li>
+        <li><strong>Important:</strong> The very first run is slow. If you enter a new scene for the first time, the game compiles its pipelines while you play (you'll see missing objects and a few frames per second for about a minute). Once you've seen it, it's remembered for all future launches.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> The game starts and you see the main menu. Don't worry if it stutters during the first scenes; it gets better after the first run.
+      </div>
+    </article>
+
+    <!-- PART 6 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">6</span>
+          <div>
+            <div class="panel-title">In-Game Menu &amp; Controls</div>
+            <div class="panel-desc">Est. time: ~10 sec · How to change settings while playing.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-external">Part 6 · In-Game</span>
+      </div>
+      <ul class="info-list">
+        <li>While playing, press <strong>F1</strong> to open the foxhound settings menu.</li>
+        <li>Some settings take effect immediately, others say "after restart". You can restart the game directly from this menu.</li>
+        <li>If you run into bugs, press <strong>F2</strong> to save the frame being drawn for a bug report (only works if you built <code>victory-diag.exe</code>).</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> Pressing F1 opens the overlay and shows the current settings.
+      </div>
+    </article>
+
+    <!-- BUILD IT YOURSELF (COLLAPSED) -->
+    <section class="collapsible-box box-blue" style="margin-top: 1rem;">
+      <div class="collapsible-head">
+        <div class="collapsible-title">🛠 BUILD IT YOURSELF (ADVANCED)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="build-src-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
+      </div>
+      <div id="build-src-body" class="collapsible-body hidden">
+        <p class="info-list" style="margin-bottom: 0.5rem;">If you don't want to use the pre-built zip, you can build foxhound from source. This takes about 30 minutes and 10 GB of free disk space.</p>
+        <ul class="info-list">
+          <li><strong>Install Tools:</strong> Open PowerShell and run:</li>
+        </ul>
+        <div class="code-block">
+          <div class="code-head">
+            <span>POWERSHELL · INSTALL TOOLS</span>
+            <button type="button" class="btn copy-btn" data-target="cmd-build-tools">COPY</button>
+          </div>
+          <pre id="cmd-build-tools" class="code-pre"><span class="c-cmd">winget</span> install Git.Git
+<span class="c-cmd">winget</span> install Rustlang.Rustup
+<span class="c-cmd">winget</span> install Microsoft.VisualStudio.2022.BuildTools --override "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive"</pre>
+        </div>
+        <ul class="info-list" style="margin-top: 0.5rem;">
+          <li>Close the window and open a new PowerShell so <code>git</code> and <code>cargo</code> are found.</li>
+          <li><strong>Clone and Build:</strong> Run these commands:</li>
+        </ul>
+        <div class="code-block">
+          <div class="code-head">
+            <span>POWERSHELL · BUILD FROM SOURCE</span>
+            <button type="button" class="btn copy-btn" data-target="cmd-build-src">COPY</button>
+          </div>
+          <pre id="cmd-build-src" class="code-pre"><span class="c-cmd">git</span> clone https://github.com/readmet3xt-lab/foxhound
+<span class="c-cmd">cd</span> foxhound
+<span class="c-cmd">.\scripts\build-launcher.ps1</span> -Package</pre>
+        </div>
+        <ul class="info-list" style="margin-top: 0.5rem;">
+          <li>If PowerShell blocks scripts, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</li>
+          <li>The built folder is <code>target\foxhound-windows-x64</code>. It is identical to the release zip.</li>
+        </ul>
+        <div class="verify-box">
+          <strong>Check:</strong> <code>Foxhound.exe</code> and <code>victory.exe</code> exist in the <code>target\foxhound-windows-x64</code> folder.
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">Game Saves (Optional)</div>
+    <section class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">S</span>
+          <div>
+            <div class="panel-title">Save Location &amp; Compatibility</div>
+            <div class="panel-desc">Where foxhound puts your progress.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Saves</span>
+      </div>
+      <ul class="info-list">
+        <li>Saves are stored in <code>%LOCALAPPDATA%\victory\data</code>. They are kept between different builds and updates of foxhound.</li>
+        <li>You don't need to manually copy them unless you want to back them up.</li>
+      </ul>
+      <div class="path-copy-bar">
+        <code id="save-dest-path">%LOCALAPPDATA%\victory\data</code>
+        <button type="button" class="btn copy-btn" data-target="save-dest-path">COPY PATH</button>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> The folder exists and contains your save files.
+      </div>
+    </section>
+
+    <div class="footer">provided by n0ne · optimized for RTX · <a href="https://github.com/readmet3xt-lab/foxhound" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/readmet3xt-lab/foxhound</a></div>
+  </div>
+
+  <div id="copy-toast" class="toast">✓ Copied to clipboard</div>
+
+  <script>
+    function copyText(text, btnEl) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = 'COPIED!';
+          btnEl.classList.add('active');
+          setTimeout(() => {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('active');
+          }, 1400);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-target'));
+          if (target) copyText(target.innerText.trim(), btn);
+        });
+      });
+
+      document.querySelectorAll('.toggle-box-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById(btn.getAttribute('data-target'));
+          if (!body) return;
+          const isHidden = body.classList.toggle('hidden');
+          const openLabel = btn.getAttribute('data-open-label') || 'Collapse';
+          const closedLabel = btn.getAttribute('data-closed-label') || 'Extend';
+          btn.textContent = isHidden ? closedLabel : openLabel;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

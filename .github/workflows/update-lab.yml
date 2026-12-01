@@ -1,44 +1,52 @@
-name: Update PortWatch Lab Status
-
-on:
-  schedule:
-    - cron: '*/15 * * * *' # läuft alle 15 Minuten
-  workflow_dispatch:       # erlaubt manuelles Starten unter "Actions"
-
-permissions:
-  contents: write
-
-jobs:
-  fetch-lab:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Fetch PortWatch Lab and extract leader
+- name: Fetch PortWatch Lab and debug structure
         run: |
           node -e '
             const fs = require("fs");
             (async () => {
               const res = await fetch("https://portwatch-vi.xyz/lab/", {
-                headers: { "User-Agent": "Mozilla/5.0" }
+                headers: {
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                  "Accept": "text/html,application/xhtml+xml,application/json"
+                }
               });
-              if (!res.ok) throw new Error("HTTP " + res.status);
+              console.log("Status:", res.status, "Content-Type:", res.headers.get("content-type"));
               const html = await res.text();
+              console.log("HTML length:", html.length);
 
-              // HTML-Tags entfernen und lesbaren Text prüfen
-              const text = html.replace(/<script[\s\S]*?<\/script>/gi, " ")
-                               .replace(/<style[\s\S]*?<\/style>/gi, " ")
-                               .replace(/<[^>]+>/g, " ")
-                               .replace(/\s+/g, " ");
+              // Prüfen, ob Builds/Scores oder JSON-Endpunkte im HTML vorkommen
+              const jsonRefs = [...html.matchAll(/["\x27]([^"\x27]*\.(?:json)[^"\x27]*)["\x27]/gi)].map(m => m[1]);
+              console.log("JSON refs in HTML:", [...new Set(jsonRefs)]);
 
-              // Sucht nach Build-Namen + Prozentwert (z. B. "VIctory-xmem ... 76.1%")
-              const matches = [...text.matchAll(/\b([A-Za-z0-9_.-]+-[A-Za-z0-9_.-]+)\b[^%]{0,80}?(\d{1,3}(?:\.\d+)?)\s*%/g)]
-                .map(m => ({ name: m[1], score: parseFloat(m[2]) }))
-                .filter(x => x.score >= 0 && x.score <= 100)
-                .sort((a, b) => b.score - a.score);
+              const text = html
+                .replace(/<script[\s\S]*?<\/script>/gi, " ")
+                .replace(/<style[\s\S]*?<\/style>/gi, " ")
+                .replace(/<[^>]+>/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
 
-              const top = matches[0] || null;
+              console.log("Text snippet:", text.slice(0, 800));
+
+              // Lockeres Matching: Builds mit Bindestrich/Slash und Prozenten in der Nähe
+              const candidates = [];
+              for (const m of text.matchAll(/\b([A-Za-z0-9_.-]+(?:-[A-Za-z0-9_.-]+)+)\b/g)) {
+                const name = m[1];
+                if (/^(https?|utf-8|no-store|text-html)$/i.test(name)) continue;
+                const start = Math.max(0, m.index - 120);
+                const end = Math.min(text.length, m.index + name.length + 120);
+                const ctx = text.slice(start, end);
+                const pctMatch = ctx.match(/(\d{1,3}(?:[.,]\d+)?)\s*%/);
+                if (pctMatch) {
+                  const score = parseFloat(pctMatch[1].replace(",", "."));
+                  if (score >= 0 && score <= 100) {
+                    candidates.push({ name, score });
+                  }
+                }
+              }
+
+              candidates.sort((a, b) => b.score - a.score);
+              console.log("Candidates:", candidates.slice(0, 10));
+
+              const top = candidates[0] || null;
               const payload = {
                 updatedAt: new Date().toISOString(),
                 leader: top ? top.name : null,
@@ -47,14 +55,5 @@ jobs:
               };
 
               fs.writeFileSync("lab-status.json", JSON.stringify(payload, null, 2));
-              console.log("Saved:", payload);
             })();
           '
-
-      - name: Commit updated JSON
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lab-status.json
-          git diff --staged --quiet || git commit -m "chore: update lab-status.json"
-          git push

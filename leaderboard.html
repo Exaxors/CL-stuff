@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's · Personal Leaderboard</title>
+<!-- CRT Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --orange: #ff944d;
+    --amd-red: #ed1c24;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0, 0, 0, 0.04) 4px,
+      rgba(0, 0, 0, 0.04) 8px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    width: 95vw;
+    max-width: 1000px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 0 50px rgba(0, 100, 236, 0.1);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .header h1 {
+    font-family: 'VT323', monospace;
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 10px rgba(0, 100, 236, 0.6);
+    margin-bottom: 0.2rem;
+    line-height: 1;
+  }
+
+  .header .sub {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+
+  .intro-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  .intro-rig {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .intro-rig strong {
+    color: var(--text-bright);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* Glow-Boxen */
+  .glow-box {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+  
+  /* Grüne Box ist dauerhaft gedimmt (Opacity 0.3, keine Animation) */
+  .glow-box.is-green { 
+    background: var(--green); 
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8); 
+    opacity: 0.3;
+  }
+  
+  .glow-box.is-gold { background: var(--gold); box-shadow: 0 0 8px rgba(245, 197, 66, 0.8); animation: blink 2.6s ease-in-out infinite; }
+  .glow-box.is-red { background: var(--red); box-shadow: 0 0 8px rgba(255, 51, 85, 0.8); animation: blink 1.2s ease-in-out infinite; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+  }
+
+  .leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lb-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .lb-card.playable {
+    border-color: var(--green);
+    background: rgba(96, 195, 58, 0.05);
+    box-shadow: 0 0 15px rgba(96, 195, 58, 0.1);
+  }
+
+  .lb-card.dead {
+    opacity: 0.7;
+    border-color: var(--text-dim);
+  }
+
+  .lb-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lb-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lb-rank {
+    font-family: 'VT323', monospace;
+    font-size: 2.2rem;
+    color: var(--neon);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 5px rgba(0, 100, 236, 0.4);
+  }
+
+  .lb-title {
+    color: var(--text-bright);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .lb-title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--cyan);
+  }
+  .lb-title a:hover { color: var(--cyan); }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+  }
+
+  .tag-internal { color: var(--green); }
+  .tag-external { color: var(--cyan); }
+  .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
+  .tag-amd { color: var(--amd-red); }
+  .tag-dead { color: var(--text-dim); }
+
+  .lb-desc {
+    font-size: 0.78rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .lb-notes {
+    background: var(--card);
+    border-left: 2px solid var(--text-dim);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+  }
+
+  .lb-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+    margin-top: 2rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { padding: 1rem; width: 100%; }
+    .header h1 { font-size: 1.8rem; }
+    .lb-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>N0NE'S PERSONAL LEADERBOARD</h1>
+        <div class="sub">SUBJECTIVE RANKING · NO BOTS, NO AUTO-FETCHING · JUST MY OWN TESTS</div>
+      </div>
+      <div class="btn-group">
+        <a href="./index.html" class="btn">← BACK TO HUB</a>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <p>
+        Welcome to my personal leaderboard. Unlike the automated trackers that pull numbers from everywhere and get muddied by fake builds, this is just my own curated list based on actual testing and confirmed reports from people I trust. 
+      </p>
+      <p style="margin-top: 0.5rem;">
+        If a build reaches a genuinely <strong>playable state</strong> (stable framerate, working missions), it moves from "My Personal Ranking" up into the green <strong>Playable</strong> section. Everything here is subject to change as these projects evolve.
+      </p>
+      <div class="intro-rig">
+        <strong>My Test Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA.
+      </div>
+    </div>
+
+    <div class="section-label">
+      <span class="glow-box is-green"></span> Playable (Confirmed by me)
+    </div>
+    <div class="leaderboard-list">
+      <!-- Playable Section (Empty for now, placeholder message) -->
+      <div class="lb-card" style="border-style: dashed; text-align: center; color: var(--text-dim); padding: 2rem 1rem;">
+        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⏳</div>
+        <div style="font-size: 0.9rem; font-weight: 700; color: var(--text);">NO BUILDS CONFIRMED PLAYABLE YET</div>
+        <div style="font-size: 0.75rem; margin-top: 0.4rem;">The moment I get a build running well enough to play through missions, it will show up here.</div>
+      </div>
+    </div>
+
+    <div class="section-label">
+      <span class="glow-box is-gold"></span> My Personal Ranking (Testing &amp; Verified)
+    </div>
+    <div class="leaderboard-list">
+      
+      <!-- 1. Tied: Foxhound & Ocean Drive -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#1</span>
+            <span class="lb-title">Tied: <a href="./build_guide_foxhound.html">Foxhound</a> &amp; Ocean Drive</span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-internal">NVIDIA FOCUSED</span>
+            <span class="card-tag tag-external">PROMISING</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          <strong>Foxhound</strong> (<a href="https://github.com/readmet3xt-lab/foxhound/releases" target="_blank">GitHub</a>) and <strong>Ocean Drive</strong> (<a href="https://oceanport.site/SpaYco/OceanDrive" target="_blank">oceanport.site</a>) are currently sharing the top spot in my personal tests. Both offer specific advantages for NVIDIA cards (DLSS/Frame Gen) and are pushing the boundaries right now.
+        </div>
+        <div class="lb-notes">
+          <em>Status:</em> Still testing. Neither is fully playable from start to finish in my eyes yet, but they are the closest.
+        </div>
+        <div class="lb-actions">
+          <a href="./build_guide_foxhound.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">FOXHOUND GUIDE →</a>
+          <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">OCEAN DRIVE SITE ↗</a>
+        </div>
+      </div>
+
+      <!-- 2. Whiplash -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#2</span>
+            <span class="lb-title"><a href="./build_guide_whiplash.html">Whiplash</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-internal">FIREWALL CONTAINED</span>
+            <span class="card-tag tag-orange">LOCAL COMPILE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          A very solid fork that I've tested extensively. It requires a local compile (check out my <a href="./build_guide_whiplash.html">Whiplash Guide</a>), but it runs great and is heavily secured with firewall containment.
+        </div>
+        <div class="lb-notes">
+          <em>Status:</em> Runs well, but frame rate dips mean it's not quite "playable" by my strict definition yet.
+        </div>
+        <div class="lb-actions">
+          <a href="./build_guide_whiplash.html" class="btn" style="border-color: var(--orange); color: var(--orange);">WHIPLASH GUIDE →</a>
+        </div>
+      </div>
+
+      <!-- 3. ReVIctory -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#3</span>
+            <span class="lb-title"><a href="./build_guide_ReVIctory.html">ReVIctory</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-amd">AMD RDNA 4</span>
+            <span class="card-tag tag-future">VERIFIED BY OTHERS</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          The best option if you are on an AMD card. I can't personally test this one (I'm on an RTX 3060), but I have seen verified runs from trusted users on the RX 9070 XT, and it looks extremely promising at a stable 25–30 FPS.
+        </div>
+        <div class="lb-notes">
+          <em>Status:</em> Based on external verification. If you have an AMD card, this is the one to watch.
+        </div>
+        <div class="lb-actions">
+          <a href="./build_guide_ReVIctory.html" class="btn" style="border-color: var(--amd-red); color: var(--amd-red);">REVICTORY GUIDE →</a>
+        </div>
+      </div>
+    </div> <!-- Ende der gelben Sektion -->
+
+    <!-- NEUE SEKTION FÜR DEAD / NUKED -->
+    <div class="section-label">
+      <span class="glow-box is-red"></span> Nuked / Abandoned (The Rest)
+    </div>
+    <div class="leaderboard-list">
+      <div class="lb-card dead">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">--</span>
+            <span class="lb-title">Dead or Rebrands</span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-dead">NUKED / ABANDONED</span>
+          </div>
+        </div>
+        <div class="lb-desc" style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <p><strong>VIctory-NVIDIA:</strong> Fell off hard. The repository was nuked by Take-Two / GitHub, and the code has been scattered or deleted. Do not use outdated builds.</p>
+          <p><strong>Portheon:</strong> A rebrand of VIctory-NVIDIA. It contains no original code, just repackaged work from the nuked repo. Skip it.</p>
+          <p><strong>Leonida &amp; Others:</strong> Either nuked, completely unstable, or private builds that will never see the light of day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      provided by n0ne · no automated fetching · manual curation
+    </div>
+  </div>
+</body>
+</html>

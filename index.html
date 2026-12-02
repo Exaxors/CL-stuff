@@ -4,7 +4,7 @@
 <link rel="icon" href="./icon.ico" type="image/ico" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>n0ne's CYBERLEEK · Landing Hub</title>
+<title>n0ne's · Landing Hub</title>
 <!-- CRT Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,6 +188,13 @@
     opacity: 0.7;
   }
 
+  .pw-dot.is-manual {
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(255, 51, 85, 0.85);
+    animation: pwBlink 1.2s ease-in-out infinite;
+    opacity: 1;
+  }
+
   @keyframes pwBlink {
     0%, 100% { opacity: 1; }
     50%      { opacity: 0.15; }
@@ -234,10 +241,18 @@
     letter-spacing: 0.4px;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 6px;
   }
 
   .pw-meta .pw-updated.is-stale { color: var(--gold); }
+
+  .pw-cta {
+    font-size: 0.58rem;
+    color: var(--cyan);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
   .footer {
     position: relative;
@@ -519,6 +534,7 @@
       </div>
 
       <div class="trackers-wrap">
+          <!-- PORTWATCH LAB (LEFT) - UNTOUCHED -->
           <a
             class="pw-box"
             id="portwatch-widget"
@@ -551,35 +567,37 @@
           </div>
         </a>
 
-        <div
+        <!-- N0NE'S LEADERBOARD (RIGHT) - MANUAL STATE + LEAD FETCH FROM ./leaderboard.html -->
+        <a
           class="pw-box"
-          id="other-tracker-widget"
-          tabindex="0"
-          aria-label="n0ne's tracker"
-          data-finished="false"
+          id="leaderboard-widget"
+          href="./leaderboard.html"
+          aria-label="Open n0ne's Leaderboard"
+          data-manual-finished="false"
+          data-manual-lead="Foxhound &amp; Ocean Drive"
+          data-leaderboard-url="./leaderboard.html"
         >
           <div class="pw-top">
             <span class="pw-label">
-              <span class="pw-dot" id="ot-dot" aria-hidden="true"></span>
-              <span>n0ne's tracker</span>
+              <span class="pw-dot is-manual" id="lb-dot" aria-hidden="true"></span>
+              <span>n0ne's Leaderboard</span>
             </span>
-            <span class="pw-status is-not-finished" id="ot-status">not finished</span>
+            <span class="pw-status is-finished" id="lb-status">finished</span>
           </div>
 
           <div class="pw-leader-row">
-            <span>Set by</span>
-            <span class="pw-leader">n0ne</span>
+            <span>Lead</span>
+            <span class="pw-leader" id="lb-leader">Foxhound &amp; Ocean Drive</span>
           </div>
 
           <div class="pw-meta">
-            <span class="pw-updated">manual · no data fetched</span>
+            <span class="pw-updated" id="lb-updated">manual · no data fetched</span>
           </div>
 
           <div class="pw-hover-note">
-            <b>n0ne's tracker:</b> Nothing is fetched here. It only shows whether n0ne has marked the effort as finished, and it changes only when n0ne updates it by hand.<br><br>
-            <b>Why the GTA VI Race Tracker is gone:</b> it is no longer updated. It stopped checking the projects after its last check at 00:17 UTC on 28 November 2026, so what it showed will fall out of date.
+            <b>n0ne's Leaderboard:</b> Status manually set by n0ne, lead read from leaderboard.html with manual fallback. Click to open my ranking.
           </div>
-        </div>
+        </a>
       </div>
     </header>
 
@@ -863,20 +881,16 @@ function mountHub() {
   }
 }
 
-/* ───── PortWatch Lab & n0ne's tracker widgets ───── */
+/* ───── PortWatch Lab ───── */
 function mountPortwatch() {
   const pwWidget = document.getElementById("portwatch-widget");
-  const raceWidget = document.getElementById("other-tracker-widget");
-  if (!pwWidget && !raceWidget) return;
+  if (!pwWidget) return;
 
   const pwDot = document.getElementById("pw-dot");
   const pwStatus = document.getElementById("pw-status");
   const pwLeader = document.getElementById("pw-leader");
   const pwNoteLeader = document.getElementById("pw-note-leader");
   const pwUpdated = document.getElementById("pw-updated");
-
-  const otDot = document.getElementById("ot-dot");
-  const otStatus = document.getElementById("ot-status");
 
   function setStatus(el, dot, updatedEl, state, timestamp) {
     if (!state) {
@@ -935,17 +949,102 @@ function mountPortwatch() {
   if (pwStatus) pwStatus.textContent = "loading…";
   if (pwUpdated) pwUpdated.textContent = "fetching…";
 
-  if (raceWidget) {
-    setStatus(otStatus, otDot, null, { finished: raceWidget.dataset.finished === "true" });
-  }
-
   syncPortwatch();
   if (pwWidget) setInterval(syncPortwatch, Number(pwWidget.dataset.pollMs) || 180000);
+}
+
+/* ───── Manual Leaderboard Card (manual status + lead fetch) ───── */
+function extractLeadFromLeaderboardHtml(htmlText, doc) {
+  // 1) Check common data attributes or elements with explicit lead/leader markers
+  const explicitEl =
+    doc.querySelector("[data-lead], [data-leader], #lb-lead, #leaderboard-lead, .leaderboard-lead, .lead-name, .current-lead");
+  if (explicitEl) {
+    const attrVal = explicitEl.getAttribute("data-lead") || explicitEl.getAttribute("data-leader");
+    const candidate = (attrVal || explicitEl.textContent || "").trim();
+    if (candidate) return candidate;
+  }
+
+  // 2) Check first table row or list item if structured as a ranking
+  const firstRow = doc.querySelector("table tbody tr, ol li, ul li");
+  if (firstRow) {
+    const firstCell = firstRow.querySelector("td:nth-child(2), td:first-child, .name, .title") || firstRow;
+    const rowText = (firstCell.textContent || "").replace(/\s+/g, " ").trim();
+    if (rowText && rowText.length <= 80 && !/^#?1\b/.test(rowText)) {
+      return rowText;
+    }
+    if (rowText && rowText.length <= 80) {
+      return rowText.replace(/^#?1[.:\-–—\s]+/, "").trim() || rowText;
+    }
+  }
+
+  // 3) Check inline script JSON or lead variable if present
+  const scriptMatch = htmlText.match(/["']?lead["']?\s*[:=]\s*["']([^"'\n]{2,80})["']/i);
+  if (scriptMatch && scriptMatch[1]) {
+    return scriptMatch[1].trim();
+  }
+
+  return "";
+}
+
+function mountManualLeaderboard() {
+  const lbWidget = document.getElementById("leaderboard-widget");
+  if (!lbWidget) return;
+
+  const lbDot = document.getElementById("lb-dot");
+  const lbStatus = document.getElementById("lb-status");
+  const lbLeader = document.getElementById("lb-leader");
+  const lbUpdated = document.getElementById("lb-updated");
+
+  const finished = lbWidget.dataset.manualFinished === "true";
+  const fallbackLead = (lbWidget.dataset.manualLead || lbLeader?.textContent || "").trim();
+
+  if (lbLeader && fallbackLead) {
+    lbLeader.textContent = fallbackLead;
+  }
+  if (lbStatus) {
+    lbStatus.textContent = finished ? "finished" : "not finished";
+    lbStatus.classList.toggle("is-finished", finished);
+    lbStatus.classList.toggle("is-not-finished", !finished);
+  }
+  if (lbDot) {
+    lbDot.classList.remove("is-stale");
+    lbDot.classList.toggle("is-finished", finished);
+    lbDot.classList.toggle("is-manual", !finished);
+  }
+
+  const lbUrl = lbWidget.dataset.leaderboardUrl;
+  if (!lbUrl) return;
+
+  const sep = lbUrl.includes("?") ? "&" : "?";
+  fetch(`${lbUrl}${sep}t=${Date.now()}`, { cache: "no-store" })
+    .then((res) => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    })
+    .then((htmlText) => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, "text/html");
+      const fetchedLead = extractLeadFromLeaderboardHtml(htmlText, doc);
+      if (fetchedLead && lbLeader) {
+        lbLeader.textContent = fetchedLead;
+        if (lbUpdated) {
+          lbUpdated.textContent = "manual · lead synced";
+        }
+      } else if (lbUpdated) {
+        lbUpdated.textContent = "manual · no data fetched";
+      }
+    })
+    .catch(() => {
+      if (lbUpdated) {
+        lbUpdated.textContent = "manual · no data fetched";
+      }
+    });
 }
 
 window.addEventListener("DOMContentLoaded", () => {
   mountHub();
   mountPortwatch();
+  mountManualLeaderboard();
 });
 </script>
 </body>

@@ -346,12 +346,13 @@
         <div class="sub">LARP RELEASE BUILD (CNF) · WINDOWS 10/11 X64 · NVIDIA GPU · GAMEPADS &amp; DLSS/FSR</div>
         <div class="badge-row">
           <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>CNF / larp</span>
-          <span class="card-tag tag-orange">Gofile + src + VirusTotal</span>
+          <span class="card-tag tag-orange">Gofile + GitHub/Codeberg</span>
           <span class="card-tag tag-external">DLSS &amp; Frame Generation</span>
         </div>
       </div>
       <div class="btn-group">
         <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ GOFILE PACKAGE ↗</a>
+        <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ GITHUB ↗</a>
         <a href="./index.html" class="btn">← BACK TO HUB</a>
       </div>
     </header>
@@ -364,11 +365,12 @@
       </div>
       <div id="quick-fixes-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>Why the zip is huge / AV warnings:</strong> <code>larp.zip</code> is large in comparison and bundled alongside a <code>src</code> folder in the <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile bundle</a>. Check the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and inspect the <code>src</code> folder before running anything.</li>
-          <li><strong>Slow first loads:</strong> Normal while shaders translate into <code>cache\</code> during initial runs. Once <code>cache\</code> is populated, subsequent loads are faster.</li>
-          <li><strong>GPU memory filling up / texture issues:</strong> Lower the streamed texture budget in <code>options.ini</code> (the file explains each line and is read at each launch), or start with <code>series-s.cmd</code> instead of <code>series-x.cmd</code>.</li>
+          <li><strong>Why the zip is huge / AV warnings:</strong> <code>larp.zip</code> bundles the full runtime and is large by nature; review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and the public source on <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a> / <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">Codeberg</a> before running.</li>
+          <li><strong>Slow first loads / frozen input:</strong> Normal while shaders compile into <code>cache\</code>. Input is intentionally held until the pipeline compilation counter hits 100%. Once <code>cache\</code> is populated, loads are faster.</li>
+          <li><strong>GPU memory filling up / texture issues:</strong> Lower the streamed texture budget in <code>options.ini</code> (e.g. <code>stream_budget = 2500</code> or <code>2000</code>), or start with <code>series-s.cmd</code> instead of <code>series-x.cmd</code>.</li>
+          <li><strong>GPU device removed (<code>-2005270523</code>):</strong> On NVIDIA, run the shader-heap fix from Admin PowerShell: <code>&amp; "C:\path\to\Larp\runtime\bin\larp.exe" nv-profile --mb 2048</code> (or <code>--mb 1024</code> for 8 GB VRAM).</li>
           <li><strong>Wrong game folder or path changed:</strong> Run <code>configure.cmd</code> again to point to the folder containing <code>game_scarlett_master.exe</code>.</li>
-          <li><strong>Need to report an issue:</strong> Share <code>logs\play.log</code> (and check <code>BUILD.txt</code> to note which build you are running).</li>
+          <li><strong>Need to report an issue:</strong> Generate a sanitized log archive with <code>larp.exe zip-logs</code> (strips your Windows username) and share the resulting <code>logs\larp-logs-*.zip</code> along with your GPU/driver/CPU/RAM in <a href="https://github.com/gamingwithhomie/larp/issues" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Issues</a> or the <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">Fluxer channel</a>.</li>
         </ul>
       </div>
     </section>
@@ -380,10 +382,11 @@
       </div>
       <div id="about-cnf-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>Package Contents:</strong> The <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile folder</a> is the sole download source and contains <code>larp.zip</code> (the CNF release build) plus a <code>src</code> folder so you can inspect the source code.</li>
-          <li><strong>Folder Layout Once Unpacked:</strong> <code>bin\</code> holds the program, <code>BUILD.txt</code> states which build it is, <code>cache\</code> stores translated shaders, <code>data\</code> stores game saves and settings, and <code>logs\play.log</code> logs runtime output.</li>
-          <li><strong>Upscaling &amp; Frame Gen:</strong> Supports DLSS or FSR (mode, sharpening, frame generation via DLSS or FSR) and Reflex, configured in-game via <strong>F10</strong> and persisted for the next launch.</li>
-          <li><strong>Gamepad Support:</strong> Supports Xbox controllers as well as DualShock 4 and DualSense controllers over USB or Bluetooth.</li>
+          <li><strong>Package Contents:</strong> The <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile folder</a> contains the full <code>larp.zip</code> (current build <strong>1.0.11</strong>) plus a <code>src</code> folder to inspect the source.</li>
+          <li><strong>Community &amp; Mirrors:</strong> Community forks live on <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a> and <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">Codeberg</a>; release announcements, AMD/Linux testing, troubleshooting and backup updates are in the <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">Fluxer channel</a>.</li>
+          <li><strong>Folder Layout Once Unpacked:</strong> <code>runtime\bin\</code> holds <code>larp.exe</code> (plus <code>dlss\</code>, <code>fsr\</code>, <code>shader-replace\</code>), <code>BUILD.txt</code> states the build, <code>cache\</code> stores translated shaders, <code>data\</code> stores saves/settings, and <code>logs\</code> holds runtime logs.</li>
+          <li><strong>Upscaling &amp; Frame Gen:</strong> DLSS or FSR (mode, sharpening, frame generation) plus Reflex, configured in-game via <strong>F10</strong> and persisted for the next launch.</li>
+          <li><strong>Gamepad Support:</strong> Xbox controllers, plus native DualShock 4 / DualSense (USB or Bluetooth) with rumble, lightbar and adaptive triggers.</li>
         </ul>
       </div>
     </section>
@@ -396,31 +399,21 @@
       <div id="headsup-body" class="collapsible-body">
         <ul class="info-list">
           <li><strong>System Requirements:</strong> Windows 10/11 x64, an <strong>NVIDIA card with a current driver</strong>, and your own Xbox Series game files (the folder containing <code>game_scarlett_master.exe</code>).</li>
-          <li><strong>Verify &amp; Inspect First:</strong> Only download from the provided <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile link</a>. Because <code>larp.zip</code> is large in comparison, review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and check the <code>src</code> folder before running.</li>
-          <li><strong>Updates Note:</strong> Unpack a new release into a <strong>new folder</strong> and move <code>data\</code> (plus <code>cache\</code> and <code>game-dir.txt</code>) over; <code>options.ini</code> ships with the new package, so re-apply your custom values there.</li>
+          <li><strong>Verify &amp; Inspect First:</strong> Only download from the provided <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile link</a>. Review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and inspect <code>src</code> / the public repos before running.</li>
+          <li><strong>Updates Note:</strong> For normal point releases, just replace <code>runtime\bin\larp.exe</code> with the newest one — everything else stays. On a <strong>major</strong> update, unpack into a fresh folder and move <code>data\</code> (plus <code>cache\</code> and <code>game-dir.txt</code>) over; re-apply custom <code>options.ini</code> values.</li>
         </ul>
       </div>
     </section>
 
     <section class="collapsible-box box-orange">
       <div class="collapsible-head">
-        <div class="collapsible-title">★ BEFORE START · NVIDIA PROFILE INSPECTOR (CNF)</div>
+        <div class="collapsible-title">★ BEFORE START · NVIDIA SHADER HEAP (CNF)</div>
         <button type="button" class="btn toggle-box-btn" data-target="before-start-npi-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
       </div>
       <div id="before-start-npi-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>Download:</strong> <a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases/download/v3.0.2.3/nvidiaProfileInspector.zip" target="_blank" rel="noopener noreferrer" class="inline-link">nvidiaProfileInspector.zip (v3.0.2.3)</a></li>
-          <li><strong>1.</strong> launch <code>nvidiaProfileInspector.exe</code></li>
-          <li><strong>2.</strong> top left, click new, name it <code>cnf</code></li>
-          <li><strong>3.</strong> right side next to search, click sort icon (three horizontal bars)</li>
-          <li><strong>4.</strong> tick all the boxes</li>
-          <li><strong>5.</strong> search settings for <code>0x001abc0f</code></li>
-          <li><strong>6.</strong> change <code>0x00000000</code> to <code>0x40000000</code></li>
-          <li><strong>7.</strong> topbar, click add application (green button)</li>
-          <li><strong>8.</strong> browse to game, select <code>game_scarlett_master.exe</code>, click ok</li>
-          <li><strong>9.</strong> topbar, click add application (green button)</li>
-          <li><strong>10.</strong> search for cnf's .exe, <code>victory.exe</code>, click ok</li>
-          <li><strong>11.</strong> topright, apply changes</li>
+          <li><strong>Easiest way (Admin PowerShell, one line):</strong> <code>&amp; "C:\path\to\Larp\runtime\bin\larp.exe" nv-profile --mb 2048</code> — use <code>--mb 1024</code> for 8 GB VRAM cards. No NVIDIA Profile Inspector needed.</li>
+          <li><strong>Manual way (Profile Inspector):</strong> download <a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases/download/v3.0.2.3/nvidiaProfileInspector.zip" target="_blank" rel="noopener noreferrer" class="inline-link">nvidiaProfileInspector.zip (v3.0.2.3)</a>, launch it, create a profile named <code>cnf</code>, sort settings (three-bar icon), tick all boxes, search <code>0x001abc0f</code>, change <code>0x00000000</code> to <code>0x40000000</code>, add both <code>game_scarlett_master.exe</code> and <code>larp.exe</code> as applications, then apply changes.</li>
         </ul>
       </div>
     </section>
@@ -433,18 +426,18 @@
         <div class="step-left">
           <span class="step-num">1</span>
           <div>
-            <div class="panel-title">Download and Unpack the Launcher</div>
-            <div class="panel-desc">Est. time: ~1 min · Grab the ready-made zip from GitHub.</div>
+            <div class="panel-title">Download and Unpack the Full Package</div>
+            <div class="panel-desc">Est. time: ~1 min · First install needs the whole zip with its folder structure.</div>
           </div>
         </div>
         <span class="card-tag tag-external">Part 1 · Download</span>
       </div>
       <ul class="info-list">
-        <li>Open the <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile folder</a> (the only download source) and review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> for <code>larp.zip</code>.</li>
-        <li>Check the <code>src</code> folder if you want to look at the source, then unpack <code>larp.zip</code> into its own folder.</li>
+        <li>Open the <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile folder</a> and review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> for <code>larp.zip</code>.</li>
+        <li>Inspect <code>src</code> or the <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a> / <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">Codeberg</a> repos if you want, then unpack <code>larp.zip</code> into its own folder.</li>
       </ul>
       <div class="verify-box">
-        <strong>Check:</strong> You see <code>configure.cmd</code>, <code>series-x.cmd</code>, <code>series-s.cmd</code>, <code>options.ini</code>, <code>BUILD.txt</code>, and <code>bin\</code> inside the unpacked folder.
+        <strong>Check:</strong> You see <code>configure.cmd</code>, <code>series-x.cmd</code>, <code>series-s.cmd</code>, <code>options.ini</code>, <code>BUILD.txt</code>, and <code>runtime\bin\</code> inside the unpacked folder.
       </div>
     </article>
 
@@ -461,8 +454,8 @@
         <span class="card-tag tag-internal">Part 2 · First Run</span>
       </div>
       <ul class="info-list">
-        <li>Run <code>configure.cmd</code> once to set the game's folder (the folder containing <code>game_scarlett_master.exe</code>).</li>
-        <li>Run <code>configure.cmd</code> again any time you need to change that folder later.</li>
+        <li>Run <code>configure.cmd</code> once to set the game's folder (the folder containing <code>game_scarlett_master.exe</code> and the <code>.rpf</code> files).</li>
+        <li>Re-run <code>configure.cmd</code> any time you need to change that folder later.</li>
       </ul>
       <div class="verify-box">
         <strong>Check:</strong> Your game folder is configured without errors.
@@ -475,18 +468,19 @@
         <div class="step-left">
           <span class="step-num">3</span>
           <div>
-            <div class="panel-title">Configure DLSS &amp; Frame Generation</div>
-            <div class="panel-desc">Est. time: ~3–5 min · This is what makes foxhound special, but it requires an extra download.</div>
+            <div class="panel-title">Configure Performance, DLSS &amp; Frame Generation</div>
+            <div class="panel-desc">Est. time: ~3–5 min · Set the shader heap once, then tune <code>options.ini</code>.</div>
           </div>
         </div>
         <span class="card-tag tag-future">Part 3 · DLSS Setup</span>
       </div>
       <ul class="info-list">
-        <li>Open <code>options.ini</code> in a text editor before launching—it sets the <strong>frame-rate cap</strong> and the game's <strong>budget for streamed textures</strong>, and explains each line inside the file.</li>
-        <li>If your GPU memory fills up, lower the streamed texture budget in <code>options.ini</code> (read at each launch).</li>
+        <li><strong>NVIDIA shader heap (once):</strong> from <strong>Admin PowerShell</strong> run <code>&amp; "C:\path\to\Larp\runtime\bin\larp.exe" nv-profile --mb 2048</code> (or <code>--mb 1024</code> for 8 GB VRAM). This avoids the "GPU device removed" error.</li>
+        <li>Open <code>options.ini</code> in a text editor before launching — it sets the <strong>frame-rate cap</strong> and the <strong>budget for streamed textures</strong> (e.g. <code>stream_budget = 2500</code>), and explains each line inside the file.</li>
+        <li>If your GPU memory fills up, lower the streamed texture budget (read at each launch).</li>
       </ul>
       <div class="verify-box">
-        <strong>Check:</strong> Your frame-rate cap and streamed texture budget in <code>options.ini</code> are saved.
+        <strong>Check:</strong> The <code>nv-profile</code> command completes, and your frame-rate cap and streamed texture budget in <code>options.ini</code> are saved.
       </div>
     </article>
 
@@ -503,8 +497,8 @@
         <span class="card-tag tag-internal">Part 4 · Settings</span>
       </div>
       <ul class="info-list">
-        <li>Run <code>series-x.cmd</code> to start the game as an <strong>Xbox Series X</strong>, or <code>series-s.cmd</code> to start it as an <strong>Xbox Series S</strong>.</li>
-        <li><strong>How to enable the intro video:</strong> Append <code>-Intro</code> when running either launch script from Command Prompt (or a shortcut/batch file), such as <code>series-x.cmd -Intro</code> or <code>series-s.cmd -Intro</code>.</li>
+        <li>Run <code>series-x.cmd</code> to start the game as an <strong>Xbox Series X</strong> (16 GB+ VRAM), or <code>series-s.cmd</code> as an <strong>Xbox Series S</strong> (8–12 GB VRAM, recommended for most).</li>
+        <li><strong>How to enable the intro video:</strong> Append <code>-Intro</code> when running either launch script, e.g. <code>series-x.cmd -Intro</code> or <code>series-s.cmd -Intro</code>.</li>
       </ul>
       <div class="code-block">
         <div class="code-head">
@@ -532,11 +526,11 @@
         <span class="card-tag tag-internal">Part 5 · First Run</span>
       </div>
       <ul class="info-list">
-        <li>Translated shaders are written into <code>cache\</code> during the first runs, so initial loads are slow.</li>
-        <li>Connect an Xbox pad, or a DualShock 4 / DualSense pad over USB or Bluetooth if playing with a controller.</li>
+        <li>Translated shaders are written into <code>cache\</code> during the first runs. <strong>Input is intentionally held</strong> until the pipeline compilation counter at the top of the window hits 100% — this is normal.</li>
+        <li>Connect an Xbox pad, or a DualShock 4 / DualSense pad over USB or Bluetooth if playing with a controller. Close Steam / DS4Windows so they don't hijack it.</li>
       </ul>
       <div class="verify-box">
-        <strong>Check:</strong> Shaders populate in <code>cache\</code> and your gamepad / keyboard inputs respond.
+        <strong>Check:</strong> Shaders populate in <code>cache\</code> and your gamepad / keyboard inputs respond after compilation finishes.
       </div>
     </article>
 
@@ -553,8 +547,9 @@
         <span class="card-tag tag-external">Part 6 · In-Game</span>
       </div>
       <ul class="info-list">
-        <li><strong>F9:</strong> Shows the performance panel (frame rate and frame time, memory).</li>
-        <li><strong>F10:</strong> Opens the settings menu for the upscaler (<strong>DLSS</strong> or <strong>FSR</strong>) with its mode and sharpening, frame generation (<strong>DLSS</strong> or <strong>FSR</strong>), and <strong>Reflex</strong>—kept for the next launch.</li>
+        <li><strong>F9:</strong> Shows the performance panel (frame rate, frame time, memory).</li>
+        <li><strong>F10:</strong> Opens the settings menu for the upscaler (<strong>DLSS</strong> or <strong>FSR</strong>) with mode and sharpening, frame generation, and <strong>Reflex</strong> — kept for the next launch.</li>
+        <li><strong>Mouse &amp; keyboard:</strong> supported via raw input; customize keys in an optional <code>controls.ini</code>.</li>
       </ul>
       <div class="verify-box">
         <strong>Check:</strong> <strong>F9</strong> toggles performance metrics and <strong>F10</strong> opens and saves upscaler/FG/Reflex settings.
@@ -564,16 +559,17 @@
     <!-- SOURCE & VIRUSTOTAL (COLLAPSED) -->
     <section class="collapsible-box box-blue" style="margin-top: 1rem;">
       <div class="collapsible-head">
-        <div class="collapsible-title">🔍 SOURCE FOLDER &amp; VIRUSTOTAL SCAN</div>
+        <div class="collapsible-title">🔍 SOURCE, MIRRORS &amp; VIRUSTOTAL SCAN</div>
         <button type="button" class="btn toggle-box-btn" data-target="src-vt-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
       </div>
       <div id="src-vt-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li><strong>Only Download Source:</strong> <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/QE5eENAE</a> includes the <code>src</code> folder (to look at the source) alongside <code>larp.zip</code> (the CNF build).</li>
-          <li><strong>VirusTotal Scan:</strong> Because <code>larp.zip</code> is huge in comparison, review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal file analysis</a> before extracting or running.</li>
+          <li><strong>Download Source:</strong> <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/QE5eENAE</a> includes the <code>src</code> folder alongside <code>larp.zip</code> (current build <strong>1.0.11</strong>).</li>
+          <li><strong>Mirrors:</strong> <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/gamingwithhomie/larp</a> · <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">codeberg.org/gamingwithhomie/larp</a> · <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer.gg/AIsq2bg7</a></li>
+          <li><strong>VirusTotal Scan:</strong> <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal file analysis</a> — review before extracting or running.</li>
         </ul>
         <div class="verify-box">
-          <strong>Check:</strong> You downloaded from the Gofile link, checked the VirusTotal scan, and inspected <code>src</code> if desired.
+          <strong>Check:</strong> You downloaded from the Gofile link, checked the VirusTotal scan, and inspected <code>src</code> / the public repos if desired.
         </div>
       </div>
     </section>
@@ -591,11 +587,11 @@
         <span class="card-tag tag-future">Data &amp; Updates</span>
       </div>
       <ul class="info-list">
-        <li><strong>Runtime Folders &amp; Files:</strong> <code>cache\</code> holds translated shaders, <code>data\</code> holds game saves and settings, <code>logs\play.log</code> is the log to hand on when reporting a problem, <code>bin\</code> is the program, and <code>BUILD.txt</code> says which build it is.</li>
-        <li><strong>Updating:</strong> Unpack the new package into a new folder and move <code>data\</code> (and <code>cache\</code>, <code>game-dir.txt</code>) over; <code>options.ini</code> comes with the package, so set your values again.</li>
+        <li><strong>Runtime Folders &amp; Files:</strong> <code>cache\</code> holds translated shaders, <code>data\</code> holds game saves and settings, <code>logs\</code> holds runtime logs (use <code>larp.exe zip-logs</code> for a shareable archive), <code>runtime\bin\</code> is the program, and <code>BUILD.txt</code> says which build it is.</li>
+        <li><strong>Updating:</strong> For normal releases, just replace <code>runtime\bin\larp.exe</code> with the newest one — everything else stays the same. On a <strong>major</strong> update, unpack into a fresh folder and move <code>data\</code> (plus <code>cache\</code>, <code>game-dir.txt</code>) over; <code>options.ini</code> ships with the package, so re-apply your values.</li>
       </ul>
       <div class="path-copy-bar">
-        <code id="save-dest-path">logs\play.log</code>
+        <code id="save-dest-path">logs\larp-logs-*.zip</code>
         <button type="button" class="btn copy-btn" data-target="save-dest-path">COPY LOG PATH</button>
       </div>
       <div class="verify-box">
@@ -603,7 +599,7 @@
       </div>
     </section>
 
-    <div class="footer">provided by n0ne · CNF (larp) guide · <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/QE5eENAE</a></div>
+    <div class="footer">provided by n0ne · CNF (larp) guide · <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/QE5eENAE</a> · <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">github</a> · <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">codeberg</a> · <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer</a></div>
   </div>
 
   <div id="copy-toast" class="toast">✓ Copied to clipboard</div>

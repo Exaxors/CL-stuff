@@ -697,15 +697,15 @@ const CORE_MODULES = [
 
 const BUILD_GUIDES = [
   {
-    id: "foxhound-guide",
-    badge: "FOXHOUND",
+    id: "darner-guide",
+    badge: "DARNER",
     badgeClass: "tag-internal",
-    badge2: "NVIDIA DLSS",
+    badge2: "NVIDIA DLSS / FSR 3",
     badge2Class: "tag-external",
     glowClass: "is-gold",
-    title: "foxhound Build & Run Guide",
-    description: "Ready-made release setup for foxhound (NVIDIA RTX), DLSS & Frame Gen, in-game F1 menu, and quick fixes.",
-    href: "./build_guide_foxhound.html",
+    title: "Darner Build & Run Guide",
+    description: "Release & source build setup for Darner (NVIDIA RTX), DLSS & FSR 3 Frame Gen, F1 menu, and troubleshooting.",
+    href: "./build_guide_darner.html",
     external: false
   },
   {
@@ -745,7 +745,7 @@ let gatewayAttemptCount = 0;
 
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "whiplash-guide" || item.id === "foxhound-guide" || item.id === "revictory-guide";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "whiplash-guide" || item.id === "darner-guide" || item.id === "revictory-guide";
   const glowClass = item.glowClass || "is-gold"; // Defaults to gold for build guides
   const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";

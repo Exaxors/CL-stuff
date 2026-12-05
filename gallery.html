@@ -36,13 +36,7 @@
     content: "";
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 4px,
-      rgba(0, 0, 0, 0.04) 4px,
-      rgba(0, 0, 0, 0.04) 8px
-    );
+    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0, 0, 0, 0.04) 4px, rgba(0, 0, 0, 0.04) 8px);
     pointer-events: none;
     z-index: 9999;
   }
@@ -89,6 +83,42 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+  }
+
+  .main-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.8rem;
+  }
+
+  .main-tab {
+    background: var(--bg);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    flex: 1;
+    text-align: center;
+  }
+
+  .main-tab.active {
+    background: rgba(0, 100, 236, 0.18);
+    border-color: var(--neon);
+    color: var(--text-bright);
+    box-shadow: 0 0 15px rgba(0, 100, 236, 0.3) inset;
+  }
+
+  .main-tab:hover:not(.active) {
+    border-color: var(--cyan);
+    color: var(--text-bright);
   }
 
   .btn {
@@ -154,23 +184,10 @@
     min-width: 240px;
   }
 
-  select.filter-select.unselected {
-    color: #888888;
-  }
-
-  select.filter-select option {
-    color: var(--text-bright);
-    background: var(--card);
-  }
-
-  select.filter-select option.placeholder-opt {
-    color: #888888;
-  }
-
-  select.filter-select:focus {
-    outline: none;
-    border-color: var(--neon);
-  }
+  select.filter-select.unselected { color: #888888; }
+  select.filter-select option { color: var(--text-bright); background: var(--card); }
+  select.filter-select option.placeholder-opt { color: #888888; }
+  select.filter-select:focus { outline: none; border-color: var(--neon); }
 
   .cat-tabs {
     display: flex;
@@ -188,10 +205,7 @@
     min-width: 210px;
   }
 
-  input[type="search"]:focus {
-    outline: none;
-    border-color: var(--neon);
-  }
+  input[type="search"]:focus { outline: none; border-color: var(--neon); }
 
   .gallery-grid {
     display: grid;
@@ -238,6 +252,20 @@
     transform: scale(1.02);
   }
 
+  .video-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 5, 13, 0.7);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
   .missing-badge {
     padding: 0.5rem;
     text-align: center;
@@ -267,6 +295,8 @@
     display: inline-block;
     width: fit-content;
   }
+
+  .media-cat.video-tag { color: var(--gold); }
 
   .media-title {
     color: var(--text-bright);
@@ -314,9 +344,7 @@
     justify-content: center;
   }
 
-  .lightbox.open {
-    display: flex;
-  }
+  .lightbox.open { display: flex; }
 
   .lightbox-box {
     max-width: 1100px;
@@ -340,7 +368,7 @@
     padding-bottom: 0.5rem;
   }
 
-  .lightbox-img-wrap {
+  .lightbox-media-wrap {
     flex: 1;
     min-height: 0;
     display: flex;
@@ -352,11 +380,25 @@
     padding: 0.5rem;
   }
 
-  .lightbox-img-wrap img {
+  .lightbox-media-wrap img {
     max-width: 100%;
     max-height: 70vh;
     object-fit: contain;
     display: block;
+  }
+
+  /* Standardmäßig sind Videos geflippt */
+  .lightbox-media-wrap video {
+    max-width: 100%;
+    max-height: 70vh;
+    outline: none;
+    transform: scaleX(-1); 
+    transition: transform 0.3s ease;
+  }
+
+  /* Wenn der Button gedrückt wird, setzen wir diese Klasse auf den Container */
+  .lightbox-media-wrap.original-video video {
+    transform: scaleX(1);
   }
 
   .lightbox-footer {
@@ -385,6 +427,7 @@
     .header h1 { font-size: 1.05rem; }
     select.filter-select, input[type="search"] { width: 100%; min-width: 0; }
     .gallery-grid { grid-template-columns: 1fr; }
+    .main-tabs { flex-direction: column; }
   }
 </style>
 </head>
@@ -399,6 +442,12 @@
         <a href="./index.html" class="btn accent">← HUB</a>
       </div>
     </header>
+
+    <!-- Main Tabs -->
+    <div class="main-tabs">
+      <button class="main-tab active" id="tabImages" data-type="images">IMAGES</button>
+      <button class="main-tab" id="tabVideos" data-type="videos">VIDEOS</button>
+    </div>
 
     <div class="controls-row">
       <div class="filter-cluster">
@@ -415,7 +464,7 @@
     <div class="footer">provided by n0ne</div>
   </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media preview">
     <div class="lightbox-box">
       <div class="lightbox-top">
         <div>
@@ -425,12 +474,15 @@
         </div>
         <button type="button" class="btn" id="lbClose">CLOSE [ESC]</button>
       </div>
-      <div class="lightbox-img-wrap">
-        <img id="lbImg" src="" alt="" />
+      <div class="lightbox-media-wrap" id="lbMediaContainer">
+        <!-- Media injected here -->
       </div>
       <div class="lightbox-footer">
         <span id="lbPath"></span>
-        <a id="lbRawLink" href="#" target="_blank" rel="noopener noreferrer" class="btn">OPEN RAW IMAGE →</a>
+        <div style="display:flex; gap: 8px;">
+          <button type="button" class="btn" id="lbFlipBtn" style="display: none;">FLIP HORIZONTAL</button>
+          <a id="lbRawLink" href="#" target="_blank" rel="noopener noreferrer" class="btn">OPEN RAW FILE →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -439,6 +491,7 @@
 const MANIFEST_PATH = "./media/manifest.json";
 let manifestError = "";
 let allItems = [];
+let activeTab = "images";
 let activeFilter = "";
 let searchQuery = "";
 
@@ -470,138 +523,90 @@ function toMediaRelativeSrc(rawVal, fallbackFolder = "") {
   return `./media/${cleaned}`;
 }
 
-function parseSheetPathMeta(cleanSrc) {
-  const norm = String(cleanSrc).split("\\").join("/");
-  const match = norm.match(/(?:^|\/)_sheets\/([^/]+)\/([^/]+)\/([^/]+)\/([^/]+)$/);
-  if (!match) return null;
-  return {
-    group: match[1],
-    database: match[2],
-    resolution: match[3],
-    filename: match[4],
-  };
-}
-
 function normalizeManifest(manifestObj) {
   const items = [];
   if (!manifestObj || typeof manifestObj !== "object") return items;
 
-  // every list in the manifest is a category (named after its folder), except the sheet lists
-  const topCategories = Object.keys(manifestObj).filter(
-    (k) => Array.isArray(manifestObj[k]) && k !== "sheets" && k !== "entries"
-  );
-  topCategories.forEach((catKey) => {
-    const arr = manifestObj[catKey];
+  // Process "images" section
+  const imgSection = manifestObj.images || {};
+  Object.keys(imgSection).forEach((catKey) => {
+    const arr = imgSection[catKey];
     if (!Array.isArray(arr)) return;
     arr.forEach((entry) => {
       if (!entry) return;
-      const rawVal = typeof entry === "string"
-        ? entry.trim()
-        : String(entry.file || entry.path || entry.src || entry.name || "").trim();
+      const rawVal = typeof entry === "string" ? entry.trim() : String(entry.file || entry.path || "").trim();
       if (!rawVal) return;
-
-      const src = toMediaRelativeSrc(rawVal, catKey);
+      const src = toMediaRelativeSrc(rawVal, `images/${catKey}`);
       if (!src) return;
-      const displayName = rawVal.split("/").pop();
-
+      
       items.push({
         category: catKey,
         group: catKey,
         database: "",
         resolution: "",
-        isSheet: false,
-        file: displayName,
+        isVideo: false,
+        file: rawVal.split("/").pop(),
         src,
-        title: displayName,
+        title: rawVal.split("/").pop(),
         caption: `Category: ${catKey} | Path: ${src}`,
       });
     });
   });
 
-  const sheetList = Array.isArray(manifestObj.sheets)
-    ? manifestObj.sheets
-    : Array.isArray(manifestObj.entries)
-    ? manifestObj.entries
-    : [];
-
-  sheetList.forEach((entry) => {
-    if (!entry) return;
-    const rawPath = String(entry.path || entry.src || entry.id || entry.file || "").trim();
-    if (!rawPath) return;
-
-    const src = toMediaRelativeSrc(rawPath);
-    if (!src) return;
-    const meta = parseSheetPathMeta(src);
-    const dbKey = entry.database || (meta ? meta.database : entry.category || "sheets");
-    const res = entry.resolution || (meta ? meta.resolution : "");
-    const grp = entry.group || (meta ? meta.group : "");
-    const fname = entry.name || (meta ? meta.filename : src.split("/").pop());
-
-    items.push({
-      category: dbKey,
-      group: grp,
-      database: dbKey,
-      resolution: res,
-      isSheet: true,
-      file: meta ? `${meta.group}/${meta.database}/${meta.resolution}/${meta.filename}` : fname,
-      src,
-      title: String(entry.title || `${dbKey}${res ? ` · ${res}` : ""} · ${fname}`),
-      caption: String(entry.caption || `Path: ${src}`),
+  // Process "videos" section
+  const vidSection = manifestObj.videos || {};
+  Object.keys(vidSection).forEach((catKey) => {
+    const arr = vidSection[catKey];
+    if (!Array.isArray(arr)) return;
+    arr.forEach((entry) => {
+      if (!entry) return;
+      const rawVal = typeof entry === "string" ? entry.trim() : String(entry.file || entry.path || "").trim();
+      if (!rawVal) return;
+      const src = toMediaRelativeSrc(rawVal, `videos/${catKey}`);
+      if (!src) return;
+      
+      items.push({
+        category: catKey,
+        group: catKey,
+        database: "",
+        resolution: "",
+        isVideo: true,
+        file: rawVal.split("/").pop(),
+        src,
+        title: rawVal.split("/").pop(),
+        caption: `Category: ${catKey} | Path: ${src}`,
+      });
     });
-  });
-
-  items.sort((a, b) => {
-    const cCmp = (a.category || "").localeCompare(b.category || "");
-    if (cCmp !== 0) return cCmp;
-    return (a.src || "").localeCompare(b.src || "");
   });
 
   return items;
 }
 
-function getSheetDatabases() {
-  return Array.from(
-    new Set(allItems.filter((i) => i.isSheet && i.database).map((i) => i.database))
-  ).sort((a, b) => a.localeCompare(b));
-}
-
-function groupOf(item) {
-  return item.group || item.database || "sheets";
-}
-
-function getSheetGroups() {
-  return Array.from(
-    new Set(allItems.filter((i) => i.isSheet).map(groupOf))
-  ).sort((a, b) => a.localeCompare(b));
+function getCurrentTabItems() {
+  return allItems.filter(i => (activeTab === "videos" ? i.isVideo : !i.isVideo));
 }
 
 function getTopCategories() {
   return Array.from(
-    new Set(allItems.filter((i) => !i.isSheet && i.category).map((i) => i.category))
+    new Set(getCurrentTabItems().map((i) => i.category))
   ).sort((a, b) => a.localeCompare(b));
 }
 
 function renderFilterControls() {
   const selectEl = document.getElementById("filterSelect");
   const tabsEl = document.getElementById("categoryTabs");
-  const totalCount = allItems.length;
-  const sheetCount = allItems.filter((i) => i.isSheet).length;
+  const tabItems = getCurrentTabItems();
+  const totalCount = tabItems.length;
   const topCats = getTopCategories();
-  const groups = getSheetGroups();
   const prevVal = activeFilter;
 
   const options = [
     `<option value="" class="placeholder-opt"${prevVal === "" ? " selected" : ""}>select a filter</option>`,
     `<option value="all"${prevVal === "all" ? " selected" : ""}>all (${totalCount})</option>`,
     ...topCats.map((cat) => {
-      const cnt = allItems.filter((i) => !i.isSheet && i.category === cat).length;
+      const cnt = tabItems.filter((i) => i.category === cat).length;
       return `<option value="cat:${cat}"${prevVal === `cat:${cat}` ? " selected" : ""}>${cat} (${cnt})</option>`;
-    }),
-    ...(sheetCount ? [`<option value="sheets"${prevVal === "sheets" ? " selected" : ""}>sheets (${sheetCount})</option>`] : []),
-    ...groups.map((g) => {
-      const cnt = allItems.filter((i) => i.isSheet && groupOf(i) === g).length;
-      return `<option value="grp:${g}"${prevVal === `grp:${g}` ? " selected" : ""}>${g} (${cnt})</option>`;
-    }),
+    })
   ];
 
   selectEl.innerHTML = options.join("");
@@ -611,13 +616,8 @@ function renderFilterControls() {
     { key: "all", label: `all (${totalCount})` },
     ...topCats.map((cat) => ({
       key: `cat:${cat}`,
-      label: `${cat} (${allItems.filter((i) => !i.isSheet && i.category === cat).length})`,
-    })),
-    ...(sheetCount ? [{ key: "sheets", label: `sheets (${sheetCount})` }] : []),
-    ...groups.map((g) => ({
-      key: `grp:${g}`,
-      label: `${g} (${allItems.filter((i) => i.isSheet && groupOf(i) === g).length})`,
-    })),
+      label: `${cat} (${tabItems.filter((i) => i.category === cat).length})`,
+    }))
   ];
 
   tabsEl.innerHTML = tabDefs
@@ -662,13 +662,34 @@ function attachImageLoader(imgEl, thumbEl, src) {
 
 function openLightbox(item) {
   const safeSrc = encodePathSegments(item.src);
-  document.getElementById("lbCategory").textContent = item.database || item.category;
+  const container = document.getElementById("lbMediaContainer");
+  const flipBtn = document.getElementById("lbFlipBtn");
+  
+  container.innerHTML = ""; 
+  container.classList.remove("original-video"); // Reset flip state on open
+  flipBtn.style.display = "none";
+
+  if (item.isVideo) {
+    const video = document.createElement("video");
+    video.src = safeSrc;
+    video.controls = true;
+    video.autoplay = true;
+    container.appendChild(video);
+    
+    // Show flip button for videos
+    flipBtn.style.display = "inline-flex";
+  } else {
+    const img = document.createElement("img");
+    img.src = safeSrc;
+    img.alt = item.title;
+    container.appendChild(img);
+  }
+
+  document.getElementById("lbCategory").textContent = item.category;
+  document.getElementById("lbCategory").className = `media-cat ${item.isVideo ? 'video-tag' : ''}`;
   document.getElementById("lbTitle").textContent = item.title;
   document.getElementById("lbCaption").textContent = item.caption || "";
   document.getElementById("lbCaption").style.display = item.caption ? "block" : "none";
-  const img = document.getElementById("lbImg");
-  img.src = safeSrc;
-  img.alt = item.title;
   document.getElementById("lbPath").textContent = item.src;
   document.getElementById("lbRawLink").href = safeSrc;
   document.getElementById("lightbox").classList.add("open");
@@ -676,25 +697,16 @@ function openLightbox(item) {
 
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
-  document.getElementById("lbImg").src = "";
+  document.getElementById("lbMediaContainer").innerHTML = ""; // stop video
 }
 
 function matchesActiveFilter(item) {
   if (!activeFilter || activeFilter === "all") return true;
-  if (activeFilter === "sheets") return Boolean(item.isSheet);
   if (activeFilter.startsWith("cat:")) {
     const catName = activeFilter.slice(4);
-    return !item.isSheet && item.category === catName;
+    return item.category === catName;
   }
-  if (activeFilter.startsWith("grp:")) {
-    const grpName = activeFilter.slice(4);
-    return Boolean(item.isSheet && groupOf(item) === grpName);
-  }
-  if (activeFilter.startsWith("db:")) {
-    const dbName = activeFilter.slice(3);
-    return Boolean(item.isSheet && item.database === dbName);
-  }
-  return item.database === activeFilter || item.category === activeFilter;
+  return item.category === activeFilter;
 }
 
 function renderGallery() {
@@ -711,15 +723,14 @@ function renderGallery() {
     return;
   }
 
-  const filtered = allItems.filter((item) => {
+  const tabItems = getCurrentTabItems();
+  const filtered = tabItems.filter((item) => {
     const filterMatch = matchesActiveFilter(item);
     const textMatch =
       !q ||
       item.title.toLowerCase().includes(q) ||
       item.caption.toLowerCase().includes(q) ||
-      (item.database || "").toLowerCase().includes(q) ||
-      (item.resolution || "").toLowerCase().includes(q) ||
-      (item.group || "").toLowerCase().includes(q) ||
+      (item.category || "").toLowerCase().includes(q) ||
       item.src.toLowerCase().includes(q) ||
       item.file.toLowerCase().includes(q);
 
@@ -727,7 +738,7 @@ function renderGallery() {
   });
 
   if (!filtered.length) {
-    grid.innerHTML = `<div class="empty-state">No media items match the selected filter or search query.</div>`;
+    grid.innerHTML = `<div class="empty-state">No items match the selected filter or search query.</div>`;
     return;
   }
 
@@ -735,14 +746,14 @@ function renderGallery() {
     .map(
       (item, idx) => `
       <article class="media-card" data-card-idx="${idx}">
-        <div class="thumb-wrap" title="Click to preview full image">
-          <img alt="${item.title}" loading="lazy" />
+        <div class="thumb-wrap" title="${item.isVideo ? 'Click to play video' : 'Click to preview full image'}">
+          ${item.isVideo ? `<div class="video-icon">▶ PLAY VIDEO</div>` : ''}
+          <img alt="${item.title}" loading="lazy" style="${item.isVideo ? 'display:none;' : ''}" />
         </div>
         <div class="media-body">
           <div>
-            <span class="media-cat">${item.database || item.category}</span>
+            <span class="media-cat ${item.isVideo ? 'video-tag' : ''}">${item.category}</span>
             <div class="media-title" style="margin-top:5px;">${item.title}</div>
-            ${item.resolution ? `<div class="media-caption" style="margin-top:3px;">Resolution: ${item.resolution}${item.group ? ` · ${item.group}` : ""}</div>` : ""}
           </div>
           <div class="media-path">${item.src}</div>
         </div>
@@ -756,7 +767,10 @@ function renderGallery() {
     const imgEl = cardEl.querySelector("img");
     const thumbEl = cardEl.querySelector(".thumb-wrap");
 
-    attachImageLoader(imgEl, thumbEl, item.src);
+    if (!item.isVideo) {
+      attachImageLoader(imgEl, thumbEl, item.src);
+    }
+
     thumbEl.addEventListener("click", () => openLightbox(item));
   });
 }
@@ -766,13 +780,9 @@ async function initGallery() {
   let manifestData = {};
   try {
     const resp = await fetch(MANIFEST_PATH, { cache: "no-store" });
-    if (!resp.ok) {
-      throw new Error(`HTTP ${resp.status} for ${MANIFEST_PATH}`);
-    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} for ${MANIFEST_PATH}`);
     const json = await resp.json();
-    if (!json || typeof json !== "object") {
-      throw new Error("Invalid manifest JSON structure.");
-    }
+    if (!json || typeof json !== "object") throw new Error("Invalid manifest JSON structure.");
     manifestData = json;
   } catch (err) {
     manifestError = err && err.message ? err.message : String(err);
@@ -782,15 +792,43 @@ async function initGallery() {
   renderFilterControls();
   renderGallery();
 
-  const dbCount = getSheetDatabases().length;
-  const sheetCount = allItems.filter((i) => i.isSheet).length;
-  const mediaCount = allItems.filter((i) => !i.isSheet).length;
+  const imgCount = allItems.filter(i => !i.isVideo).length;
+  const vidCount = allItems.filter(i => i.isVideo).length;
+  
   document.getElementById("statusSub").textContent = manifestError
     ? `MANIFEST ERROR (${MANIFEST_PATH}) · ${manifestError}`
-    : sheetCount
-    ? `${mediaCount} MEDIA FILES · ${dbCount} SHEET DATABASES · ${sheetCount} SHEETS INDEXED`
-    : `${mediaCount} MEDIA FILES`;
+    : `${imgCount} IMAGES · ${vidCount} VIDEOS INDEXED`;
 }
+
+// Tab click handlers
+document.getElementById("tabImages").addEventListener("click", () => {
+  activeTab = "images";
+  document.getElementById("tabImages").classList.add("active");
+  document.getElementById("tabVideos").classList.remove("active");
+  activeFilter = ""; 
+  searchQuery = ""; 
+  document.getElementById("searchInput").value = "";
+  renderFilterControls();
+  renderGallery();
+});
+
+document.getElementById("tabVideos").addEventListener("click", () => {
+  activeTab = "videos";
+  document.getElementById("tabVideos").classList.add("active");
+  document.getElementById("tabImages").classList.remove("active");
+  activeFilter = ""; 
+  searchQuery = ""; 
+  document.getElementById("searchInput").value = "";
+  renderFilterControls();
+  renderGallery();
+});
+
+// Flip Button Logic
+document.getElementById("lbFlipBtn").addEventListener("click", () => {
+  const container = document.getElementById("lbMediaContainer");
+  // Toggle the class that handles the CSS transform
+  container.classList.toggle("original-video");
+});
 
 document.getElementById("filterSelect").addEventListener("change", (e) => {
   activeFilter = e.target.value;

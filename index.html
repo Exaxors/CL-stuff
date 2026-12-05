@@ -567,7 +567,7 @@
           </div>
         </a>
 
-        <!-- N0NE'S LEADERBOARD (RIGHT) - MANUAL STATE + LEAD FETCH FROM ./leaderboard.html -->
+        <!-- N0NE'S LEADERBOARD (RIGHT) - MANUAL STATE + LEAD & TIMESTAMP FETCH FROM ./leaderboard.html -->
         <a
           class="pw-box"
           id="leaderboard-widget"
@@ -591,7 +591,7 @@
           </div>
 
           <div class="pw-meta">
-            <span class="pw-updated" id="lb-updated">no data fetched</span>
+            <span class="pw-updated" id="lb-updated"></span>
           </div>
 
           <div class="pw-hover-note">
@@ -965,7 +965,7 @@ function mountPortwatch() {
   if (pwWidget) setInterval(syncPortwatch, Number(pwWidget.dataset.pollMs) || 180000);
 }
 
-/* ───── Manual Leaderboard Card (manual status + lead fetch) ───── */
+/* ───── Manual Leaderboard Card (manual status + lead & timestamp fetch from leaderboard) ───── */
 function extractLeadFromLeaderboardHtml(htmlText, doc) {
   // 1) Check common data attributes or elements with explicit lead/leader markers
   const explicitEl =
@@ -1018,6 +1018,26 @@ function extractLeadFromLeaderboardHtml(htmlText, doc) {
   return "";
 }
 
+function extractUpdatedFromLeaderboardHtml(htmlText, doc) {
+  const explicitEl = doc.querySelector(
+    "[data-updated], [data-last-updated], .update-date, .last-updated, #last-updated"
+  );
+  if (explicitEl) {
+    const attrVal = explicitEl.getAttribute("data-updated") || explicitEl.getAttribute("data-last-updated");
+    const raw = (attrVal || explicitEl.textContent || "").replace(/\s+/g, " ").trim();
+    if (raw) {
+      return raw.replace(/^latest update:\s*/i, "").trim();
+    }
+  }
+
+  const match = htmlText.match(/LATEST UPDATE:\s*([^<\n]+)/i);
+  if (match && match[1]) {
+    return match[1].replace(/\s+/g, " ").trim();
+  }
+
+  return "";
+}
+
 function mountManualLeaderboard() {
   const lbWidget = document.getElementById("leaderboard-widget");
   if (!lbWidget) return;
@@ -1043,6 +1063,10 @@ function mountManualLeaderboard() {
     lbDot.classList.toggle("is-finished", finished);
     lbDot.classList.toggle("is-manual", !finished);
   }
+  if (lbUpdated) {
+    lbUpdated.textContent = "";
+    lbUpdated.classList.remove("is-stale");
+  }
 
   const lbUrl = lbWidget.dataset.leaderboardUrl;
   if (!lbUrl) return;
@@ -1057,18 +1081,22 @@ function mountManualLeaderboard() {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, "text/html");
       const fetchedLead = extractLeadFromLeaderboardHtml(htmlText, doc);
+      const fetchedUpdated = extractUpdatedFromLeaderboardHtml(htmlText, doc);
       if (fetchedLead && lbLeader) {
         lbLeader.textContent = fetchedLead;
-        if (lbUpdated) {
-          lbUpdated.textContent = "lead synced";
+      }
+      if (lbUpdated) {
+        if (fetchedLead && fetchedUpdated) {
+          lbUpdated.textContent = "updated " + fetchedUpdated;
+          lbUpdated.classList.remove("is-stale");
+        } else {
+          lbUpdated.textContent = "";
         }
-      } else if (lbUpdated) {
-        lbUpdated.textContent = "fallback: couldnt fetch data";
       }
     })
     .catch(() => {
       if (lbUpdated) {
-        lbUpdated.textContent = "fallback: couldnt fetch data";
+        lbUpdated.textContent = "";
       }
     });
 }

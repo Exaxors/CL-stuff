@@ -496,25 +496,26 @@
         <div class="step-left">
           <span class="step-num">4</span>
           <div>
-            <div class="panel-title">Pick Your Settings</div>
-            <div class="panel-desc">Est. time: ~1 min · Choose the best balance of quality and performance.</div>
+            <div class="panel-title">Pick Your Settings &amp; Enable Intro Video</div>
+            <div class="panel-desc">Est. time: ~1 min · Choose Series X or Series S and pass <code>-Intro</code> if you want the intro video.</div>
           </div>
         </div>
         <span class="card-tag tag-internal">Part 4 · Settings</span>
       </div>
       <ul class="info-list">
         <li>Run <code>series-x.cmd</code> to start the game as an <strong>Xbox Series X</strong>, or <code>series-s.cmd</code> to start it as an <strong>Xbox Series S</strong>.</li>
-        <li>To keep the intro video with either script, pass <code>-Intro</code> (for example: <code>series-x.cmd -Intro</code>).</li>
+        <li><strong>How to enable the intro video:</strong> Append <code>-Intro</code> when running either launch script from Command Prompt (or a shortcut/batch file), such as <code>series-x.cmd -Intro</code> or <code>series-s.cmd -Intro</code>.</li>
       </ul>
       <div class="code-block">
         <div class="code-head">
-          <span>COMMAND PROMPT · LAUNCH WITH INTRO</span>
+          <span>COMMAND PROMPT · ENABLE INTRO VIDEO (SERIES X OR SERIES S)</span>
           <button type="button" class="btn copy-btn" data-target="cmd-launch-intro">COPY</button>
         </div>
-        <pre id="cmd-launch-intro" class="code-pre"><span class="c-cmd">series-x.cmd</span> -Intro</pre>
+        <pre id="cmd-launch-intro" class="code-pre"><span class="c-cmd">series-x.cmd</span> -Intro
+<span class="c-cmd">series-s.cmd</span> -Intro</pre>
       </div>
       <div class="verify-box">
-        <strong>Check:</strong> The game launches in the chosen Series X or Series S profile.
+        <strong>Check:</strong> Running with <code>-Intro</code> starts your chosen Series X or Series S profile with the intro video enabled.
       </div>
     </article>
 

@@ -964,8 +964,28 @@ function extractLeadFromLeaderboardHtml(htmlText, doc) {
     if (candidate) return candidate;
   }
 
-  // 2) Check first table row or list item if structured as a ranking
-  const firstRow = doc.querySelector("table tbody tr, ol li, ul li");
+  // 2) Check #1 ranking card or first non-dead .lb-card in leaderboard.html
+  const lbCards = Array.from(doc.querySelectorAll(".lb-card"));
+  for (const card of lbCards) {
+    if (card.classList.contains("dead")) continue;
+    const rankText = (card.querySelector(".lb-rank")?.textContent || "").trim();
+    const titleText = (card.querySelector(".lb-title")?.textContent || "").replace(/\s+/g, " ").trim();
+    if (rankText === "#1" && titleText) {
+      return titleText;
+    }
+  }
+  const firstActiveCard = lbCards.find((card) => {
+    if (card.classList.contains("dead")) return false;
+    const rankText = (card.querySelector(".lb-rank")?.textContent || "").trim();
+    return /^#?\d+$/.test(rankText);
+  });
+  if (firstActiveCard) {
+    const titleText = (firstActiveCard.querySelector(".lb-title")?.textContent || "").replace(/\s+/g, " ").trim();
+    if (titleText) return titleText;
+  }
+
+  // 3) Fallback: check first table row or ordered list item (avoiding unrelated ul lists)
+  const firstRow = doc.querySelector("table tbody tr, ol li");
   if (firstRow) {
     const firstCell = firstRow.querySelector("td:nth-child(2), td:first-child, .name, .title") || firstRow;
     const rowText = (firstCell.textContent || "").replace(/\s+/g, " ").trim();
@@ -977,7 +997,7 @@ function extractLeadFromLeaderboardHtml(htmlText, doc) {
     }
   }
 
-  // 3) Check inline script JSON or lead variable if present
+  // 4) Check inline script JSON or lead variable if present
   const scriptMatch = htmlText.match(/["']?lead["']?\s*[:=]\s*["']([^"'\n]{2,80})["']/i);
   if (scriptMatch && scriptMatch[1]) {
     return scriptMatch[1].trim();

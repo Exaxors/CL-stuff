@@ -179,6 +179,13 @@
   .pw-dot.is-finished {
     background: var(--green);
     box-shadow: 0 0 8px rgba(96, 195, 58, 0.85);
+    animation: none;
+  }
+
+  .pw-dot.is-almost {
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(245, 197, 66, 0.85);
+    animation: pwBlink 1.5s ease-in-out infinite;
   }
 
   .pw-dot.is-stale {
@@ -209,6 +216,7 @@
   }
 
   .pw-status.is-finished { color: var(--green); }
+  .pw-status.is-almost { color: var(--gold); }
   .pw-status.is-not-finished { color: var(--red); }
   .pw-status.is-stale { color: var(--gold); }
 
@@ -246,13 +254,6 @@
   }
 
   .pw-meta .pw-updated.is-stale { color: var(--gold); }
-
-  .pw-cta {
-    font-size: 0.58rem;
-    color: var(--cyan);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
 
   .footer {
     position: relative;
@@ -606,25 +607,25 @@
           id="leaderboard-widget"
           href="./leaderboard.html"
           aria-label="Open n0ne's Leaderboard"
-          data-manual-finished="false"
+          data-manual-state="almost"
           data-manual-lead="CNF"
           data-leaderboard-url="./leaderboard.html"
         >
           <div class="pw-top">
             <span class="pw-label">
-              <span class="pw-dot is-manual" id="lb-dot" aria-hidden="true"></span>
+              <span class="pw-dot is-almost" id="lb-dot" aria-hidden="true"></span>
               <span>n0ne's Leaderboard</span>
             </span>
-            <span class="pw-status is-finished" id="lb-status">finished</span>
+            <span class="pw-status is-almost" id="lb-status">almost finished</span>
           </div>
 
           <div class="pw-leader-row">
             <span>Lead</span>
-            <span class="pw-leader" id="lb-leader">/</span>
+            <span class="pw-leader" id="lb-leader">CNF</span>
           </div>
 
           <div class="pw-meta">
-            <span class="pw-updated" id="lb-updated"></span>
+            <span class="pw-updated" id="lb-updated">manual · no data fetched</span>
           </div>
 
           <div class="pw-hover-note">
@@ -1006,7 +1007,7 @@ function mountJsonTracker({
   if (widget) setInterval(syncTracker, Number(widget.dataset.pollMs) || 180000);
 }
 
-/* ───── Manual Leaderboard Card (manual status + lead & timestamp fetch from leaderboard) ───── */
+/* ───── Manual Leaderboard Card (manual state + lead & timestamp fetch from leaderboard) ───── */
 function extractLeadFromLeaderboardHtml(htmlText, doc) {
   // 1) Check common data attributes or elements with explicit lead/leader markers
   const explicitEl =
@@ -1088,21 +1089,25 @@ function mountManualLeaderboard() {
   const lbLeader = document.getElementById("lb-leader");
   const lbUpdated = document.getElementById("lb-updated");
 
-  const finished = lbWidget.dataset.manualFinished === "true";
+  // manual-state can be: "finished", "almost", or "not finished"
+  const manualState = lbWidget.dataset.manualState || "not finished";
   const fallbackLead = (lbWidget.dataset.manualLead || lbLeader?.textContent || "").trim();
 
   if (lbLeader && fallbackLead) {
     lbLeader.textContent = fallbackLead;
   }
   if (lbStatus) {
-    lbStatus.textContent = finished ? "finished" : "not finished";
-    lbStatus.classList.toggle("is-finished", finished);
-    lbStatus.classList.toggle("is-not-finished", !finished);
+    lbStatus.textContent = manualState;
+    lbStatus.classList.remove("is-finished", "is-almost", "is-not-finished");
+    if (manualState === "finished") lbStatus.classList.add("is-finished");
+    else if (manualState === "almost") lbStatus.classList.add("is-almost");
+    else lbStatus.classList.add("is-not-finished");
   }
   if (lbDot) {
-    lbDot.classList.remove("is-stale");
-    lbDot.classList.toggle("is-finished", finished);
-    lbDot.classList.toggle("is-manual", !finished);
+    lbDot.classList.remove("is-stale", "is-finished", "is-almost", "is-manual");
+    if (manualState === "finished") lbDot.classList.add("is-finished");
+    else if (manualState === "almost") lbDot.classList.add("is-almost");
+    else lbDot.classList.add("is-manual");
   }
   if (lbUpdated) {
     lbUpdated.textContent = "";

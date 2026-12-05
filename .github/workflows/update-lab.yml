@@ -1,4 +1,4 @@
-name: Update PortWatch Lab Status
+name: Update Tracker Statuses
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: write
 
 jobs:
-  fetch-lab:
+  fetch-trackers:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -65,7 +65,7 @@ jobs:
               entries.sort((a, b) => b.score - a.score);
               const top = entries[0] || null;
 
-              console.log("Top 5 builds:", entries.slice(0, 5));
+              console.log("PortWatch Top 5 builds:", entries.slice(0, 5));
 
               const payload = {
                 updatedAt: new Date().toISOString(),
@@ -78,10 +78,104 @@ jobs:
             })();
           '
 
-      - name: Commit updated JSON
+      - name: Fetch BuildWatch status
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            (async () => {
+              const headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Accept": "text/html,application/javascript,*/*"
+              };
+
+              const htmlRes = await fetch("https://buildwatch.online/", { headers });
+              if (!htmlRes.ok) {
+                throw new Error(`HTTP error fetching BuildWatch HTML: ${htmlRes.status}`);
+              }
+              const html = await htmlRes.text();
+
+              const byName = new Map();
+              const addCandidate = (name, score, verified = true) => {
+                const cleanName = String(name || "").trim();
+                const numScore = Number(score);
+                if (!cleanName || !Number.isFinite(numScore)) return;
+                const prev = byName.get(cleanName.toLowerCase());
+                if (!prev || numScore > prev.score) {
+                  byName.set(cleanName.toLowerCase(), { name: cleanName, score: numScore, verified });
+                }
+              };
+
+              // 1) Try parsing builds.js referenced in the HTML (dynamic source of truth)
+              const buildsJsMatch = html.match(/src=["\x27]([^"\x27]*builds\.js[^"\x27]*)["\x27]/i);
+              if (buildsJsMatch) {
+                try {
+                  const buildsJsUrl = new URL(buildsJsMatch[1], "https://buildwatch.online/").toString();
+                  const jsRes = await fetch(buildsJsUrl, { headers });
+                  if (jsRes.ok) {
+                    const jsCode = await jsRes.text();
+                    const sandbox = { window: {}, globalThis: {} };
+                    vm.createContext(sandbox);
+                    vm.runInContext(jsCode, sandbox, { timeout: 1000 });
+
+                    const collectFromArray = (arr) => {
+                      if (!Array.isArray(arr)) return;
+                      for (const item of arr) {
+                        if (!item || typeof item !== "object") continue;
+                        const name = item.name || item.title || item.repo || item.id;
+                        const score = item.score ?? item.pct ?? item.progress;
+                        const verified = item.verified !== false && item.estimated !== true;
+                        addCandidate(name, score, verified);
+                      }
+                    };
+
+                    for (const val of Object.values(sandbox)) {
+                      collectFromArray(val);
+                    }
+                    for (const val of Object.values(sandbox.window)) {
+                      collectFromArray(val);
+                    }
+                  }
+                } catch (err) {
+                  console.warn("builds.js parse fallback to HTML markers:", err.message);
+                }
+              }
+
+              // 2) Fallback / supplement from SSR .hero-marker aria-labels:
+              // e.g. aria-label="#1 CNF · 92% · Verified"
+              if (byName.size === 0) {
+                const markerRegex = /class="[^"]*hero-marker[^"]*"[^>]*aria-label="([^"]+)"/gi;
+                let match;
+                while ((match = markerRegex.exec(html)) !== null) {
+                  const label = match[1];
+                  const parsed = label.match(/^#\d+\s+(.+?)\s*·\s*(\d+(?:\.\d+)?)%\s*·\s*(Verified|Estimated)/i);
+                  if (parsed) {
+                    addCandidate(parsed[1], Number(parsed[2]), parsed[3].toLowerCase() === "verified");
+                  }
+                }
+              }
+
+              const entries = Array.from(byName.values());
+              entries.sort((a, b) => Number(b.verified) - Number(a.verified) || b.score - a.score);
+              const top = entries[0] || null;
+
+              console.log("BuildWatch Top 5 builds:", entries.slice(0, 5));
+
+              const payload = {
+                updatedAt: new Date().toISOString(),
+                leader: top ? top.name : null,
+                score: top ? top.score : null,
+                finished: top ? top.score >= 100 : false
+              };
+
+              fs.writeFileSync("buildwatch-status.json", JSON.stringify(payload, null, 2) + "\n");
+            })();
+          '
+
+      - name: Commit updated JSONs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lab-status.json
-          git diff --staged --quiet || git commit -m "chore: update lab-status.json"
+          git add lab-status.json buildwatch-status.json
+          git diff --staged --quiet || git commit -m "chore: update tracker status snapshots"
           git push

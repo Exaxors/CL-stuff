@@ -39,7 +39,13 @@
     content: "";
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.04) 4px, rgba(0,0,0,0.04) 8px);
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0,0,0,0.04) 4px,
+      rgba(0,0,0,0.04) 8px
+    );
     pointer-events: none;
     z-index: 9999;
   }
@@ -392,6 +398,29 @@
           <li><strong>System Requirements:</strong> Windows 10/11 x64, an <strong>NVIDIA card with a current driver</strong>, and your own Xbox Series game files (the folder containing <code>game_scarlett_master.exe</code>).</li>
           <li><strong>Verify &amp; Inspect First:</strong> Only download from the provided <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile link</a>. Because <code>larp.zip</code> is large in comparison, review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and check the <code>src</code> folder before running.</li>
           <li><strong>Updates Note:</strong> Unpack a new release into a <strong>new folder</strong> and move <code>data\</code> (plus <code>cache\</code> and <code>game-dir.txt</code>) over; <code>options.ini</code> ships with the new package, so re-apply your custom values there.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-orange">
+      <div class="collapsible-head">
+        <div class="collapsible-title">★ BEFORE START · NVIDIA PROFILE INSPECTOR (CNF)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="before-start-npi-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="before-start-npi-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Download:</strong> <a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases/download/v3.0.2.3/nvidiaProfileInspector.zip" target="_blank" rel="noopener noreferrer" class="inline-link">nvidiaProfileInspector.zip (v3.0.2.3)</a></li>
+          <li><strong>1.</strong> launch <code>nvidiaProfileInspector.exe</code></li>
+          <li><strong>2.</strong> top left, click new, name it <code>cnf</code></li>
+          <li><strong>3.</strong> right side next to search, click sort icon (three horizontal bars)</li>
+          <li><strong>4.</strong> tick all the boxes</li>
+          <li><strong>5.</strong> search settings for <code>0x001abc0f</code></li>
+          <li><strong>6.</strong> change <code>0x00000000</code> to <code>0x40000000</code></li>
+          <li><strong>7.</strong> topbar, click add application (green button)</li>
+          <li><strong>8.</strong> browse to game, select <code>game_scarlett_master.exe</code>, click ok</li>
+          <li><strong>9.</strong> topbar, click add application (green button)</li>
+          <li><strong>10.</strong> search for cnf's .exe, <code>victory.exe</code>, click ok</li>
+          <li><strong>11.</strong> topright, apply changes</li>
         </ul>
       </div>
     </section>

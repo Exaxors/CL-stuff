@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's · Landing Hub</title>
+<!-- CRT Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --orange: #ff944d;
+    --amd-red: #ed1c24;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.55rem;
+    line-height: 1.35;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0, 0, 0, 0.04) 4px,
+      rgba(0, 0, 0, 0.04) 8px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    width: 95vw;
+    min-width: 1000px;
+    max-width: 1600px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.65rem 0.95rem;
+    box-shadow: 0 0 50px rgba(0, 100, 236, 0.1);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.48rem;
+  }
+
+  .header h1 {
+    font-family: 'VT323', monospace;
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 10px rgba(0, 100, 236, 0.6);
+    margin-bottom: 0.12rem;
+    line-height: 1;
+  }
+
+  .header .sub {
+    font-size: 0.67rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+  }
+
+  .trackers-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: stretch;
+  }
+
+  .pw-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.36rem 0.66rem;
+    width: 270px;
+    max-width: 100%;
+    user-select: none;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .pw-box:hover,
+  .pw-box:focus-visible {
+    border-color: var(--neon);
+    background: var(--card-2);
+    outline: none;
+  }
+
+  .pw-hover-note {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 300px;
+    max-width: calc(100vw - 1.5rem);
+    background: var(--card);
+    border: 1px solid var(--neon);
+    padding: 0.5rem 0.65rem;
+    font-size: 0.68rem;
+    line-height: 1.45;
+    color: var(--text);
+    box-shadow: 0 6px 20px rgba(0, 5, 13, 0.9);
+    z-index: 200;
+    pointer-events: none;
+  }
+
+  .pw-hover-note b { color: var(--text-bright); }
+
+  .pw-box:hover .pw-hover-note,
+  .pw-box:focus-visible .pw-hover-note { display: block; }
+
+  .pw-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 0.22rem;
+  }
+
+  .pw-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-bright);
+  }
+
+  .pw-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(255, 51, 85, 0.85);
+    animation: pwBlink 1.2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .pw-dot.is-finished {
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.85);
+  }
+
+  .pw-dot.is-stale {
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(245, 197, 66, 0.85);
+    animation: none;
+    opacity: 0.7;
+  }
+
+  .pw-dot.is-manual {
+    background: var(--red);
+    box-shadow: 0 0 8px rgba(255, 51, 85, 0.85);
+    animation: pwBlink 1.2s ease-in-out infinite;
+    opacity: 1;
+  }
+
+  @keyframes pwBlink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.15; }
+  }
+
+  .pw-status {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .pw-status.is-finished { color: var(--green); }
+  .pw-status.is-not-finished { color: var(--red); }
+  .pw-status.is-stale { color: var(--gold); }
+
+  .pw-leader-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 0.18rem;
+    padding-top: 0.2rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.63rem;
+    color: var(--text-dim);
+  }
+
+  .pw-leader {
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pw-meta {
+    margin-top: 0.18rem;
+    font-size: 0.59rem;
+    color: var(--text-dim);
+    letter-spacing: 0.4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .pw-meta .pw-updated.is-stale { color: var(--gold); }
+
+  .pw-cta {
+    font-size: 0.58rem;
+    color: var(--cyan);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .footer {
+    position: relative;
+    text-align: center;
+    font-size: 0.61rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.34rem;
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .eye-btn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--text-bright);
+    opacity: 0.420;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.2s ease;
+    z-index: 2;
+  }
+
+  .eye-btn img {
+    display: block;
+    height: 1.08rem;
+    width: auto;
+  }
+
+  /* Sektion für linke Buttons im Footer */
+  .footer-left-btns {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+  }
+
+  .footer-btn {
+    font-family: inherit;
+    font-size: 0.59rem;
+    letter-spacing: 1px;
+    text-transform: lowercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .footer-btn:hover,
+  .footer-btn:focus-visible {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    outline: none;
+  }
+
+  .footer-btn[data-hidden="true"] { display: none; }
+
+  .eye-btn:hover,
+  .eye-btn:focus-visible {
+    opacity: 0.85;
+    outline: none;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 2px;
+    margin-bottom: 0.4rem;
+    margin-top: 0.4rem;
+  }
+
+  .core-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+  }
+
+  .extra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.42rem;
+  }
+
+  .module-btn-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.48rem 0.68rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.26rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    min-width: 0;
+  }
+
+  .module-btn-card:hover {
+    border-color: var(--neon);
+    background: var(--card-2);
+  }
+
+  .module-btn-card:active {
+    transform: translateY(1px);
+  }
+
+  .hub-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.34rem;
+    transition: border-color 0.15s, background 0.15s;
+    min-width: 0;
+  }
+
+  .hub-card:hover {
+    border-color: var(--neon);
+    background: var(--card-2);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 0.12rem;
+  }
+
+  .tag-row .card-tag { margin-bottom: 0; }
+
+  .glow-box {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(245, 197, 66, 0.8);
+    animation: pwBlink 2.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  .card-tag {
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    margin-bottom: 0.12rem;
+  }
+
+  .tag-internal { color: var(--green); }
+  .tag-external { color: var(--cyan); }
+  .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
+  .tag-amd { color: var(--amd-red); }
+
+  .card-title {
+    color: var(--text-bright);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 0.12rem;
+  }
+
+  .card-desc {
+    color: var(--text-dim);
+    font-size: 0.71rem;
+    line-height: 1.35;
+  }
+
+  .card-go {
+    color: var(--cyan);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 0.06rem;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    align-items: center;
+    padding-top: 0.28rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .btn {
+    background: var(--card);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 3.5px 7.5px;
+    font-family: inherit;
+    font-size: 0.67rem;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+
+  .btn:hover {
+    border-color: var(--neon);
+    color: var(--cyan);
+    background: var(--card-2);
+  }
+
+  .btn.primary {
+    border-color: var(--neon);
+    background: rgba(0, 100, 236, 0.18);
+  }
+
+  .gateway-status {
+    font-size: 0.64rem;
+    color: var(--gold);
+    margin-top: 0.16rem;
+  }
+
+  @media (max-width: 1200px) {
+    .wrapper { width: 95vw; }
+    .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 900px) {
+    .tools-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 1000px) {
+    body {
+      display: block;
+      padding: 0.45rem;
+    }
+    .wrapper {
+      width: 100%;
+      min-width: 0;
+      padding: 0.6rem;
+    }
+    .header h1 { font-size: 1.58rem; word-break: break-word; }
+    .trackers-wrap, .pw-box { width: 100%; }
+    .core-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>N0NE'S · CYBERLEEK HUB · GTA VI BUILD GUIDES</h1>
+        <div class="sub">LANDING PAGE · TIMELINE · MARKET ANALYZER · GALLERY · RESEARCH  · BUILD GUIDES &amp; GATEWAYS</div>
+      </div>
+
+      <div class="trackers-wrap">
+          <!-- PORTWATCH LAB (LEFT) - UNTOUCHED -->
+          <a
+            class="pw-box"
+            id="portwatch-widget"
+            href="https://portwatch-vi.xyz/lab/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open PortWatch Lab"
+            data-lab-url="./lab-status.json"
+            data-poll-ms="180000"
+          >
+          <div class="pw-top">
+            <span class="pw-label">
+              <span class="pw-dot" id="pw-dot" aria-hidden="true"></span>
+              <span>PortWatch Lab</span>
+            </span>
+            <span class="pw-status is-not-finished" id="pw-status">loading…</span>
+          </div>
+
+          <div class="pw-leader-row">
+            <span>Lead</span>
+            <span class="pw-leader" id="pw-leader">…</span>
+          </div>
+
+          <div class="pw-meta">
+            <span class="pw-updated" id="pw-updated">waiting for data</span>
+          </div>
+
+          <div class="pw-hover-note" id="pw-hover-note">
+            <b>PortWatch Lab:</b> Reads the current leading build (<span id="pw-note-leader">…</span>) from the local lab status snapshot and checks whether the effort is marked finished. Click anywhere to open PortWatch Lab.
+          </div>
+        </a>
+
+        <!-- N0NE'S LEADERBOARD (RIGHT) - MANUAL STATE + LEAD & TIMESTAMP FETCH FROM ./leaderboard.html -->
+        <a
+          class="pw-box"
+          id="leaderboard-widget"
+          href="./leaderboard.html"
+          aria-label="Open n0ne's Leaderboard"
+          data-manual-finished="false"
+          data-manual-lead="CNF"
+          data-leaderboard-url="./leaderboard.html"
+        >
+          <div class="pw-top">
+            <span class="pw-label">
+              <span class="pw-dot is-manual" id="lb-dot" aria-hidden="true"></span>
+              <span>n0ne's Leaderboard</span>
+            </span>
+            <span class="pw-status is-finished" id="lb-status">finished</span>
+          </div>
+
+          <div class="pw-leader-row">
+            <span>Lead</span>
+            <span class="pw-leader" id="lb-leader">/</span>
+          </div>
+
+          <div class="pw-meta">
+            <span class="pw-updated" id="lb-updated"></span>
+          </div>
+
+          <div class="pw-hover-note">
+            <b>n0ne's Leaderboard:</b> Status manually set by me. Click to open my ranking.
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <div class="section-label">Core Modules</div>
+    <div class="core-grid" id="coreGrid"></div>
+
+    <div class="section-label">Build Guides</div>
+    <div class="tools-grid" id="buildGuidesGrid"></div>
+
+    <div class="section-label">Blockchain Viewer &amp; Gateway Tools</div>
+    <div class="tools-grid" id="toolsGrid"></div>
+
+    <div class="section-label" id="extraLabel" style="display:none">Additional Links</div>
+    <div class="extra-grid" id="extraGrid" style="display:none"></div>
+
+    <div class="footer">
+      provided by n0ne
+      
+      <!-- Linke Seite: Discord & Legal Notice -->
+      <div class="footer-left-btns">
+        <a
+          class="footer-btn"
+          id="discordBtn"
+          href="https://discord.gg/jHu2KURh3"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-hidden="true"
+        >join the discussion</a>
+
+        <a
+          class="footer-btn"
+          id="legalBtn"
+          href="https://youtu.be/hr5Or-ESzsI"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-hidden="false"
+        >LEGAL NOTICE</a>
+      </div>
+
+      <button
+        type="button"
+        class="eye-btn"
+        id="eyeBtn"
+        aria-label="Hidden link"
+        title="👀"
+      ><img src="./cl.png" alt="" draggable="false" /></button>
+    </div>
+  </div>
+
+<script>
+const CORE_MODULES = [
+  {
+    id: "timeline",
+    badge: "Chronology",
+    badgeClass: "tag-internal",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
+    title: "Current Timeline",
+    description: "Three-column chronological leak timeline across August, October, and November 2026.",
+    href: "./timeline.html",
+    external: false
+  },
+  {
+    id: "market",
+    badge: "Analytics",
+    badgeClass: "tag-internal",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
+    title: "Market Analyzer",
+    description: "Market cap chart, 12h/24h/latest impact delta, top/bottom movers, and CSV export.",
+    href: "./market.html",
+    external: false
+  },
+  {
+    id: "gallery",
+    badge: "Archive",
+    badgeClass: "tag-internal",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
+    title: "Gallery",
+    description: "A collection of all watermarks CL used, debunked fakes, and information on how his polls work and so on.",
+    href: "./gallery.html",
+    external: false
+  },
+  {
+    id: "research",
+    badge: "old research archive",
+    badgeClass: "tag-future",
+    badge2: "CyberLeek",
+    badge2Class: "tag-external",
+    title: "Research Backup",
+    description: "Current state of all findings, updated through the 23.11 EXE release — text-only, no images yet.",
+    href: "./research.html",
+    external: false
+  }
+];
+
+const BUILD_GUIDES = [
+  {
+    id: "cnf-guide",
+    badge2: "NVIDIA OPTIMIZED",
+    badge2Class: "tag-internal",
+    badge: "CNF/larp",
+    badgeClass: "tag-external",
+    glowClass: "is-gold",
+    title: "CNF",
+    description: "Build & run setup guide for CNF.",
+    href: "./build_guide_cnf.html",
+    external: false
+  },
+  {
+    id: "darner-guide",
+    badge2: "NVIDIA OPTIMIZED",
+    badge2Class: "tag-internal",
+    badge: "trustno1/DARNER",
+    badgeClass: "tag-external",
+    glowClass: "is-gold",
+    title: "Darner",
+    description: "Release & source build setup for Darner (NVIDIA RTX), DLSS & FSR 3 Frame Gen, F1 menu, and troubleshooting.",
+    href: "./build_guide_darner.html",
+    external: false
+  },
+  {
+    id: "revictory-guide",
+    badge: "ReTerryDavis/ReVIctory",
+    badgeClass: "tag-external",
+    badge2: "AMD RDNA 4",
+    badge2Class: "tag-amd",
+    glowClass: "is-gold",
+    title: "ReVIctory",
+    description: "Source build setup for ReVIctory (AMD RX 9070 XT), FSR upscaling, in-game overlay, and troubleshooting.",
+    href: "./build_guide_ReVIctory.html",
+    external: false
+  },
+  {
+    id: "whiplash-guide",
+    badge: "Portwatch/WHIPLASH",
+    badgeClass: "tag-external",
+    badge2: "STALLED",
+    badge2Class: "tag-orange",
+    glowClass: "is-gold",
+    title: "Whiplash",
+    description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
+    href: "./build_guide_whiplash.html",
+    external: false
+  }
+];
+
+const EXTRA_LINKS = [];
+
+const GATEWAY_FINDER_URL = "https://wayfinder.ar.io/?q=cyberleek";
+const CONFIRMED_GATEWAY_URL = "https://cyberleek.arj.innostack.xyz";
+const GITHUB_VIEWER_URL = "https://github.com/Exaxors/cyberleek-viewer";
+const EYE_TARGET_B64 = "aHR0cHM6Ly9nb2ZpbGUuaW8vZC9BNG9JeVpHdQ==";
+
+let gatewayAttemptCount = 0;
+
+function renderModuleButton(item) {
+  const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "cnf-guide" || item.id === "whiplash-guide" || item.id === "darner-guide" || item.id === "revictory-guide";
+  const glowClass = item.glowClass || "is-gold"; // Defaults to gold for build guides
+  const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
+  const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";
+  return `
+    <a class="module-btn-card" href="${item.href}"${targetAttrs} data-link-id="${item.id}">
+      <div>
+        <div class="tag-row">${glowHtml}<span class="card-tag ${item.badgeClass || "tag-internal"}">${item.badge || "Module"}</span>${tag2Html}</div>
+        <div class="card-title">${item.title}</div>
+        <div class="card-desc">${item.description}</div>
+      </div>
+      <div class="card-go">CLICK TO OPEN →</div>
+    </a>
+  `;
+}
+
+function renderExtraCard(item) {
+  const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+  return `
+    <div class="hub-card" data-link-id="${item.id}">
+      <div>
+        <span class="card-tag ${item.badgeClass || "tag-future"}">${item.badge || "Link"}</span>
+        <div class="card-title">${item.title}</div>
+        <div class="card-desc">${item.description}</div>
+      </div>
+      <div class="card-actions">
+        <a class="btn primary" href="${item.href}"${targetAttrs}>OPEN →</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderBottomEntries() {
+  return `
+    <div class="hub-card" id="viewerForkCard">
+      <div>
+        <span class="card-tag tag-external">Fork</span>
+        <div class="card-title">Cyberleek Viewer Fork (GitHub Repo)</div>
+        <div class="card-desc">
+          GitHub repo of my cyberleek viewer fork — updated to support announcements and stuff.
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn primary" href="${GITHUB_VIEWER_URL}" target="_blank" rel="noopener noreferrer">
+          OPEN GITHUB FORK →
+        </a>
+      </div>
+    </div>
+
+    <div class="hub-card" id="gatewayFinderCard">
+      <div>
+        <span class="card-tag tag-external">Browser Gateway</span>
+        <div class="card-title">Browser Gateway Finder</div>
+        <div class="card-desc">
+          If you prefer using the browser, use this to find a gateway — if you get a blocked one, just refresh until you get a free one, or as a last resort use my viewer or the outdated original repo.
+        </div>
+        <div class="gateway-status" id="gatewayStatus"></div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn primary" id="findGatewayBtn">
+          FIND GATEWAY →
+        </button>
+        <a class="btn" id="confirmedGatewayBtn" href="${CONFIRMED_GATEWAY_URL}" target="_blank" rel="noopener noreferrer">
+          confirmed working gateway (checked by me)
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function mountHub() {
+  try {
+    const coreGrid = document.getElementById("coreGrid");
+    const buildGuidesGrid = document.getElementById("buildGuidesGrid");
+    const toolsGrid = document.getElementById("toolsGrid");
+
+    if (coreGrid) {
+      coreGrid.innerHTML = CORE_MODULES.map(renderModuleButton).join("");
+    }
+    if (buildGuidesGrid) {
+      buildGuidesGrid.innerHTML = BUILD_GUIDES.map(renderModuleButton).join("");
+    }
+    if (toolsGrid) {
+      toolsGrid.innerHTML = renderBottomEntries();
+    }
+
+    if (Array.isArray(EXTRA_LINKS) && EXTRA_LINKS.length > 0) {
+      const extraLabel = document.getElementById("extraLabel");
+      const extraEl = document.getElementById("extraGrid");
+      if (extraLabel) extraLabel.style.display = "block";
+      if (extraEl) {
+        extraEl.style.display = "grid";
+        extraEl.innerHTML = EXTRA_LINKS.map(renderExtraCard).join("");
+      }
+    }
+
+    const confirmedBtn = document.getElementById("confirmedGatewayBtn");
+    if (confirmedBtn) {
+      confirmedBtn.href = CONFIRMED_GATEWAY_URL;
+    }
+
+    const btn = document.getElementById("findGatewayBtn");
+    const statusEl = document.getElementById("gatewayStatus");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        gatewayAttemptCount += 1;
+        const cacheBuster = gatewayAttemptCount > 1 ? `&_refresh=${gatewayAttemptCount}` : "";
+        const url = `${GATEWAY_FINDER_URL}${cacheBuster}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        if (statusEl) {
+          statusEl.textContent =
+            gatewayAttemptCount === 1
+              ? "Opened gateway finder in a new tab. If you get a blocked one, refresh until you get a free one."
+              : `Opened again (#${gatewayAttemptCount}). Refresh until you get a free gateway.`;
+        }
+      });
+    }
+
+    const eyeBtn = document.getElementById("eyeBtn");
+    if (eyeBtn) {
+      eyeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          const target = atob(EYE_TARGET_B64);
+          window.open(target, "_blank", "noopener,noreferrer");
+        } catch (err) {
+          console.error("Failed to open eye link:", err);
+        }
+      });
+    }
+  } catch (err) {
+    console.error("Failed to mount landing hub:", err);
+  }
+}
+
+/* ───── PortWatch Lab ───── */
+function mountPortwatch() {
+  const pwWidget = document.getElementById("portwatch-widget");
+  if (!pwWidget) return;
+
+  const pwDot = document.getElementById("pw-dot");
+  const pwStatus = document.getElementById("pw-status");
+  const pwLeader = document.getElementById("pw-leader");
+  const pwNoteLeader = document.getElementById("pw-note-leader");
+  const pwUpdated = document.getElementById("pw-updated");
+
+  function setStatus(el, dot, updatedEl, state, timestamp) {
+    if (!state) {
+      if (dot) { dot.classList.add("is-stale"); dot.classList.remove("is-finished"); }
+      if (el) { el.textContent = "unreachable"; el.classList.remove("is-finished"); el.classList.add("is-not-finished"); }
+      if (updatedEl) { updatedEl.textContent = "last poll failed"; updatedEl.classList.add("is-stale"); }
+      return;
+    }
+    if (dot) { dot.classList.remove("is-stale"); dot.classList.toggle("is-finished", !!state.finished); }
+    if (el) {
+      el.textContent = state.finished ? "finished" : "not finished";
+      el.classList.toggle("is-finished", !!state.finished);
+      el.classList.toggle("is-not-finished", !state.finished);
+    }
+    if (updatedEl) {
+      updatedEl.classList.remove("is-stale");
+      const parsedDate = timestamp ? new Date(timestamp) : null;
+      const timeSource = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : new Date();
+      updatedEl.textContent = "updated " + timeSource.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+  }
+
+  function setLeader(el, noteEl, leader) {
+    if (!leader) return;
+    if (el) el.textContent = leader;
+    if (noteEl) noteEl.textContent = leader;
+  }
+
+  async function syncPortwatch() {
+    const labUrl = pwWidget && pwWidget.dataset.labUrl;
+    if (!labUrl) return;
+
+    try {
+      const sep = labUrl.includes("?") ? "&" : "?";
+      const res = await fetch(`${labUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+
+      if (data && typeof data.leader === "string" && data.leader.trim()) {
+        const leaderName = data.leader.trim();
+        const hasScore = typeof data.score === "number" && Number.isFinite(data.score);
+        const label = hasScore ? `${leaderName} (${data.score}%)` : leaderName;
+        const isFinished = data.finished === true || (hasScore && data.score >= 100);
+
+        setLeader(pwLeader, pwNoteLeader, label);
+        setStatus(pwStatus, pwDot, pwUpdated, { finished: isFinished }, data.updatedAt);
+      } else {
+        setStatus(pwStatus, pwDot, pwUpdated, null);
+      }
+    } catch (err) {
+      console.warn("PortWatch Lab sync failed:", err);
+      setStatus(pwStatus, pwDot, pwUpdated, null);
+    }
+  }
+
+  if (pwStatus) pwStatus.textContent = "loading…";
+  if (pwUpdated) pwUpdated.textContent = "fetching…";
+
+  syncPortwatch();
+  if (pwWidget) setInterval(syncPortwatch, Number(pwWidget.dataset.pollMs) || 180000);
+}
+
+/* ───── Manual Leaderboard Card (manual status + lead & timestamp fetch from leaderboard) ───── */
+function extractLeadFromLeaderboardHtml(htmlText, doc) {
+  // 1) Check common data attributes or elements with explicit lead/leader markers
+  const explicitEl =
+    doc.querySelector("[data-lead], [data-leader], #lb-lead, #leaderboard-lead, .leaderboard-lead, .lead-name, .current-lead");
+  if (explicitEl) {
+    const attrVal = explicitEl.getAttribute("data-lead") || explicitEl.getAttribute("data-leader");
+    const candidate = (attrVal || explicitEl.textContent || "").trim();
+    if (candidate) return candidate;
+  }
+
+  // 2) Check #1 ranking card or first non-dead .lb-card in leaderboard.html
+  const lbCards = Array.from(doc.querySelectorAll(".lb-card"));
+  for (const card of lbCards) {
+    if (card.classList.contains("dead")) continue;
+    const rankText = (card.querySelector(".lb-rank")?.textContent || "").trim();
+    const titleText = (card.querySelector(".lb-title")?.textContent || "").replace(/\s+/g, " ").trim();
+    if (rankText === "#1" && titleText) {
+      return titleText;
+    }
+  }
+  const firstActiveCard = lbCards.find((card) => {
+    if (card.classList.contains("dead")) return false;
+    const rankText = (card.querySelector(".lb-rank")?.textContent || "").trim();
+    return /^#?\d+$/.test(rankText);
+  });
+  if (firstActiveCard) {
+    const titleText = (firstActiveCard.querySelector(".lb-title")?.textContent || "").replace(/\s+/g, " ").trim();
+    if (titleText) return titleText;
+  }
+
+  // 3) Fallback: check first table row or ordered list item (avoiding unrelated ul lists)
+  const firstRow = doc.querySelector("table tbody tr, ol li");
+  if (firstRow) {
+    const firstCell = firstRow.querySelector("td:nth-child(2), td:first-child, .name, .title") || firstRow;
+    const rowText = (firstCell.textContent || "").replace(/\s+/g, " ").trim();
+    if (rowText && rowText.length <= 80 && !/^#?1\b/.test(rowText)) {
+      return rowText;
+    }
+    if (rowText && rowText.length <= 80) {
+      return rowText.replace(/^#?1[.:\-–—\s]+/, "").trim() || rowText;
+    }
+  }
+
+  // 4) Check inline script JSON or lead variable if present
+  const scriptMatch = htmlText.match(/["']?lead["']?\s*[:=]\s*["']([^"'\n]{2,80})["']/i);
+  if (scriptMatch && scriptMatch[1]) {
+    return scriptMatch[1].trim();
+  }
+
+  return "";
+}
+
+function extractUpdatedFromLeaderboardHtml(htmlText, doc) {
+  const explicitEl = doc.querySelector(
+    "[data-updated], [data-last-updated], .update-date, .last-updated, #last-updated"
+  );
+  if (explicitEl) {
+    const attrVal = explicitEl.getAttribute("data-updated") || explicitEl.getAttribute("data-last-updated");
+    const raw = (attrVal || explicitEl.textContent || "").replace(/\s+/g, " ").trim();
+    if (raw) {
+      return raw.replace(/^latest update:\s*/i, "").trim();
+    }
+  }
+
+  const match = htmlText.match(/LATEST UPDATE:\s*([^<\n]+)/i);
+  if (match && match[1]) {
+    return match[1].replace(/\s+/g, " ").trim();
+  }
+
+  return "";
+}
+
+function mountManualLeaderboard() {
+  const lbWidget = document.getElementById("leaderboard-widget");
+  if (!lbWidget) return;
+
+  const lbDot = document.getElementById("lb-dot");
+  const lbStatus = document.getElementById("lb-status");
+  const lbLeader = document.getElementById("lb-leader");
+  const lbUpdated = document.getElementById("lb-updated");
+
+  const finished = lbWidget.dataset.manualFinished === "true";
+  const fallbackLead = (lbWidget.dataset.manualLead || lbLeader?.textContent || "").trim();
+
+  if (lbLeader && fallbackLead) {
+    lbLeader.textContent = fallbackLead;
+  }
+  if (lbStatus) {
+    lbStatus.textContent = finished ? "finished" : "not finished";
+    lbStatus.classList.toggle("is-finished", finished);
+    lbStatus.classList.toggle("is-not-finished", !finished);
+  }
+  if (lbDot) {
+    lbDot.classList.remove("is-stale");
+    lbDot.classList.toggle("is-finished", finished);
+    lbDot.classList.toggle("is-manual", !finished);
+  }
+  if (lbUpdated) {
+    lbUpdated.textContent = "";
+    lbUpdated.classList.remove("is-stale");
+  }
+
+  const lbUrl = lbWidget.dataset.leaderboardUrl;
+  if (!lbUrl) return;
+
+  const sep = lbUrl.includes("?") ? "&" : "?";
+  fetch(`${lbUrl}${sep}t=${Date.now()}`, { cache: "no-store" })
+    .then((res) => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    })
+    .then((htmlText) => {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, "text/html");
+      const fetchedLead = extractLeadFromLeaderboardHtml(htmlText, doc);
+      const fetchedUpdated = extractUpdatedFromLeaderboardHtml(htmlText, doc);
+      if (fetchedLead && lbLeader) {
+        lbLeader.textContent = fetchedLead;
+      }
+      if (lbUpdated) {
+        if (fetchedLead && fetchedUpdated) {
+          lbUpdated.textContent = "updated " + fetchedUpdated;
+          lbUpdated.classList.remove("is-stale");
+        } else {
+          lbUpdated.textContent = "";
+        }
+      }
+    })
+    .catch(() => {
+      if (lbUpdated) {
+        lbUpdated.textContent = "";
+      }
+    });
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  mountHub();
+  mountPortwatch();
+  mountManualLeaderboard();
+});
+</script>
+</body>
+</html>

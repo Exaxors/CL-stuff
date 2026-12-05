@@ -165,20 +165,18 @@
   }
   .section-label:first-child { margin-top: 0; }
 
-  /* Glow-Boxen */
   .glow-box {
     width: 10px;
     height: 10px;
     flex-shrink: 0;
   }
-  
-  /* Grüne Box ist dauerhaft gedimmt (Opacity 0.3, keine Animation) */
-  .glow-box.is-green { 
-    background: var(--green); 
-    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8); 
+
+  .glow-box.is-green {
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
     opacity: 0.3;
   }
-  
+
   .glow-box.is-gold { background: var(--gold); box-shadow: 0 0 8px rgba(245, 197, 66, 0.8); animation: blink 2.6s ease-in-out infinite; }
   .glow-box.is-red { background: var(--red); box-shadow: 0 0 8px rgba(255, 51, 85, 0.8); animation: blink 1.2s ease-in-out infinite; }
 
@@ -268,13 +266,15 @@
     border-radius: 3px;
   }
 
-  .tag-internal { color: var(--green); }
-  .tag-external { color: var(--cyan); }
-  .tag-future { color: var(--gold); }
-  .tag-orange { color: var(--orange); }
-  .tag-amd { color: var(--amd-red); }
-  .tag-dead { color: var(--text-dim); }
-  .tag-dmca { color: var(--red); }
+  /* Consistent Tag Color System */
+  .tag-nvidia { color: var(--green); }          /* NVIDIA-leaning builds */
+  .tag-amd { color: var(--amd-red); }           /* AMD-leaning builds */
+  .tag-allrounder { color: var(--cyan); }       /* All-rounder / multi-target builds */
+  .tag-emulator { color: var(--orange); }       /* Emulator builds */
+  .tag-status { color: var(--gold); }           /* Testing / borderline / stalled / revived status */
+  .tag-guide { color: #9ab8ff; }                /* Build guide available */
+  .tag-dead { color: var(--text-dim); }         /* Abandoned / rebrands */
+  .tag-dmca { color: var(--red); }              /* Nuked / DMCA */
 
   .lb-desc {
     font-size: 0.78rem;
@@ -293,6 +293,7 @@
 
   .lb-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 0.5rem;
     padding-top: 0.5rem;
@@ -350,7 +351,7 @@
 
     <div class="intro-box">
       <p>
-        Welcome to my personal leaderboard. Unlike the automated trackers that pull numbers from everywhere and get muddied by fake builds, this is just my own curated list based on actual testing and confirmed reports from people I trust. 
+        Welcome to my personal leaderboard. Unlike the automated trackers that pull numbers from everywhere and get muddied by fake builds, this is just my own curated list based on actual testing and confirmed reports from people I trust.
       </p>
       <p style="margin-top: 0.5rem;">
         If a build reaches a genuinely <strong>playable state</strong> (stable framerate, working missions), it moves from "My Personal Ranking" up into the green <strong>Playable</strong> section. Everything here is subject to change as these projects evolve.
@@ -367,7 +368,6 @@
       <span class="glow-box is-green"></span> Playable (Confirmed by me)
     </div>
     <div class="leaderboard-list">
-      <!-- Playable Section (Empty for now, placeholder message) -->
       <div class="lb-card" style="border-style: dashed; text-align: center; color: var(--text-dim); padding: 2rem 1rem;">
         <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⏳</div>
         <div style="font-size: 0.9rem; font-weight: 700; color: var(--text);">NO BUILDS CONFIRMED PLAYABLE YET</div>
@@ -379,126 +379,153 @@
       <span class="glow-box is-gold"></span> My Personal Ranking (Testing &amp; Verified)
     </div>
     <div class="leaderboard-list">
-      
-      <!-- 1. Darner -->
+
+      <!-- 1. CNF -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#1</span>
-            <span class="lb-title">Darner</span>
+            <span class="lb-title"><a href="./build_guide_cnf.html">CNF</a></span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-internal">BORDERLINE PLAYABLE</span>
-            <span class="card-tag tag-external">DROP-IN</span>
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">CURRENTLY TESTING</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
           </div>
         </div>
         <div class="lb-desc">
-          I didn't know about this until recently. I tried it and while the visual fidelity is down the drain, it is borderline playable on my rig. It's a simple setup: drop the exe in the game files, run it, and done.
+          thought it was too good to be true tbh but testing it currently and its so far the closest we got without sacrificing graphical fidelity
         </div>
         <div class="lb-notes">
-          <em>Status:</em> No guide yet. It's incredibly simple to install, but visually it's a huge downgrade. Frame rate is what saves it.
+          <em>Status:</em> Currently testing at #1; closest graphical fidelity retention so far.
         </div>
         <div class="lb-actions">
-          <a href="https://gofile.io/d/YEQc4xsF" target="_blank" class="btn" style="border-color: var(--cyan); color: var(--cyan);">DOWNLOAD DARNER (GOFILE) ↗</a>
+          <a href="./build_guide_cnf.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">CNF GUIDE →</a>
         </div>
       </div>
 
-      <!-- 2. ReVIctory -->
+      <!-- 2. Darner -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#2</span>
+            <span class="lb-title"><a href="./build_guide_darner.html">Darner</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">BORDERLINE PLAYABLE</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          I didn't know about this until recently. I tried it and while the visual fidelity is down the drain, it is borderline playable on my rig. It's a simple setup: drop the exe in the game files, run it, and done — plus there's a <a href="./build_guide_darner.html">Darner Guide</a> now.
+        </div>
+        <div class="lb-notes">
+          <em>Status:</em> Guide available now; sits at #2 behind CNF. Visually a huge downgrade, though frame rate is what saves it.
+        </div>
+        <div class="lb-actions">
+          <a href="./build_guide_darner.html" class="btn" style="border-color: var(--gold); color: var(--gold);">DARNER GUIDE →</a>
+          <a href="https://gofile.io/d/YEQc4xsF" target="_blank" class="btn" style="border-color: var(--cyan); color: var(--cyan);">DOWNLOAD DARNER (GOFILE) ↗</a>
+        </div>
+      </div>
+
+      <!-- 3. ReVIctory -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#3</span>
             <span class="lb-title"><a href="./build_guide_ReVIctory.html">ReVIctory</a></span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-amd">AMD RDNA 4</span>
-            <span class="card-tag tag-future">VERIFIED BY OTHERS</span>
+            <span class="card-tag tag-amd">AMD LEANING</span>
+            <span class="card-tag tag-status">VERIFIED BY OTHERS</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
           </div>
         </div>
         <div class="lb-desc">
           The best option if you are on an AMD card. I can't personally test this one (I'm on an RTX 3060), but I have seen verified runs from trusted users on the RX 9070 XT, and it looks extremely promising at a stable 25–30 FPS.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Based on external verification. It is better than Darner visually, but since I can't test it personally, it sits at #2.
+          <em>Status:</em> Based on external verification; sits at #3. Visually better than Darner, though I can't test it personally.
         </div>
         <div class="lb-actions">
           <a href="./build_guide_ReVIctory.html" class="btn" style="border-color: var(--amd-red); color: var(--amd-red);">REVICTORY GUIDE →</a>
         </div>
       </div>
 
-      <!-- 3. Ocean Drive -->
+      <!-- 4. Ocean Drive -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#3</span>
+            <span class="lb-rank">#4</span>
             <span class="lb-title">Ocean Drive</span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-internal">NVIDIA FOCUSED</span>
-            <span class="card-tag tag-external">PROMISING</span>
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">IN TESTING</span>
           </div>
         </div>
         <div class="lb-desc">
-          Still a strong contender. It offers specific advantages for NVIDIA cards (DLSS/Frame Gen) and is pushing the boundaries.
+          Still a strong contender at #4. It offers specific advantages for NVIDIA cards (DLSS/Frame Gen) and is pushing the boundaries.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Still testing. Not fully playable from start to finish yet, but it's close.
+          <em>Status:</em> Still testing at #4. Not fully playable from start to finish yet, but it's close.
         </div>
         <div class="lb-actions">
           <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">OCEAN DRIVE SITE ↗</a>
         </div>
       </div>
 
-      <!-- 4. Whiplash -->
+      <!-- 5. Whiplash -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#4</span>
+            <span class="lb-rank">#5</span>
             <span class="lb-title"><a href="./build_guide_whiplash.html">Whiplash</a></span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-internal">FIREWALL CONTAINED</span>
-            <span class="card-tag tag-orange">LOCAL COMPILE</span>
+            <span class="card-tag tag-allrounder">ALL-ROUNDER</span>
+            <span class="card-tag tag-status">STALLED</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
           </div>
         </div>
         <div class="lb-desc">
-          A very solid fork that I've tested extensively. It requires a local compile (check out my <a href="./build_guide_whiplash.html">Whiplash Guide</a>), but it runs great and is heavily secured with firewall containment.
+          A very solid all-rounder fork at #5 that I've tested extensively, though updates are currently stalled. It requires a local compile (check out my <a href="./build_guide_whiplash.html">Whiplash Guide</a>), runs great, and is heavily secured with firewall containment.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Runs well, but frame rate dips mean it's not quite "playable" by my strict definition yet. Still no new update.
+          <em>Status:</em> Currently stalled at #5; frame rate dips mean it's not quite "playable" by my strict definition yet.
         </div>
         <div class="lb-actions">
           <a href="./build_guide_whiplash.html" class="btn" style="border-color: var(--orange); color: var(--orange);">WHIPLASH GUIDE →</a>
         </div>
       </div>
 
-      <!-- 5. XCL (revived) -->
+      <!-- 6. XCL (revived) -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#5</span>
+            <span class="lb-rank">#6</span>
             <span class="lb-title"><a href="https://github.com/xcl-dev/xcl" target="_blank">XCL (Xbox Series Emulator) (revived)</a></span>
           </div>
           <div class="tag-row">
+            <span class="card-tag tag-emulator">EMULATOR</span>
+            <span class="card-tag tag-status">REVIVED / CONTINUING</span>
             <span class="card-tag tag-dmca">NUKED / DMCA</span>
-            <span class="card-tag tag-future">REVIVED / CONTINUING</span>
-            <span class="card-tag tag-external">XBOX EMULATION</span>
           </div>
         </div>
         <div class="lb-desc">
-          I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). It claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
+          I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). Now sitting at #6 as the sole emulator on the list, it claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Nuked by DMCA, but reviving / continuing. Claims around unified memory still need solid public proof.
+          <em>Status:</em> Sitting at #6; nuked by DMCA, but reviving / continuing. Claims around unified memory still need solid public proof.
         </div>
         <div class="lb-actions">
           <a href="https://github.com/xcl-dev/xcl" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">XCL GITHUB ↗</a>
         </div>
       </div>
-      
-    </div> <!-- Ende der gelben Sektion -->
 
-    <!-- SEKTION FÜR DEAD / NUKED / DMCA -->
+    </div>
+
     <div class="section-label">
       <span class="glow-box is-red"></span> Nuked / DMCA / Abandoned (The Rest)
     </div>

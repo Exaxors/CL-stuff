@@ -574,7 +574,7 @@
           href="./leaderboard.html"
           aria-label="Open n0ne's Leaderboard"
           data-manual-finished="false"
-          data-manual-lead="Darner"
+          data-manual-lead="CNF"
           data-leaderboard-url="./leaderboard.html"
         >
           <div class="pw-top">
@@ -587,15 +587,15 @@
 
           <div class="pw-leader-row">
             <span>Lead</span>
-            <span class="pw-leader" id="lb-leader">Darner</span>
+            <span class="pw-leader" id="lb-leader">/</span>
           </div>
 
           <div class="pw-meta">
-            <span class="pw-updated" id="lb-updated">manual · no data fetched</span>
+            <span class="pw-updated" id="lb-updated">no data fetched</span>
           </div>
 
           <div class="pw-hover-note">
-            <b>n0ne's Leaderboard:</b> Status manually set by n0ne, lead read from leaderboard.html with manual fallback. Click to open my ranking.
+            <b>n0ne's Leaderboard:</b> Status manually set by me. Click to open my ranking.
           </div>
         </a>
       </div>
@@ -1060,15 +1060,15 @@ function mountManualLeaderboard() {
       if (fetchedLead && lbLeader) {
         lbLeader.textContent = fetchedLead;
         if (lbUpdated) {
-          lbUpdated.textContent = "manual · lead synced";
+          lbUpdated.textContent = "lead synced";
         }
       } else if (lbUpdated) {
-        lbUpdated.textContent = "manual · no data fetched";
+        lbUpdated.textContent = "fallback: couldnt fetch data";
       }
     })
     .catch(() => {
       if (lbUpdated) {
-        lbUpdated.textContent = "manual · no data fetched";
+        lbUpdated.textContent = "fallback: couldnt fetch data";
       }
     });
 }

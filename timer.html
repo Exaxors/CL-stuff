@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's · Timer</title>
+<!-- CRT Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.55rem;
+    line-height: 1.35;
+    overflow-x: hidden;
+  }
+
+  /* Static/Scanline overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0, 0, 0, 0.06) 4px,
+      rgba(0, 0, 0, 0.06) 8px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    width: 95vw;
+    max-width: 900px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 0 50px rgba(0, 100, 236, 0.1);
+    position: relative;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .header h1 {
+    font-family: 'VT323', monospace;
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 10px rgba(0, 100, 236, 0.6);
+    line-height: 1;
+  }
+
+  .header .sub {
+    font-size: 0.67rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+
+  .timer-container {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 10px rgba(0, 100, 236, 0.1);
+    overflow: hidden; /* ensures the effect stays inside the box */
+  }
+
+  /* Full-box sweeping static effect */
+  .timer-container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(214, 239, 193, 0.06) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: staticShift 4s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes staticShift {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  .live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    z-index: 2;
+  }
+
+  .glow-box {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+    animation: pwBlink 1.2s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pwBlink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.15; }
+  }
+
+  .timer-display {
+    font-family: 'VT323', monospace;
+    font-size: 5rem;
+    letter-spacing: 0.05em;
+    color: var(--text-bright);
+    text-shadow: 0 0 15px rgba(214, 239, 193, 0.4);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 4px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .time-chunk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+  }
+
+  .time-val {
+    color: var(--cyan);
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(52, 214, 214, 0.4);
+  }
+
+  .time-label {
+    font-family: "Courier New", monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .time-sep {
+    color: var(--text-dim);
+    font-size: 4rem;
+    line-height: 1;
+    opacity: 0.5;
+    margin: 0 4px;
+    transform: translateY(-8px);
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.61rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+    margin-top: 2rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .timer-display { font-size: 3rem; flex-direction: column; align-items: center; gap: 0; }
+    .time-chunk { min-width: auto; margin-bottom: 0.5rem; }
+    .time-sep { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>Time Since EXE dropped:</h1>
+        <div class="sub">2026-11-23 14:36:13 UTC · COUNTING UP</div>
+      </div>
+      <div class="btn-group">
+        <a href="./index.html" class="btn">← BACK TO HUB</a>
+      </div>
+    </header>
+
+    <div class="timer-container">
+      <div class="live-indicator">
+        <span class="glow-box" aria-hidden="true"></span>
+        <span>LIVE UPTIME</span>
+      </div>
+
+      <div class="timer-display" id="timer">
+        <div class="time-chunk">
+          <span class="time-val" id="weeks">00</span>
+          <span class="time-label">Weeks</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-chunk">
+          <span class="time-val" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-chunk">
+          <span class="time-val" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-chunk">
+          <span class="time-val" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-chunk">
+          <span class="time-val" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      provided by n0ne · static timeline tracker · FUCK PORTWATCH 🖕
+    </div>
+  </div>
+
+  <script>
+    // Target date: 2026-11-23 14:36:13 UTC
+    // Note: Month is 0-indexed in JavaScript, so 10 = November.
+    const targetDate = Date.UTC(2026, 10, 23, 14, 36, 13);
+
+    function updateTimer() {
+      const now = Date.now();
+      let diff = Math.floor((now - targetDate) / 1000); // difference in seconds
+
+      // If the date is in the future, show 0s
+      if (diff < 0) diff = 0;
+
+      const weeks = Math.floor(diff / (7 * 24 * 60 * 60));
+      diff -= weeks * (7 * 24 * 60 * 60);
+
+      const days = Math.floor(diff / (24 * 60 * 60));
+      diff -= days * (24 * 60 * 60);
+
+      const hours = Math.floor(diff / (60 * 60));
+      diff -= hours * (60 * 60);
+
+      const minutes = Math.floor(diff / 60);
+      const seconds = diff % 60;
+
+      // Format with leading zeros
+      document.getElementById('weeks').textContent = String(weeks).padStart(2, '0');
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // Run immediately, then every 1000ms (1 second)
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

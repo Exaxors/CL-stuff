@@ -534,7 +534,40 @@
       </div>
 
       <div class="trackers-wrap">
-          <!-- PORTWATCH LAB (LEFT) - UNTOUCHED -->
+          <!-- BUILDWATCH (FIRST / LEFT OF PORTWATCH) -->
+          <a
+            class="pw-box"
+            id="buildwatch-widget"
+            href="https://buildwatch.online/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open BuildWatch"
+            data-lab-url="./buildwatch-status.json"
+            data-poll-ms="180000"
+          >
+          <div class="pw-top">
+            <span class="pw-label">
+              <span class="pw-dot" id="bw-dot" aria-hidden="true"></span>
+              <span>BuildWatch</span>
+            </span>
+            <span class="pw-status is-not-finished" id="bw-status">loading…</span>
+          </div>
+
+          <div class="pw-leader-row">
+            <span>Lead</span>
+            <span class="pw-leader" id="bw-leader">…</span>
+          </div>
+
+          <div class="pw-meta">
+            <span class="pw-updated" id="bw-updated">waiting for data</span>
+          </div>
+
+          <div class="pw-hover-note" id="bw-hover-note">
+            <b>BuildWatch:</b> Reads the current leading build (<span id="bw-note-leader">…</span>) from the local BuildWatch status snapshot and checks whether the effort is marked finished. Click anywhere to open BuildWatch.
+          </div>
+        </a>
+
+          <!-- PORTWATCH LAB (MIDDLE) -->
           <a
             class="pw-box"
             id="portwatch-widget"
@@ -893,25 +926,33 @@ function mountHub() {
   }
 }
 
-/* ───── PortWatch Lab ───── */
-function mountPortwatch() {
-  const pwWidget = document.getElementById("portwatch-widget");
-  if (!pwWidget) return;
+/* ───── Shared JSON Tracker Card Logic ───── */
+function mountJsonTracker({
+  widgetId,
+  dotId,
+  statusId,
+  leaderId,
+  noteLeaderId,
+  updatedId,
+  logLabel
+}) {
+  const widget = document.getElementById(widgetId);
+  if (!widget) return;
 
-  const pwDot = document.getElementById("pw-dot");
-  const pwStatus = document.getElementById("pw-status");
-  const pwLeader = document.getElementById("pw-leader");
-  const pwNoteLeader = document.getElementById("pw-note-leader");
-  const pwUpdated = document.getElementById("pw-updated");
+  const dot = document.getElementById(dotId);
+  const status = document.getElementById(statusId);
+  const leader = document.getElementById(leaderId);
+  const noteLeader = document.getElementById(noteLeaderId);
+  const updated = document.getElementById(updatedId);
 
-  function setStatus(el, dot, updatedEl, state, timestamp) {
+  function setStatus(el, dotEl, updatedEl, state, timestamp) {
     if (!state) {
-      if (dot) { dot.classList.add("is-stale"); dot.classList.remove("is-finished"); }
+      if (dotEl) { dotEl.classList.add("is-stale"); dotEl.classList.remove("is-finished"); }
       if (el) { el.textContent = "unreachable"; el.classList.remove("is-finished"); el.classList.add("is-not-finished"); }
       if (updatedEl) { updatedEl.textContent = "last poll failed"; updatedEl.classList.add("is-stale"); }
       return;
     }
-    if (dot) { dot.classList.remove("is-stale"); dot.classList.toggle("is-finished", !!state.finished); }
+    if (dotEl) { dotEl.classList.remove("is-stale"); dotEl.classList.toggle("is-finished", !!state.finished); }
     if (el) {
       el.textContent = state.finished ? "finished" : "not finished";
       el.classList.toggle("is-finished", !!state.finished);
@@ -925,14 +966,14 @@ function mountPortwatch() {
     }
   }
 
-  function setLeader(el, noteEl, leader) {
-    if (!leader) return;
-    if (el) el.textContent = leader;
-    if (noteEl) noteEl.textContent = leader;
+  function setLeader(el, noteEl, leaderValue) {
+    if (!leaderValue) return;
+    if (el) el.textContent = leaderValue;
+    if (noteEl) noteEl.textContent = leaderValue;
   }
 
-  async function syncPortwatch() {
-    const labUrl = pwWidget && pwWidget.dataset.labUrl;
+  async function syncTracker() {
+    const labUrl = widget && widget.dataset.labUrl;
     if (!labUrl) return;
 
     try {
@@ -947,22 +988,22 @@ function mountPortwatch() {
         const label = hasScore ? `${leaderName} (${data.score}%)` : leaderName;
         const isFinished = data.finished === true || (hasScore && data.score >= 100);
 
-        setLeader(pwLeader, pwNoteLeader, label);
-        setStatus(pwStatus, pwDot, pwUpdated, { finished: isFinished }, data.updatedAt);
+        setLeader(leader, noteLeader, label);
+        setStatus(status, dot, updated, { finished: isFinished }, data.updatedAt);
       } else {
-        setStatus(pwStatus, pwDot, pwUpdated, null);
+        setStatus(status, dot, updated, null);
       }
     } catch (err) {
-      console.warn("PortWatch Lab sync failed:", err);
-      setStatus(pwStatus, pwDot, pwUpdated, null);
+      console.warn(`${logLabel} sync failed:`, err);
+      setStatus(status, dot, updated, null);
     }
   }
 
-  if (pwStatus) pwStatus.textContent = "loading…";
-  if (pwUpdated) pwUpdated.textContent = "fetching…";
+  if (status) status.textContent = "loading…";
+  if (updated) updated.textContent = "fetching…";
 
-  syncPortwatch();
-  if (pwWidget) setInterval(syncPortwatch, Number(pwWidget.dataset.pollMs) || 180000);
+  syncTracker();
+  if (widget) setInterval(syncTracker, Number(widget.dataset.pollMs) || 180000);
 }
 
 /* ───── Manual Leaderboard Card (manual status + lead & timestamp fetch from leaderboard) ───── */
@@ -1103,7 +1144,24 @@ function mountManualLeaderboard() {
 
 window.addEventListener("DOMContentLoaded", () => {
   mountHub();
-  mountPortwatch();
+  mountJsonTracker({
+    widgetId: "buildwatch-widget",
+    dotId: "bw-dot",
+    statusId: "bw-status",
+    leaderId: "bw-leader",
+    noteLeaderId: "bw-note-leader",
+    updatedId: "bw-updated",
+    logLabel: "BuildWatch"
+  });
+  mountJsonTracker({
+    widgetId: "portwatch-widget",
+    dotId: "pw-dot",
+    statusId: "pw-status",
+    leaderId: "pw-leader",
+    noteLeaderId: "pw-note-leader",
+    updatedId: "pw-updated",
+    logLabel: "PortWatch Lab"
+  });
   mountManualLeaderboard();
 });
 </script>

@@ -372,6 +372,7 @@
     flex: 1 1 auto;
     min-height: 280px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     background: var(--bg);
@@ -379,6 +380,7 @@
     overflow: auto;
     padding: 0.5rem;
     position: relative;
+    gap: 0.45rem;
   }
 
   .lightbox-media-wrap img {
@@ -388,15 +390,79 @@
     display: block;
   }
 
-  /* Standardmäßig startet das Video im Originalzustand */
-  .lightbox-media-wrap video {
+  .video-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* Video startet im Originalzustand; nur das Bild wird gespiegelt, nicht die UI */
+  .video-stage video {
     width: 100%;
     max-width: 100%;
-    max-height: 70vh;
+    max-height: 64vh;
     background: #000;
     outline: none;
+    display: block;
     transform: scaleX(1);
     transition: transform 0.3s ease;
+  }
+
+  .lightbox-media-wrap.flipped-video .video-stage video {
+    transform: scaleX(-1);
+  }
+
+  .video-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    direction: ltr;
+  }
+
+  .vc-btn {
+    background: var(--bg);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .vc-btn:hover {
+    border-color: var(--neon);
+    color: var(--cyan);
+  }
+
+  .vc-seek {
+    flex: 1;
+    min-width: 80px;
+    accent-color: var(--neon);
+    cursor: pointer;
+    direction: ltr;
+  }
+
+  .vc-time {
+    font-size: 0.68rem;
+    color: var(--text);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .vc-vol {
+    width: 68px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+    direction: ltr;
   }
 
   .video-error-box {
@@ -421,11 +487,6 @@
   .video-error-box code {
     color: var(--text-bright);
     word-break: break-all;
-  }
-
-  /* Wenn der Button gedrückt wird, setzen wir diese Klasse auf den Container */
-  .lightbox-media-wrap.flipped-video video {
-    transform: scaleX(-1);
   }
 
   .lightbox-footer {
@@ -698,8 +759,11 @@ function openLightbox(item) {
   flipBtn.style.display = "none";
 
   if (item.isVideo) {
+    const stage = document.createElement("div");
+    stage.className = "video-stage";
+
     const video = document.createElement("video");
-    video.controls = true;
+    video.controls = false;
     video.autoplay = true;
     video.playsInline = true;
     video.preload = "metadata";
@@ -716,7 +780,88 @@ function openLightbox(item) {
     else if (/\.mov$/i.test(safeSrc)) source.type = "video/quicktime";
 
     video.appendChild(source);
-    container.appendChild(video);
+    stage.appendChild(video);
+    container.appendChild(stage);
+
+    const controls = document.createElement("div");
+    controls.className = "video-controls";
+    controls.innerHTML = `
+      <button type="button" class="vc-btn" data-vc="play">PAUSE</button>
+      <input type="range" class="vc-seek" data-vc="seek" min="0" max="1000" value="0" step="1" aria-label="Seek" />
+      <span class="vc-time" data-vc="time">0:00 / 0:00</span>
+      <button type="button" class="vc-btn" data-vc="mute">MUTE</button>
+      <input type="range" class="vc-vol" data-vc="vol" min="0" max="1" value="1" step="0.05" aria-label="Volume" />
+      <button type="button" class="vc-btn" data-vc="fs">FULL</button>
+    `;
+    container.appendChild(controls);
+
+    const playBtn = controls.querySelector('[data-vc="play"]');
+    const seekEl = controls.querySelector('[data-vc="seek"]');
+    const timeEl = controls.querySelector('[data-vc="time"]');
+    const muteBtn = controls.querySelector('[data-vc="mute"]');
+    const volEl = controls.querySelector('[data-vc="vol"]');
+    const fsBtn = controls.querySelector('[data-vc="fs"]');
+
+    const fmtTime = (sec) => {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    };
+
+    const togglePlay = () => {
+      if (video.paused || video.ended) {
+        const p = video.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    stage.addEventListener("click", togglePlay);
+    playBtn.addEventListener("click", togglePlay);
+
+    video.addEventListener("play", () => { playBtn.textContent = "PAUSE"; });
+    video.addEventListener("pause", () => { playBtn.textContent = "PLAY"; });
+    video.addEventListener("ended", () => { playBtn.textContent = "REPLAY"; });
+
+    const syncTimeline = () => {
+      const dur = video.duration || 0;
+      const cur = video.currentTime || 0;
+      timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+      if (dur > 0) {
+        seekEl.value = String(Math.round((cur / dur) * 1000));
+      }
+    };
+
+    video.addEventListener("loadedmetadata", syncTimeline);
+    video.addEventListener("timeupdate", syncTimeline);
+
+    seekEl.addEventListener("input", () => {
+      const dur = video.duration || 0;
+      if (dur > 0) {
+        video.currentTime = (Number(seekEl.value) / 1000) * dur;
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? "UNMUTE" : "MUTE";
+    });
+
+    volEl.addEventListener("input", () => {
+      video.volume = Number(volEl.value);
+      video.muted = video.volume === 0;
+      muteBtn.textContent = video.muted ? "UNMUTE" : "MUTE";
+    });
+
+    fsBtn.addEventListener("click", () => {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+      }
+    });
 
     video.addEventListener("error", () => {
       const mediaErr = video.error;
@@ -743,7 +888,7 @@ function openLightbox(item) {
 
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {});
+      playPromise.catch(() => { playBtn.textContent = "PLAY"; });
     }
     
     // Show flip button for videos

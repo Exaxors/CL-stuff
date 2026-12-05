@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne's · CNF (larp) Build &amp; Run Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --purple: #b388ff;
+    --orange: #ff944d;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    padding: 0.75rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.04) 4px, rgba(0,0,0,0.04) 8px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    max-width: 1160px;
+    margin: 0 auto;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.95rem 1.15rem;
+    box-shadow: 0 0 40px rgba(0, 100, 236, 0.08);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .header h1 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(0, 100, 236, 0.25);
+  }
+
+  .header .sub {
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0.45rem;
+  }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .tag-internal { color: var(--green); }
+  .tag-external { color: var(--cyan); }
+  .tag-future { color: var(--gold); }
+  .tag-orange { color: var(--orange); }
+
+  .glow-box {
+    width: 8px; height: 8px;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+    animation: pwBlink 2.6s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pwBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+
+  .section-label {
+    font-size: 0.66rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 3px;
+    margin-bottom: 0.65rem;
+    margin-top: 1rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .collapsible-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .collapsible-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .collapsible-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .collapsible-body {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .collapsible-body.hidden { display: none; }
+
+  .box-red { border-color: var(--red); }
+  .box-red .collapsible-title { color: var(--red); }
+  .box-cyan { border-color: var(--cyan); }
+  .box-cyan .collapsible-title { color: var(--cyan); }
+  .box-gold { border-color: var(--gold); }
+  .box-gold .collapsible-title { color: var(--gold); }
+  .box-blue { border-color: var(--neon); }
+  .box-blue .collapsible-title { color: var(--text-bright); }
+  .box-orange { border-color: var(--orange); }
+  .box-orange .collapsible-title { color: var(--orange); }
+
+  .info-list {
+    padding-left: 1.15rem;
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .info-list li + li { margin-top: 0.35rem; }
+  .info-list strong { color: var(--text-bright); }
+
+  .panel-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.78rem 0.9rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 0.55rem;
+  }
+
+  .step-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border: 1px solid var(--neon);
+    background: var(--card);
+    color: var(--cyan);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .panel-title { color: var(--text-bright); font-size: 0.9rem; font-weight: 700; }
+  .panel-desc { color: var(--text-dim); font-size: 0.72rem; margin-top: 2px; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+  .btn.active { border-color: var(--green); color: var(--text-bright); background: rgba(96, 195, 58, 0.18); }
+  .btn.btn-repo { border-color: var(--orange); color: var(--orange); }
+
+  .code-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    margin-top: 0.45rem;
+    overflow: hidden;
+  }
+
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 0.35rem 0.65rem;
+    background: var(--card);
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.65rem;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  pre.code-pre {
+    padding: 0.68rem 0.78rem;
+    font-family: inherit;
+    font-size: 0.76rem;
+    color: var(--text-bright);
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+
+  .path-copy-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    font-size: 0.72rem;
+  }
+
+  .verify-box {
+    margin-top: 0.5rem;
+    padding: 0.48rem 0.7rem;
+    background: var(--card);
+    border-left: 3px solid var(--green);
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+  .verify-box strong { color: var(--green); }
+
+  code { color: var(--cyan); font-family: inherit; }
+  a.inline-link { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed var(--cyan); }
+  a.inline-link:hover { color: var(--text-bright); border-bottom-color: var(--text-bright); }
+  .c-cmd { color: var(--cyan); font-weight: 700; }
+  .c-val { color: var(--green); }
+
+  .toast {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--text-bright);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .footer {
+    text-align: center;
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.5rem;
+    margin-top: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { padding: 0.7rem 0.75rem; }
+    .header h1 { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>n0ne's CYBERLEEK · CNF (LARP) BUILD &amp; RUN GUIDE</h1>
+        <div class="sub">LARP RELEASE BUILD (CNF) · WINDOWS 10/11 X64 · NVIDIA GPU · GAMEPADS &amp; DLSS/FSR</div>
+        <div class="badge-row">
+          <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>CNF / larp</span>
+          <span class="card-tag tag-orange">Gofile + src + VirusTotal</span>
+          <span class="card-tag tag-external">DLSS &amp; Frame Generation</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ GOFILE PACKAGE ↗</a>
+        <a href="./index.html" class="btn">← BACK TO HUB</a>
+      </div>
+    </header>
+
+    <!-- QUICK FIXES (TOP, RED, OPEN BY DEFAULT) -->
+    <section class="collapsible-box box-red">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ IF SOMETHING IS WRONG: QUICK FIXES</div>
+        <button type="button" class="btn toggle-box-btn" data-target="quick-fixes-body" data-open-label="Collapse" data-closed-label="Expand">Collapse</button>
+      </div>
+      <div id="quick-fixes-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Why the zip is huge / AV warnings:</strong> <code>larp.zip</code> is large in comparison and bundled alongside a <code>src</code> folder in the <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile bundle</a>. Check the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and inspect the <code>src</code> folder before running anything.</li>
+          <li><strong>Slow first loads:</strong> Normal while shaders translate into <code>cache\</code> during initial runs. Once <code>cache\</code> is populated, subsequent loads are faster.</li>
+          <li><strong>GPU memory filling up / texture issues:</strong> Lower the streamed texture budget in <code>options.ini</code> (the file explains each line and is read at each launch), or start with <code>series-s.cmd</code> instead of <code>series-x.cmd</code>.</li>
+          <li><strong>Wrong game folder or path changed:</strong> Run <code>configure.cmd</code> again to point to the folder containing <code>game_scarlett_master.exe</code>.</li>
+          <li><strong>Need to report an issue:</strong> Share <code>logs\play.log</code> (and check <code>BUILD.txt</code> to note which build you are running).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-cyan">
+      <div class="collapsible-head">
+        <div class="collapsible-title">◈ ABOUT CNF (LARP RELEASE BUILD)</div>
+        <button type="button" class="btn toggle-box-btn" data-target="about-cnf-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="about-cnf-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>Package Contents:</strong> The <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile folder</a> is the sole download source and contains <code>larp.zip</code> (the CNF release build) plus a <code>src</code> folder so you can inspect the source code.</li>
+          <li><strong>Folder Layout Once Unpacked:</strong> <code>bin\</code> holds the program, <code>BUILD.txt</code> states which build it is, <code>cache\</code> stores translated shaders, <code>data\</code> stores game saves and settings, and <code>logs\play.log</code> logs runtime output.</li>
+          <li><strong>Upscaling &amp; Frame Gen:</strong> Supports DLSS or FSR (mode, sharpening, frame generation via DLSS or FSR) and Reflex, configured in-game via <strong>F10</strong> and persisted for the next launch.</li>
+          <li><strong>Gamepad Support:</strong> Supports Xbox controllers as well as DualShock 4 and DualSense controllers over USB or Bluetooth.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible-box box-gold">
+      <div class="collapsible-head">
+        <div class="collapsible-title">⚠ BEFORE YOU START &amp; STAY SAFE</div>
+        <button type="button" class="btn toggle-box-btn" data-target="headsup-body" data-open-label="Collapse" data-closed-label="Extend">Collapse</button>
+      </div>
+      <div id="headsup-body" class="collapsible-body">
+        <ul class="info-list">
+          <li><strong>System Requirements:</strong> Windows 10/11 x64, an <strong>NVIDIA card with a current driver</strong>, and your own Xbox Series game files (the folder containing <code>game_scarlett_master.exe</code>).</li>
+          <li><strong>Verify &amp; Inspect First:</strong> Only download from the provided <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile link</a>. Because <code>larp.zip</code> is large in comparison, review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> and check the <code>src</code> folder before running.</li>
+          <li><strong>Updates Note:</strong> Unpack a new release into a <strong>new folder</strong> and move <code>data\</code> (plus <code>cache\</code> and <code>game-dir.txt</code>) over; <code>options.ini</code> ships with the new package, so re-apply your custom values there.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-label">CNF (larp) Setup &amp; Play Steps</div>
+
+    <!-- PART 1 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">1</span>
+          <div>
+            <div class="panel-title">Download and Unpack the Launcher</div>
+            <div class="panel-desc">Est. time: ~1 min · Grab the ready-made zip from GitHub.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-external">Part 1 · Download</span>
+      </div>
+      <ul class="info-list">
+        <li>Open the <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile folder</a> (the only download source) and review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal scan</a> for <code>larp.zip</code>.</li>
+        <li>Check the <code>src</code> folder if you want to look at the source, then unpack <code>larp.zip</code> into its own folder.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> You see <code>configure.cmd</code>, <code>series-x.cmd</code>, <code>series-s.cmd</code>, <code>options.ini</code>, <code>BUILD.txt</code>, and <code>bin\</code> inside the unpacked folder.
+      </div>
+    </article>
+
+    <!-- PART 2 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">2</span>
+          <div>
+            <div class="panel-title">Run the Launcher and Point to Your Game</div>
+            <div class="panel-desc">Est. time: ~1 min · The launcher asks for the folder with your game copy.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 2 · First Run</span>
+      </div>
+      <ul class="info-list">
+        <li>Run <code>configure.cmd</code> once to set the game's folder (the folder containing <code>game_scarlett_master.exe</code>).</li>
+        <li>Run <code>configure.cmd</code> again any time you need to change that folder later.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> Your game folder is configured without errors.
+      </div>
+    </article>
+
+    <!-- PART 3 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">3</span>
+          <div>
+            <div class="panel-title">Configure DLSS &amp; Frame Generation</div>
+            <div class="panel-desc">Est. time: ~3–5 min · This is what makes foxhound special, but it requires an extra download.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Part 3 · DLSS Setup</span>
+      </div>
+      <ul class="info-list">
+        <li>Open <code>options.ini</code> in a text editor before launching—it sets the <strong>frame-rate cap</strong> and the game's <strong>budget for streamed textures</strong>, and explains each line inside the file.</li>
+        <li>If your GPU memory fills up, lower the streamed texture budget in <code>options.ini</code> (read at each launch).</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> Your frame-rate cap and streamed texture budget in <code>options.ini</code> are saved.
+      </div>
+    </article>
+
+    <!-- PART 4 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">4</span>
+          <div>
+            <div class="panel-title">Pick Your Settings</div>
+            <div class="panel-desc">Est. time: ~1 min · Choose the best balance of quality and performance.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 4 · Settings</span>
+      </div>
+      <ul class="info-list">
+        <li>Run <code>series-x.cmd</code> to start the game as an <strong>Xbox Series X</strong>, or <code>series-s.cmd</code> to start it as an <strong>Xbox Series S</strong>.</li>
+        <li>To keep the intro video with either script, pass <code>-Intro</code> (for example: <code>series-x.cmd -Intro</code>).</li>
+      </ul>
+      <div class="code-block">
+        <div class="code-head">
+          <span>COMMAND PROMPT · LAUNCH WITH INTRO</span>
+          <button type="button" class="btn copy-btn" data-target="cmd-launch-intro">COPY</button>
+        </div>
+        <pre id="cmd-launch-intro" class="code-pre"><span class="c-cmd">series-x.cmd</span> -Intro</pre>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> The game launches in the chosen Series X or Series S profile.
+      </div>
+    </article>
+
+    <!-- PART 5 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">5</span>
+          <div>
+            <div class="panel-title">First Launch &amp; Shader Compilation</div>
+            <div class="panel-desc">Est. time: 2–5 min loading screen · The game translates the shaders for your PC.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-internal">Part 5 · First Run</span>
+      </div>
+      <ul class="info-list">
+        <li>Translated shaders are written into <code>cache\</code> during the first runs, so initial loads are slow.</li>
+        <li>Connect an Xbox pad, or a DualShock 4 / DualSense pad over USB or Bluetooth if playing with a controller.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> Shaders populate in <code>cache\</code> and your gamepad / keyboard inputs respond.
+      </div>
+    </article>
+
+    <!-- PART 6 -->
+    <article class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">6</span>
+          <div>
+            <div class="panel-title">In-Game Menu &amp; Controls</div>
+            <div class="panel-desc">Est. time: ~10 sec · How to change settings while playing.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-external">Part 6 · In-Game</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>F9:</strong> Shows the performance panel (frame rate and frame time, memory).</li>
+        <li><strong>F10:</strong> Opens the settings menu for the upscaler (<strong>DLSS</strong> or <strong>FSR</strong>) with its mode and sharpening, frame generation (<strong>DLSS</strong> or <strong>FSR</strong>), and <strong>Reflex</strong>—kept for the next launch.</li>
+      </ul>
+      <div class="verify-box">
+        <strong>Check:</strong> <strong>F9</strong> toggles performance metrics and <strong>F10</strong> opens and saves upscaler/FG/Reflex settings.
+      </div>
+    </article>
+
+    <!-- SOURCE & VIRUSTOTAL (COLLAPSED) -->
+    <section class="collapsible-box box-blue" style="margin-top: 1rem;">
+      <div class="collapsible-head">
+        <div class="collapsible-title">🔍 SOURCE FOLDER &amp; VIRUSTOTAL SCAN</div>
+        <button type="button" class="btn toggle-box-btn" data-target="src-vt-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
+      </div>
+      <div id="src-vt-body" class="collapsible-body hidden">
+        <ul class="info-list">
+          <li><strong>Only Download Source:</strong> <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/QE5eENAE</a> includes the <code>src</code> folder (to look at the source) alongside <code>larp.zip</code> (the CNF build).</li>
+          <li><strong>VirusTotal Scan:</strong> Because <code>larp.zip</code> is huge in comparison, review the <a href="https://www.virustotal.com/gui/file-analysis/ZjIxYzIzM2VmNTkxMTM1Mzg4ZGRkNWMxMmJlNWUzNzM6MTc5NjQ2ODQ3MQ==" target="_blank" rel="noopener noreferrer" class="inline-link">VirusTotal file analysis</a> before extracting or running.</li>
+        </ul>
+        <div class="verify-box">
+          <strong>Check:</strong> You downloaded from the Gofile link, checked the VirusTotal scan, and inspected <code>src</code> if desired.
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">Saves, Cache, Logs &amp; Updates</div>
+    <section class="panel-card">
+      <div class="panel-head">
+        <div class="step-left">
+          <span class="step-num">S</span>
+          <div>
+            <div class="panel-title">Folders, Logs &amp; Updating</div>
+            <div class="panel-desc">What runs write, which build you have, and how to update cleanly.</div>
+          </div>
+        </div>
+        <span class="card-tag tag-future">Data &amp; Updates</span>
+      </div>
+      <ul class="info-list">
+        <li><strong>Runtime Folders &amp; Files:</strong> <code>cache\</code> holds translated shaders, <code>data\</code> holds game saves and settings, <code>logs\play.log</code> is the log to hand on when reporting a problem, <code>bin\</code> is the program, and <code>BUILD.txt</code> says which build it is.</li>
+        <li><strong>Updating:</strong> Unpack the new package into a new folder and move <code>data\</code> (and <code>cache\</code>, <code>game-dir.txt</code>) over; <code>options.ini</code> comes with the package, so set your values again.</li>
+      </ul>
+      <div class="path-copy-bar">
+        <code id="save-dest-path">logs\play.log</code>
+        <button type="button" class="btn copy-btn" data-target="save-dest-path">COPY LOG PATH</button>
+      </div>
+      <div class="verify-box">
+        <strong>Check:</strong> <code>data\</code> (and <code>cache\</code> / <code>game-dir.txt</code>) are moved into the new folder and <code>options.ini</code> is re-configured.
+      </div>
+    </section>
+
+    <div class="footer">provided by n0ne · CNF (larp) guide · <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">gofile.io/d/QE5eENAE</a></div>
+  </div>
+
+  <div id="copy-toast" class="toast">✓ Copied to clipboard</div>
+
+  <script>
+    function copyText(text, btnEl) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('copy-toast');
+        toast.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = 'COPIED!';
+          btnEl.classList.add('active');
+          setTimeout(() => {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('active');
+          }, 1400);
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-target'));
+          if (target) copyText(target.innerText.trim(), btn);
+        });
+      });
+
+      document.querySelectorAll('.toggle-box-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById(btn.getAttribute('data-target'));
+          if (!body) return;
+          const isHidden = body.classList.toggle('hidden');
+          const openLabel = btn.getAttribute('data-open-label') || 'Collapse';
+          const closedLabel = btn.getAttribute('data-closed-label') || 'Extend';
+          btn.textContent = isHidden ? closedLabel : openLabel;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

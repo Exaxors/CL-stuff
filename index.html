@@ -697,37 +697,49 @@ const CORE_MODULES = [
 
 const BUILD_GUIDES = [
   {
-    id: "darner-guide",
-    badge: "DARNER",
-    badgeClass: "tag-internal",
-    badge2: "NVIDIA DLSS / FSR 3",
-    badge2Class: "tag-external",
+    id: "cnf-guide",
+    badge2: "NVIDIA OPTIMIZED",
+    badge2Class: "tag-internal",
+    badge: "CNF/larp",
+    badgeClass: "tag-external",
     glowClass: "is-gold",
-    title: "Darner Build & Run Guide",
+    title: "CNF",
+    description: "Build & run setup guide for CNF.",
+    href: "./build_guide_cnf.html",
+    external: false
+  },
+  {
+    id: "darner-guide",
+    badge2: "NVIDIA OPTIMIZED",
+    badge2Class: "tag-internal",
+    badge: "trustno1/DARNER",
+    badgeClass: "tag-external",
+    glowClass: "is-gold",
+    title: "Darner",
     description: "Release & source build setup for Darner (NVIDIA RTX), DLSS & FSR 3 Frame Gen, F1 menu, and troubleshooting.",
     href: "./build_guide_darner.html",
     external: false
   },
   {
     id: "revictory-guide",
-    badge: "ReVIctory",
-    badgeClass: "tag-internal",
+    badge: "ReTerryDavis/ReVIctory",
+    badgeClass: "tag-external",
     badge2: "AMD RDNA 4",
     badge2Class: "tag-amd",
     glowClass: "is-gold",
-    title: "ReVIctory Build & Run Guide",
+    title: "ReVIctory",
     description: "Source build setup for ReVIctory (AMD RX 9070 XT), FSR upscaling, in-game overlay, and troubleshooting.",
     href: "./build_guide_ReVIctory.html",
     external: false
   },
   {
     id: "whiplash-guide",
-    badge: "WHIPLASH",
-    badgeClass: "tag-internal",
-    badge2: "LOCAL COMPILE",
+    badge: "Portwatch/WHIPLASH",
+    badgeClass: "tag-external",
+    badge2: "STALLED",
     badge2Class: "tag-orange",
     glowClass: "is-gold",
-    title: "Whiplash Build & Run Guide",
+    title: "Whiplash",
     description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
     href: "./build_guide_whiplash.html",
     external: false
@@ -745,7 +757,7 @@ let gatewayAttemptCount = 0;
 
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "whiplash-guide" || item.id === "darner-guide" || item.id === "revictory-guide";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "cnf-guide" || item.id === "whiplash-guide" || item.id === "darner-guide" || item.id === "revictory-guide";
   const glowClass = item.glowClass || "is-gold"; // Defaults to gold for build guides
   const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";

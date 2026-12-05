@@ -388,14 +388,14 @@
     display: block;
   }
 
-  /* Standardmäßig sind Videos geflippt */
+  /* Standardmäßig startet das Video im Originalzustand */
   .lightbox-media-wrap video {
     width: 100%;
     max-width: 100%;
     max-height: 70vh;
     background: #000;
     outline: none;
-    transform: scaleX(-1); 
+    transform: scaleX(1);
     transition: transform 0.3s ease;
   }
 
@@ -424,8 +424,8 @@
   }
 
   /* Wenn der Button gedrückt wird, setzen wir diese Klasse auf den Container */
-  .lightbox-media-wrap.original-video video {
-    transform: scaleX(1);
+  .lightbox-media-wrap.flipped-video video {
+    transform: scaleX(-1);
   }
 
   .lightbox-footer {
@@ -693,7 +693,8 @@ function openLightbox(item) {
   const flipBtn = document.getElementById("lbFlipBtn");
   
   container.innerHTML = ""; 
-  container.classList.remove("original-video"); // Reset flip state on open
+  container.classList.remove("flipped-video"); // Reset flip state on open
+  flipBtn.classList.remove("active");
   flipBtn.style.display = "none";
 
   if (item.isVideo) {
@@ -895,8 +896,9 @@ document.getElementById("tabVideos").addEventListener("click", () => {
 // Flip Button Logic
 document.getElementById("lbFlipBtn").addEventListener("click", () => {
   const container = document.getElementById("lbMediaContainer");
-  // Toggle the class that handles the CSS transform
-  container.classList.toggle("original-video");
+  const flipBtn = document.getElementById("lbFlipBtn");
+  const isFlipped = container.classList.toggle("flipped-video");
+  flipBtn.classList.toggle("active", isFlipped);
 });
 
 document.getElementById("filterSelect").addEventListener("change", (e) => {

@@ -369,8 +369,8 @@
   }
 
   .lightbox-media-wrap {
-    flex: 1;
-    min-height: 0;
+    flex: 1 1 auto;
+    min-height: 280px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -378,6 +378,7 @@
     border: 1px solid var(--border);
     overflow: auto;
     padding: 0.5rem;
+    position: relative;
   }
 
   .lightbox-media-wrap img {
@@ -389,11 +390,37 @@
 
   /* Standardmäßig sind Videos geflippt */
   .lightbox-media-wrap video {
+    width: 100%;
     max-width: 100%;
     max-height: 70vh;
+    background: #000;
     outline: none;
     transform: scaleX(-1); 
     transition: transform 0.3s ease;
+  }
+
+  .video-error-box {
+    max-width: 560px;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--red);
+    background: rgba(255, 51, 85, 0.08);
+    color: var(--text);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .video-error-box strong {
+    color: var(--red);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .video-error-box code {
+    color: var(--text-bright);
+    word-break: break-all;
   }
 
   /* Wenn der Button gedrückt wird, setzen wir diese Klasse auf den Container */
@@ -671,10 +698,52 @@ function openLightbox(item) {
 
   if (item.isVideo) {
     const video = document.createElement("video");
-    video.src = safeSrc;
     video.controls = true;
     video.autoplay = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    if (/\.mov$/i.test(safeSrc)) {
+      video.setAttribute("playsinline", "");
+      video.setAttribute("webkit-playsinline", "");
+    }
+
+    const source = document.createElement("source");
+    source.src = safeSrc;
+    if (/\.mp4$/i.test(safeSrc)) source.type = "video/mp4";
+    else if (/\.webm$/i.test(safeSrc)) source.type = "video/webm";
+    else if (/\.ogg$/i.test(safeSrc) || /\.ogv$/i.test(safeSrc)) source.type = "video/ogg";
+    else if (/\.mov$/i.test(safeSrc)) source.type = "video/quicktime";
+
+    video.appendChild(source);
     container.appendChild(video);
+
+    video.addEventListener("error", () => {
+      const mediaErr = video.error;
+      const codeMap = {
+        1: "MEDIA_ERR_ABORTED (playback aborted)",
+        2: "MEDIA_ERR_NETWORK (file missing, blocked, or network error)",
+        3: "MEDIA_ERR_DECODE (corrupt file or unsupported video/audio codec — e.g. HEVC/H.265 in browser)",
+        4: "MEDIA_ERR_SRC_NOT_SUPPORTED (format/codec not supported by browser or wrong MIME type)"
+      };
+      const reason = mediaErr ? (codeMap[mediaErr.code] || `Error code ${mediaErr.code}`) : "Unknown video error";
+      const detail = mediaErr && mediaErr.message ? ` — ${mediaErr.message}` : "";
+
+      if (container.querySelector(".video-error-box")) return;
+      const errBox = document.createElement("div");
+      errBox.className = "video-error-box";
+      errBox.innerHTML = `
+        <strong>Video could not be played</strong>
+        <div><strong>Reason:</strong> ${reason}${detail}</div>
+        <div><strong>Resolved path:</strong> <code>${item.src}</code></div>
+        <div>If the file exists and is an <code>.mp4</code> using <strong>HEVC (H.265)</strong> or <strong>AC-3</strong> audio, Chrome/Edge/Firefox often cannot decode it natively — re-encode to <strong>H.264 (avc1) + AAC</strong>, or use <strong>OPEN RAW FILE →</strong>.</div>
+      `;
+      container.appendChild(errBox);
+    }, true);
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
     
     // Show flip button for videos
     flipBtn.style.display = "inline-flex";

@@ -210,7 +210,7 @@
   }
 
   .lb-card.dead {
-    opacity: 0.7;
+    opacity: 0.8;
     border-color: var(--text-dim);
   }
 
@@ -274,6 +274,7 @@
   .tag-orange { color: var(--orange); }
   .tag-amd { color: var(--amd-red); }
   .tag-dead { color: var(--text-dim); }
+  .tag-dmca { color: var(--red); }
 
   .lb-desc {
     font-size: 0.78rem;
@@ -296,6 +297,25 @@
     margin-top: 0.5rem;
     padding-top: 0.5rem;
     border-top: 1px dashed var(--border);
+  }
+
+  .dmca-repo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+  }
+
+  .dmca-repo-list li {
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .dmca-repo-list code {
+    color: var(--text-bright);
+    font-family: inherit;
   }
 
   .footer {
@@ -339,7 +359,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA.
         </div>
-        <div class="update-date">LATEST UPDATE: 03.12.2026</div>
+        <div class="update-date">LATEST UPDATE: 05.12.2026</div>
       </div>
     </div>
 
@@ -452,23 +472,24 @@
         </div>
       </div>
 
-      <!-- 5. XCL -->
+      <!-- 5. XCL (revived) -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#5</span>
-            <span class="lb-title"><a href="https://github.com/xcl-dev/xcl" target="_blank">XCL (Xbox Series Emulator)</a></span>
+            <span class="lb-title"><a href="https://github.com/xcl-dev/xcl" target="_blank">XCL (Xbox Series Emulator) (revived)</a></span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-future">UNPROVEN CLAIM</span>
+            <span class="card-tag tag-dmca">NUKED / DMCA</span>
+            <span class="card-tag tag-future">REVIVED / CONTINUING</span>
             <span class="card-tag tag-external">XBOX EMULATION</span>
           </div>
         </div>
         <div class="lb-desc">
-          I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). It claims to have solved the unified memory problem, but there's no actual proof yet as far as I know.
+          I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). It claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Unverified. Claims are bold, but without a public proof-of-concept or run, it's just talk for now.
+          <em>Status:</em> Nuked by DMCA, but reviving / continuing. Claims around unified memory still need solid public proof.
         </div>
         <div class="lb-actions">
           <a href="https://github.com/xcl-dev/xcl" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">XCL GITHUB ↗</a>
@@ -477,25 +498,44 @@
       
     </div> <!-- Ende der gelben Sektion -->
 
-    <!-- SEKTION FÜR DEAD / NUKED -->
+    <!-- SEKTION FÜR DEAD / NUKED / DMCA -->
     <div class="section-label">
-      <span class="glow-box is-red"></span> Nuked / Abandoned (The Rest)
+      <span class="glow-box is-red"></span> Nuked / DMCA / Abandoned (The Rest)
     </div>
     <div class="leaderboard-list">
       <div class="lb-card dead">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">--</span>
-            <span class="lb-title">Dead or Rebrands</span>
+            <span class="lb-title">Nuked (DMCA) &amp; Abandoned Repos</span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-dead">NUKED / ABANDONED</span>
+            <span class="card-tag tag-dmca">NUKED / DMCA</span>
+            <span class="card-tag tag-dead">ABANDONED / REBRANDS</span>
           </div>
         </div>
-        <div class="lb-desc" style="display: flex; flex-direction: column; gap: 0.5rem;">
+        <div class="lb-desc" style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <p><strong>Foxhound:</strong> Moved to Nuked (DMCA) — no longer active / taken down.</p>
           <p><strong>VIctory-NVIDIA:</strong> Fell off hard. The repository was nuked by Take-Two / GitHub, and the code has been scattered or deleted. Do not use outdated builds.</p>
           <p><strong>Portheon:</strong> A rebrand of VIctory-NVIDIA. It contains no original code, just repackaged work from the nuked repo. Skip it.</p>
           <p><strong>Leonida &amp; Others:</strong> Either nuked, completely unstable, or private builds that will never see the light of day.</p>
+          <div>
+            <strong>DMCA / Nuked Repositories:</strong>
+            <ul class="dmca-repo-list">
+              <li><code>foxhound</code> — Nuked (DMCA)</li>
+              <li><code>stellarr-studio/kelvaroq</code> — DMCA / Nuked (<code>2026-12-03-take-two.md</code>; builds on <code>fxceless/victory-fork</code>)</li>
+              <li><code>realblastex/flamingo</code> — DMCA / Nuked</li>
+              <li><code>XaviFortes/VIctory-RDNA</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>)</li>
+              <li><code>XaviFortes/Copperframe</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>; XaviFortes intended to continue the project in this repository per README before takedown)</li>
+              <li><code>xcl-dev/xcl</code> — Nuked (DMCA, <code>2026-12-03-take-two-3.md</code>), but continuing / <strong>(revived)</strong></li>
+              <li><code>ProjectLeonida/mandy</code> — DMCA / Nuked (<code>2026-12-03-take-two-4.md</code>)</li>
+              <li><code>R0Y00/Xbox2Windows</code> — DMCA / Nuked (<code>2026-12-03-take-two-5.md</code>; flagged with <code>src/startup_stubs/console_mode.h</code>)</li>
+              <li><code>pragyaangaur/VIctory-macOS</code> — DMCA / Nuked (<code>2026-12-03-take-two-6.md</code>)</li>
+              <li><code>brcly/TuxBox</code> — DMCA / Nuked (<code>2026-12-03-take-two-7.md</code>)</li>
+              <li><code>californiaAlmonds/OpenScarlett</code> — DMCA / Nuked (<code>2026-12-03-take-two-8.md</code>; flagged with <code>include/openscarlett/gpu/rdna2_xbox_container.h</code>)</li>
+              <li><code>LoverCatys/ruff-lab</code> — DMCA / Nuked (<code>2026-12-03-take-two-9.md</code>)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

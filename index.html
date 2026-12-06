@@ -344,7 +344,7 @@
     font-size: 0.8rem;
     line-height: 1;
     color: var(--text-bright);
-    opacity: 0.420;
+    opacity: 0.02; /* 0.420 - normal; 0.02 - hidden */
     cursor: pointer;
     user-select: none;
     transition: opacity 0.2s ease;
@@ -629,20 +629,20 @@
         >
           <div class="pw-top">
             <span class="pw-label">
-              <span class="pw-dot" id="bw-dot" aria-hidden="true"></span>
+              <span class="pw-dot is-stale" id="bw-dot" aria-hidden="true"></span>
               <span>BuildWatch</span>
             </span>
-            <span class="pw-status is-not-finished" id="bw-status">loading…</span>
+            <span class="pw-status is-stale" id="bw-status">unreachable</span>
           </div>
           <div class="pw-leader-row">
             <span>Lead</span>
-            <span class="pw-leader" id="bw-leader">…</span>
+            <span class="pw-leader" id="bw-leader">CNF (92%)</span>
           </div>
           <div class="pw-meta">
-            <span class="pw-updated" id="bw-updated">waiting for data</span>
+            <span class="pw-updated is-stale" id="bw-updated">last poll failed</span>
           </div>
           <div class="pw-hover-note" id="bw-hover-note">
-            <b>BuildWatch:</b> Reads the current leading build (<span id="bw-note-leader">…</span>) from the local BuildWatch status snapshot and checks whether the effort is marked finished. Click anywhere to open BuildWatch.
+            <b>BuildWatch:</b> The site was recently nuked and is currently unreachable. The team is working on rebuilding it on another host. The status is frozen until the new site is up.
           </div>
         </a>
 
@@ -816,13 +816,11 @@ function renderModuleButton(item) {
   const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
   
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";
-  // ADD THIS LINE to handle badge3
   const tag3Html = item.badge3 ? `<span class="card-tag ${item.badge3Class || "tag-external"}">${item.badge3}</span>` : "";
   
   return `
     <a class="module-btn-card" href="${item.href}"${targetAttrs} data-link-id="${item.id}">
       <div>
-        <!-- ADD ${tag3Html} to the tag-row here -->
         <div class="tag-row">${glowHtml}<span class="card-tag ${item.badgeClass || "tag-internal"}">${item.badge || "Module"}</span>${tag2Html}${tag3Html}</div>
         <div class="card-title">${item.title}</div>
         <div class="card-desc">${item.description}</div>

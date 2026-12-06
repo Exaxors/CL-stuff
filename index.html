@@ -773,27 +773,17 @@ const CORE_MODULES = [
 
 const BUILD_GUIDES = [
   {
-    id: "cnf-guide",
+    id: "larp-guide",
     badge2: "NVIDIA OPTIMIZED",
     badge2Class: "tag-internal",
-    badge: "CNF/larp",
+    badge: "CNF/LARP",
     badgeClass: "tag-external",
     glowClass: "is-gold",
-    title: "CNF",
-    description: "Build & run setup guide for CNF.",
-    href: "./build_guide_cnf.html",
-    external: false
-  },
-  {
-    id: "darner-guide",
-    badge2: "NVIDIA OPTIMIZED",
-    badge2Class: "tag-internal",
-    badge: "trustno1/DARNER",
-    badgeClass: "tag-external",
-    glowClass: "is-gold",
-    title: "Darner",
-    description: "Release & source build setup for Darner (NVIDIA RTX), DLSS & FSR 3 Frame Gen, F1 menu, and troubleshooting.",
-    href: "./build_guide_darner.html",
+    badge3: "almost playable",
+    badge3Class: "tag-future",
+    title: "LARP",
+    description: "Build & run setup guide for LARP — a project based on VIctory. CNF is the original creator; two major forks exist (CNF's base and GIMZZY's).",
+    href: "./build_guide_larp.html",
     external: false
   },
   {
@@ -806,18 +796,6 @@ const BUILD_GUIDES = [
     title: "ReVIctory",
     description: "Source build setup for ReVIctory (AMD RX 9070 XT), FSR upscaling, in-game overlay, and troubleshooting.",
     href: "./build_guide_ReVIctory.html",
-    external: false
-  },
-  {
-    id: "whiplash-guide",
-    badge: "Portwatch/WHIPLASH",
-    badgeClass: "tag-external",
-    badge2: "STALLED",
-    badge2Class: "tag-orange",
-    glowClass: "is-gold",
-    title: "Whiplash",
-    description: "Launcher-based setup for Whiplash (AMD/NVIDIA), local compile & shader warm-up, firewall containment, and save backups.",
-    href: "./build_guide_whiplash.html",
     external: false
   }
 ];
@@ -833,14 +811,19 @@ let gatewayAttemptCount = 0;
 
 function renderModuleButton(item) {
   const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : "";
-  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "cnf-guide" || item.id === "whiplash-guide" || item.id === "darner-guide" || item.id === "revictory-guide";
+  const hasGlowBox = item.id === "timeline" || item.id === "market" || item.id === "larp-guide" || item.id === "revictory-guide";
   const glowClass = item.glowClass || "is-gold";
   const glowHtml = hasGlowBox ? `<span class="glow-box ${glowClass}" aria-hidden="true"></span>` : "";
+  
   const tag2Html = item.badge2 ? `<span class="card-tag ${item.badge2Class || "tag-external"}">${item.badge2}</span>` : "";
+  // ADD THIS LINE to handle badge3
+  const tag3Html = item.badge3 ? `<span class="card-tag ${item.badge3Class || "tag-external"}">${item.badge3}</span>` : "";
+  
   return `
     <a class="module-btn-card" href="${item.href}"${targetAttrs} data-link-id="${item.id}">
       <div>
-        <div class="tag-row">${glowHtml}<span class="card-tag ${item.badgeClass || "tag-internal"}">${item.badge || "Module"}</span>${tag2Html}</div>
+        <!-- ADD ${tag3Html} to the tag-row here -->
+        <div class="tag-row">${glowHtml}<span class="card-tag ${item.badgeClass || "tag-internal"}">${item.badge || "Module"}</span>${tag2Html}${tag3Html}</div>
         <div class="card-title">${item.title}</div>
         <div class="card-desc">${item.description}</div>
       </div>

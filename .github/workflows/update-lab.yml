@@ -13,71 +13,6 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v5
 
-      - name: Fetch PortWatch Lab status
-        run: |
-          node -e '
-            const fs = require("fs");
-            (async () => {
-              const headers = {
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-                "Accept": "application/json,text/plain,*/*"
-              };
-
-              const [buildsRes, communityRes] = await Promise.all([
-                fetch("https://portwatch-vi.xyz/api/lab/builds", { headers }),
-                fetch("https://portwatch-vi.xyz/data/community.json", { headers })
-              ]);
-
-              if (!buildsRes.ok || !communityRes.ok) {
-                throw new Error(`HTTP error: builds=${buildsRes.status}, community=${communityRes.status}`);
-              }
-
-              const buildsData = await buildsRes.json();
-              const communityData = await communityRes.json();
-
-              const labBuilds = Array.isArray(buildsData.builds) ? buildsData.builds : [];
-              const commBuilds = communityData.builds && typeof communityData.builds === "object"
-                ? communityData.builds
-                : {};
-
-              const entries = [];
-
-              for (const [key, cBuild] of Object.entries(commBuilds)) {
-                const rawScore = cBuild?.lab?.score ?? cBuild?.siteScore;
-                const score = typeof rawScore === "number" ? rawScore : Number(rawScore);
-                if (!Number.isFinite(score)) continue;
-
-                const matchedLab = labBuilds.find(
-                  (b) =>
-                    b.id === key ||
-                    b.effort_id === key ||
-                    (cBuild?.effortId && b.effort_id === cBuild.effortId) ||
-                    (cBuild?.name && b.name && b.name.toLowerCase() === cBuild.name.toLowerCase())
-                );
-
-                entries.push({
-                  id: matchedLab?.id || key,
-                  name: cBuild?.name || matchedLab?.name || key,
-                  score
-                });
-              }
-
-              entries.sort((a, b) => b.score - a.score);
-              const top = entries[0] || null;
-
-              console.log("PortWatch Top 5 builds:", entries.slice(0, 5));
-
-              const payload = {
-                updatedAt: new Date().toISOString(),
-                leader: top ? top.name : null,
-                score: top ? top.score : null,
-                finished: top ? top.score >= 100 : false
-              };
-
-              fs.writeFileSync("lab-status.json", JSON.stringify(payload, null, 2) + "\n");
-            })();
-          '
-
       - name: Fetch BuildWatch status
         run: |
           node -e '
@@ -176,6 +111,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lab-status.json buildwatch-status.json
+          git add buildwatch-status.json
           git diff --staged --quiet || git commit -m "chore: update tracker status snapshots"
           git push

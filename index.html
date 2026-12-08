@@ -270,7 +270,6 @@
   .pw-dot.is-manual {
     background: var(--red);
     box-shadow: 0 0 8px rgba(255, 51, 85, 0.85);
-    animation: pwBlink 1.2s ease-in-out infinite;
     opacity: 1;
   }
 
@@ -1115,7 +1114,7 @@ function mountManualLeaderboard() {
   const lbLeader = document.getElementById("lb-leader");
   const lbUpdated = document.getElementById("lb-updated");
 
-  const manualState = lbWidget.dataset.manualState || "not finished";
+  const manualState = lbWidget.dataset.manualState || "playable";
   const fallbackLead = (lbWidget.dataset.manualLead || lbLeader?.textContent || "").trim();
 
   if (lbLeader && fallbackLead) {
@@ -1123,15 +1122,17 @@ function mountManualLeaderboard() {
   }
   if (lbStatus) {
     lbStatus.textContent = manualState;
-    lbStatus.classList.remove("is-finished", "is-almost", "is-not-finished");
+    lbStatus.classList.remove("is-finished", "is-almost", "is-not-finished", "is-playable", "is-stale");
     if (manualState === "finished") lbStatus.classList.add("is-finished");
     else if (manualState === "almost") lbStatus.classList.add("is-almost");
+    else if (manualState === "playable") lbStatus.classList.add("is-playable");
     else lbStatus.classList.add("is-not-finished");
   }
   if (lbDot) {
-    lbDot.classList.remove("is-stale", "is-finished", "is-almost", "is-manual");
+    lbDot.classList.remove("is-stale", "is-finished", "is-almost", "is-manual", "is-playable");
     if (manualState === "finished") lbDot.classList.add("is-finished");
     else if (manualState === "almost") lbDot.classList.add("is-almost");
+    else if (manualState === "playable") lbDot.classList.add("is-playable");
     else lbDot.classList.add("is-manual");
   }
   if (lbUpdated) {
@@ -1167,7 +1168,16 @@ function mountManualLeaderboard() {
     })
     .catch(() => {
       if (lbUpdated) {
-        lbUpdated.textContent = "";
+        lbUpdated.textContent = "manual · offline fallback";
+      }
+      if (lbStatus) {
+        lbStatus.textContent = "playable";
+        lbStatus.classList.remove("is-finished", "is-almost", "is-not-finished", "is-stale", "is-manual");
+        lbStatus.classList.add("is-playable");
+      }
+      if (lbDot) {
+        lbDot.classList.remove("is-finished", "is-almost", "is-not-finished", "is-stale", "is-manual");
+        lbDot.classList.add("is-playable");
       }
     });
 }

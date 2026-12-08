@@ -659,7 +659,7 @@
           href="./leaderboard.html"
           aria-label="Open n0ne's Leaderboard"
           data-manual-state="playable"
-          data-manual-lead="GIMZZY/larp"
+          data-manual-lead="GIMZZY/larp &amp; larpcity/larp"
           data-leaderboard-url="./leaderboard.html"
         >
           <div class="pw-top">
@@ -670,8 +670,8 @@
             <span class="pw-status is-playable" id="lb-status">playable</span>
           </div>
           <div class="pw-leader-row">
-            <span>Lead</span>
-            <span class="pw-leader" id="lb-leader">GIMZZY/larp</span>
+            <span>Playable</span>
+            <span class="pw-leader" id="lb-leader">GIMZZY/larp &amp; larpcity/larp</span>
           </div>
           <div class="pw-meta">
             <span class="pw-updated" id="lb-updated">manual · no data fetched</span>
@@ -1038,48 +1038,37 @@ function mountJsonTracker({
 
 /* ───── Manual Leaderboard Card (manual state + lead & timestamp fetch from leaderboard) ───── */
 function extractLeadFromLeaderboardHtml(htmlText, doc) {
-  const explicitEl =
-    doc.querySelector("[data-lead], [data-leader], #lb-lead, #leaderboard-lead, .leaderboard-lead, .lead-name, .current-lead");
+  // Da wir nun die "playable" Kategorie fetchen wollen, suchen wir gezielt nach dem Abschnitt, der "playable" enthält.
+  const sectionLabels = Array.from(doc.querySelectorAll(".section-label"));
+  const playableSectionLabel = sectionLabels.find(el => el.textContent.toLowerCase().includes("playable"));
+  
+  if (playableSectionLabel) {
+    // Wenn wir den "playable"-Header gefunden haben, gehen wir zum nächsten Geschwister-Element (die Liste)
+    let list = playableSectionLabel.nextElementSibling;
+    
+    // Wir suchen das nächste Element, das die Klasse "leaderboard-list" hat
+    while (list && !list.classList.contains("leaderboard-list")) {
+      list = list.nextElementSibling;
+    }
+
+    if (list) {
+      // Jetzt suchen wir alle "lb-title" Elemente innerhalb dieser Liste
+      const titleElements = Array.from(list.querySelectorAll(".lb-title"));
+      const titles = titleElements.map(el => el.textContent.trim());
+      
+      if (titles.length > 0) {
+        // Wenn wir Titel gefunden haben, fügen wir sie zusammen
+        return titles.join(" & ");
+      }
+    }
+  }
+
+  // Fallback auf die alte Logik, falls die Sektion nicht gefunden wird
+  const explicitEl = doc.querySelector("[data-lead], [data-leader], #lb-lead, #leaderboard-lead, .leaderboard-lead, .lead-name, .current-lead");
   if (explicitEl) {
     const attrVal = explicitEl.getAttribute("data-lead") || explicitEl.getAttribute("data-leader");
     const candidate = (attrVal || explicitEl.textContent || "").trim();
     if (candidate) return candidate;
-  }
-
-  const lbCards = Array.from(doc.querySelectorAll(".lb-card"));
-  for (const card of lbCards) {
-    if (card.classList.contains("dead")) continue;
-    const rankText = (card.querySelector(".lb-rank")?.textContent || "").trim();
-    const titleText = (card.querySelector(".lb-title")?.textContent || "").replace(/\s+/g, " ").trim();
-    if (rankText === "#1" && titleText) {
-      return titleText;
-    }
-  }
-  const firstActiveCard = lbCards.find((card) => {
-    if (card.classList.contains("dead")) return false;
-    const rankText = (card.querySelector(".lb-rank")?.textContent || "").trim();
-    return /^#?\d+$/.test(rankText);
-  });
-  if (firstActiveCard) {
-    const titleText = (firstActiveCard.querySelector(".lb-title")?.textContent || "").replace(/\s+/g, " ").trim();
-    if (titleText) return titleText;
-  }
-
-  const firstRow = doc.querySelector("table tbody tr, ol li");
-  if (firstRow) {
-    const firstCell = firstRow.querySelector("td:nth-child(2), td:first-child, .name, .title") || firstRow;
-    const rowText = (firstCell.textContent || "").replace(/\s+/g, " ").trim();
-    if (rowText && rowText.length <= 80 && !/^#?1\b/.test(rowText)) {
-      return rowText;
-    }
-    if (rowText && rowText.length <= 80) {
-      return rowText.replace(/^#?1[.:\-–—\s]+/, "").trim() || rowText;
-    }
-  }
-
-  const scriptMatch = htmlText.match(/["']?lead["']?\s*[:=]\s*["']([^"'\n]{2,80})["']/i);
-  if (scriptMatch && scriptMatch[1]) {
-    return scriptMatch[1].trim();
   }
 
   return "";

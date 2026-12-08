@@ -165,6 +165,15 @@
   }
   .section-label:first-child { margin-top: 0; }
 
+  .section-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+    padding-left: 20px;
+    line-height: 1.4;
+  }
+
   .glow-box {
     width: 10px;
     height: 10px;
@@ -361,7 +370,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 07.12.2026 · 20:40 UTC</div>
+        <div class="update-date">LATEST UPDATE: 08.12.2026 · 16:55 UTC</div>
       </div>
     </div>
 
@@ -369,12 +378,52 @@
     <div class="section-label">
       <span class="glow-box is-green"></span> Playable (Confirmed by me)
     </div>
+    <div class="section-desc">
+      These are playable on my build rn like they still have some issues and fixes to be made but generally speaking they're playable everything they update now is optimization.
+    </div>
     <div class="leaderboard-list">
-      <div class="lb-card" style="border-style: dashed; text-align: center; color: var(--text-dim); padding: 2rem 1rem;">
-        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⏳</div>
-        <div style="font-size: 0.9rem; font-weight: 700; color: var(--text);">NO BUILDS CONFIRMED PLAYABLE YET</div>
-        <div style="font-size: 0.75rem; margin-top: 0.4rem;">The moment I get a build running well enough to play through missions, it will show up here.</div>
+
+      <!-- 1. GIMZZY/larp (v4.0.4) -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="./build_guide_larp.html">GIMZZY/larp (v4.0.4)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          I had a 5h play session without a crash, very minimal stutters. I basically forgot the time and enjoyed the game.
+        </div>
+        <div class="lb-actions">
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
       </div>
+
+      <!-- 2. larpcity/larp (1.2.6-1) -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/larpcity" target="_blank">larpcity/larp (1.2.6-1)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          A friend of mine played over 7h without a crash. Only thing he noted is after a long time opening the menu / map causes major stutters, but a restart should fix that instantly.
+        </div>
+        <div class="lb-actions">
+          <a href="https://github.com/larpcity" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
+      </div>
+
     </div>
 
     <!-- ALMOST PLAYABLE -->
@@ -383,60 +432,11 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. larpcity/larp -->
+      <!-- 1. CNF/larp -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#1</span>
-            <span class="lb-title"><a href="https://github.com/larpcity" target="_blank">larpcity/larp (community fork)</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">CURRENTLY TESTING</span>
-            <span class="card-tag tag-guide">BUILD GUIDE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          Community-maintained fork based on CNF's base. It's pushing the boundaries with regular commits from the community.
-        </div>
-        <div class="lb-notes">
-          <em>Status:</em> Fresh community fork sitting at #1. Build guide available.
-        </div>
-        <div class="lb-actions">
-          <a href="https://github.com/larpcity" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
-          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
-        </div>
-      </div>
-
-      <!-- 2. GIMZZY/larp -->
-      <div class="lb-card">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#2</span>
-            <span class="lb-title"><a href="./build_guide_larp.html">GIMZZY/larp</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">CURRENTLY TESTING</span>
-            <span class="card-tag tag-guide">BUILD GUIDE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          IT'S ALMOST HERE — Fork of CNF hitting 28.56 Avg FPS with RT ON, 95% stability, and 90% graphics. 3.0 looks insane; if 4.0 can keep the promises, we might be able to call it done.
-        </div>
-        <div class="lb-notes">
-          <em>Stats:</em> Avg FPS: 29 · Stability: 95% · Graphics: 90% · Story: N/A
-        </div>
-        <div class="lb-actions">
-          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
-        </div>
-      </div>
-
-      <!-- 3. CNF/larp -->
-      <div class="lb-card">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#3</span>
             <span class="lb-title"><a href="./build_guide_larp.html">CNF/larp</a></span>
           </div>
           <div class="tag-row">
@@ -456,11 +456,11 @@
         </div>
       </div>
 
-      <!-- 4. Ocean Drive -->
+      <!-- 2. Ocean Drive -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#4</span>
+            <span class="lb-rank">#2</span>
             <span class="lb-title">Ocean Drive</span>
           </div>
           <div class="tag-row">
@@ -469,21 +469,21 @@
           </div>
         </div>
         <div class="lb-desc">
-          Still a strong contender at #4. It offers specific advantages for NVIDIA cards (DLSS/Frame Gen) and is pushing the boundaries.
+          Still a strong contender at #2. It offers specific advantages for NVIDIA cards (DLSS/Frame Gen) and is pushing the boundaries.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Still testing at #4. Not fully playable from start to finish yet, but it's close.
+          <em>Status:</em> Still testing at #2. Not fully playable from start to finish yet, but it's close.
         </div>
         <div class="lb-actions">
           <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">OCEAN DRIVE SITE ↗</a>
         </div>
       </div>
 
-      <!-- 5. ReVIctory -->
+      <!-- 3. ReVIctory -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#5</span>
+            <span class="lb-rank">#3</span>
             <span class="lb-title"><a href="./build_guide_ReVIctory.html">ReVIctory</a></span>
           </div>
           <div class="tag-row">
@@ -496,7 +496,7 @@
           The best option if you are on an AMD card. I can't personally test this one (I'm on an RTX 3060), but I have seen verified runs from trusted users on the RX 9070 XT, and it looks extremely promising at a stable 25–30 FPS.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Based on external verification; sits at #5. Visually better than Darner, though I can't test it personally.
+          <em>Status:</em> Based on external verification; sits at #3. Visually better than Darner, though I can't test it personally.
         </div>
         <div class="lb-actions">
           <a href="./build_guide_ReVIctory.html" class="btn" style="border-color: var(--amd-red); color: var(--amd-red);">REVICTORY GUIDE →</a>
@@ -511,11 +511,11 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 6. Darner -->
+      <!-- 4. Darner -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#6</span>
+            <span class="lb-rank">#4</span>
             <span class="lb-title">Darner</span>
           </div>
           <div class="tag-row">
@@ -527,18 +527,18 @@
           I didn't know about this until recently. I tried it and while the visual fidelity is down the drain, it is borderline playable on my rig. It's a simple setup: drop the exe in the game files, run it, and done.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Sits at #6 behind the CNF/larp forks. Visually a huge downgrade, though frame rate is what saves it.
+          <em>Status:</em> Sits at #4 behind the LARP forks. Visually a huge downgrade, though frame rate is what saves it.
         </div>
         <div class="lb-actions">
           <a href="https://git.gtahub.st/TrustNo1/Darner" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">DARNER GITHUB ↗</a>
         </div>
       </div>
 
-      <!-- 7. XEL -->
+      <!-- 5. XEL -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#7</span>
+            <span class="lb-rank">#5</span>
             <span class="lb-title"><a href="https://github.com/xcl-dev/xcl" target="_blank">XEL (formerly XCL)</a></span>
           </div>
           <div class="tag-row">
@@ -551,7 +551,7 @@
           I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). Renamed to XEL after Prime took over. As the sole emulator on the list, it claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Sitting at #7; nuked by DMCA, but reviving / continuing under the XEL name. Claims around unified memory still need solid public proof.
+          <em>Status:</em> Sitting at #5; nuked by DMCA, but reviving / continuing under the XEL name. Claims around unified memory still need solid public proof.
         </div>
         <div class="lb-actions">
           <a href="https://github.com/xcl-dev/xcl" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">XEL GITHUB ↗</a>

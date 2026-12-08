@@ -254,6 +254,12 @@
     animation: pwBlink 1.5s ease-in-out infinite;
   }
 
+  .pw-dot.is-playable {
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.85);
+    animation: pwBlink 2.6s ease-in-out infinite;
+  }
+
   .pw-dot.is-stale {
     background: var(--gold);
     box-shadow: 0 0 8px rgba(245, 197, 66, 0.85);
@@ -284,6 +290,7 @@
   .pw-status.is-finished { color: var(--green); }
   .pw-status.is-almost { color: var(--gold); }
   .pw-status.is-not-finished { color: var(--red); }
+  .pw-status.is-playable { color: var(--green); }
   .pw-status.is-stale { color: var(--gold); }
 
   .pw-leader-row {
@@ -652,20 +659,20 @@
           id="leaderboard-widget"
           href="./leaderboard.html"
           aria-label="Open n0ne's Leaderboard"
-          data-manual-state="almost"
-          data-manual-lead="larpcity/larp"
+          data-manual-state="playable"
+          data-manual-lead="GIMZZY/larp"
           data-leaderboard-url="./leaderboard.html"
         >
           <div class="pw-top">
             <span class="pw-label">
-              <span class="pw-dot is-almost" id="lb-dot" aria-hidden="true"></span>
+              <span class="pw-dot is-playable" id="lb-dot" aria-hidden="true"></span>
               <span>n0ne's Leaderboard</span>
             </span>
-            <span class="pw-status is-almost" id="lb-status">almost finished</span>
+            <span class="pw-status is-playable" id="lb-status">playable</span>
           </div>
           <div class="pw-leader-row">
             <span>Lead</span>
-            <span class="pw-leader" id="lb-leader">larpcity/larp</span>
+            <span class="pw-leader" id="lb-leader">GIMZZY/larp</span>
           </div>
           <div class="pw-meta">
             <span class="pw-updated" id="lb-updated">manual · no data fetched</span>

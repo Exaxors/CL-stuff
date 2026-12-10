@@ -183,7 +183,7 @@
   .glow-box.is-green {
     background: var(--green);
     box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
-    opacity: 0.3;
+    animation: blink 2.6s ease-in-out infinite;
   }
 
   .glow-box.is-gold { background: var(--gold); box-shadow: 0 0 8px rgba(245, 197, 66, 0.8); animation: blink 2.6s ease-in-out infinite; }
@@ -370,7 +370,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 08.12.2026 · 16:55 UTC</div>
+        <div class="update-date">LATEST UPDATE: 10.12.2026 · 16:55 UTC</div>
       </div>
     </div>
 
@@ -383,11 +383,11 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. GIMZZY/larp (v4.0.4) -->
+      <!-- 1. vodka/larp -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="./build_guide_larp.html">GIMZZY/larp (v4.0.4)</a></span>
+            <span class="lb-title"><a href="https://github.com/skuza-oss/vodka" target="_blank">vodka/larp (v0.5.0)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
@@ -396,14 +396,35 @@
           </div>
         </div>
         <div class="lb-desc">
-          I had a 5h play session without a crash, very minimal stutters. I basically forgot the time and enjoyed the game.
+          Currently the best performing LARP build out there and the easiest to get running. Outperforms the other LARP forks in both framerate and setup simplicity — this is the one I'd recommend first right now.
+        </div>
+        <div class="lb-actions">
+          <a href="https://github.com/skuza-oss/vodka" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
+      </div>
+
+      <!-- 2. gimzzy/larp (v4.5) -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="./build_guide_larp.html">gimzzy/larp (v4.5)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Updated to v4.5 and looks absolutely stunning — visually the best LARP build right now. Performance hasn't kept up with the visuals though, so it doesn't perform as well as vodka despite looking better.
         </div>
         <div class="lb-actions">
           <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
         </div>
       </div>
 
-      <!-- 2. larpcity/larp (1.2.6-1) -->
+      <!-- 3. larpcity/larp (1.2.6-1) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
@@ -424,6 +445,27 @@
         </div>
       </div>
 
+      <!-- 4. bandaid/larp (v1.0.7) -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/dasidk/bandaid" target="_blank">bandaid/larp (v1.0.7)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Good across the board and especially worth a look if you're on lower-end hardware — that's where it seems to shine the most. Sits last in Playable for now, but solid all around.
+        </div>
+        <div class="lb-actions">
+          <a href="https://github.com/dasidk/bandaid" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
+      </div>
+
     </div>
 
     <!-- ALMOST PLAYABLE -->
@@ -432,12 +474,12 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. CNF/larp -->
+      <!-- 1. cnf/larp -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#1</span>
-            <span class="lb-title"><a href="./build_guide_larp.html">CNF/larp</a></span>
+            <span class="lb-title"><a href="./build_guide_larp.html">cnf/larp</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>

@@ -1,11 +1,19 @@
 {
-  "updatedAt": "2026-12-14T20:50:00.000Z",
+  "updatedAt": "2026-12-14T21:14:14.846Z",
   "sourceUpdated": "2026-12-14T16:17:14Z",
   "leader": "kelvaroq (private)",
   "score": 96,
   "status": "Coming Soon",
   "verified": false,
   "finished": false,
-  "nvidia": { "name": "vodka 0.7.2", "score": 94, "status": "Playable" },
-  "amd": { "name": "SHADDER (v10.0)", "score": 94, "status": "Playable" }
+  "nvidia": {
+    "name": "vodka 0.7.2",
+    "score": 94,
+    "status": "Playable"
+  },
+  "amd": {
+    "name": "SHADDER (v10.0)",
+    "score": 94,
+    "status": "Playable"
+  }
 }

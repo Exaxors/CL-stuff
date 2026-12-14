@@ -343,10 +343,10 @@
     <header class="header">
       <div>
         <h1>n0ne's CYBERLEEK · LARP / VODKA BUILD &amp; RUN GUIDE</h1>
-        <div class="sub">BUILT AROUND VODKA (BEST PERFORMING) · WORKS FOR ALL LARP FORKS · WINDOWS 10/11 X64 · NVIDIA RTX</div>
+        <div class="sub">BUILT AROUND VODKA (BEST PERFORMING) · WORKS FOR ALL LARP FORKS · WINDOWS 10/11 X64 · NVIDIA RTX (AMD EXPERIMENTAL)</div>
         <div class="badge-row">
           <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>LARP / VODKA</span>
-          <span class="card-tag tag-orange">Launcher + PC Setup</span>
+          <span class="card-tag tag-orange">Installer · Launcher · PC Setup</span>
           <span class="card-tag tag-external">DLSS &amp; Frame Generation</span>
         </div>
       </div>
@@ -368,12 +368,17 @@
         <ul class="info-list">
           <li><strong>First thing to try:</strong> Open the <strong>PC Setup</strong> page in <code>vodka-launcher.exe</code> and press <strong>Apply all recommended</strong>. It checks the NVIDIA shader-heap profile, pagefile, GPU scheduling, driver version, overlays, RAM / disk space, game files and dual-GPU selection.</li>
           <li><strong>Slow first loads / stutter on a new build:</strong> Normal while shaders translate into the cache. Let the launcher prewarm them, or run <code>.\vodka.exe prepare-shaders "&lt;game folder&gt;" --pipelines</code> once. Coming from v0.7.2? Keep your cache, v0.7.3 reuses it.</li>
-          <li><strong>GPU device removed / crashes on load:</strong> Usually the NVIDIA shader heap. Re-run <strong>Apply all recommended</strong> on the PC Setup page and update your driver.</li>
+          <li><strong>GPU device removed / crashes on load:</strong> Usually the NVIDIA shader heap. Re-run <strong>Apply all recommended</strong> on the PC Setup page and update your driver. If it keeps crashing in the same spot, turn on <strong>Settings → Advanced → GPU crash details</strong> for one run and post the log (turn it off afterwards, it costs performance).</li>
+          <li><strong>Launcher won't open / WebView2 missing:</strong> Install or repair the Microsoft Edge <strong>WebView2 Evergreen Runtime</strong>. <code>vodka.exe</code> on the command line works without it.</li>
+          <li><strong>Files fail verification:</strong> Use <strong>Repair</strong> under <strong>Runtimes</strong>.</li>
+          <li><strong>PlayStation controller not responding:</strong> Install <strong>SDL3</strong> under <strong>Runtimes</strong>, set <strong>Settings → Controls → DualSense Controller → PlayStation input</strong> to <strong>SDL</strong>, and restart the game. If the mouse pointer stays visible while using a pad, set <code>LARP_HIDE_PAD_CURSOR=1</code>.</li>
+          <li><strong>New version broke something:</strong> <strong>Settings → Game &amp; Paths → Previous versions</strong> rolls back to any stable release from v0.4.15 onward (saves and cache stay). <strong>Check updates</strong> brings you back to the latest.</li>
           <li><strong>Dark 16×16 tiles on RTX 40:</strong> Fixed in v0.7.3, update through the launcher.</li>
-          <li><strong>Mods causing trouble:</strong> Anything in the <code>mods</code> folder loads before the game. Set <code>LARP_NO_MODS=1</code> to start without them.</li>
+          <li><strong>Mods causing trouble:</strong> Close the game, switch them off under <strong>Mods</strong> in the launcher, and check <strong>Console</strong> for load errors. On the command line, <code>LARP_NO_MODS=1</code> starts without them.</li>
+          <li><strong>Random hitches:</strong> Search the log for <code>hitch: frame interval</code>, which lists every frame of 65 ms or more.</li>
           <li><strong>Not sure where your data / cache lives:</strong> Run <code>.\vodka.exe config</code>, it prints the active paths.</li>
-          <li><strong>On an AMD card:</strong> VODKA is built for NVIDIA RTX (Radeon support is only experimental). Use <strong>LarpCity</strong> (NVIDIA / AMD / Intel Arc / Linux) or <a href="./build_guide_ReVIctory.html" class="inline-link">ReVIctory</a> instead.</li>
-          <li><strong>Reporting an issue:</strong> Include your GPU, driver, CPU and RAM plus the VODKA version, and post it in the VODKA <a href="https://github.com/skuza-oss/vodka/issues" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Issues</a> or the Fluxer community.</li>
+          <li><strong>On an AMD card:</strong> Radeon RDNA 2+ is experimental. Use FSR, leave the NVIDIA features off, and expect missing objects on GPUs without mesh shaders. Dark or flickering car windows are the glass shader being skipped on purpose (some drivers crash on it). If it's rough, <strong>LarpCity</strong> or <a href="./build_guide_ReVIctory.html" class="inline-link">ReVIctory</a> are the safer AMD picks.</li>
+          <li><strong>Reporting an issue:</strong> Include your GPU, driver, CPU and RAM plus the VODKA version, and post it in the VODKA <a href="https://github.com/skuza-oss/vodka/issues" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Issues</a> or on the <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">VODKA Fluxer</a>.</li>
         </ul>
       </div>
     </section>
@@ -386,9 +391,9 @@
       <div id="about-cnf-body" class="collapsible-body">
         <ul class="info-list">
           <li><strong>What LARP is:</strong> A family of forks built on <a href="https://github.com/Marvisak/VIctory" target="_blank" rel="noopener noreferrer" class="inline-link">VIctory</a>, a D3D12 compatibility layer that runs the Xbox Series build of the game on PC. CNF started it, and none of the forks ship game files.</li>
-          <li><strong>Why this guide focuses on VODKA:</strong> <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">skuza-oss/vodka</a> is currently the best-performing LARP fork and the easiest to set up: one launcher, a PC Setup checker, automatic shader prewarm and SHA-256-verified updates.</li>
-          <li><strong>Other forks:</strong> <strong>whiskey</strong> (a VODKA fork, same setup), <strong>GIMZZY</strong> (best visuals, slower), <strong>LarpCity</strong> (NVIDIA, AMD, Intel Arc and Linux), <strong>bandaid</strong> (good on low-end hardware) and <strong>CNF</strong> (the original). The flow is the same for all of them: download, point to your game folder, set up the NVIDIA profile, let the shaders compile, play. Fork-specific steps are in <em>Other LARP Forks</em> below.</li>
-          <li><strong>Upscaling &amp; Frame Gen:</strong> DLSS / FSR (mode, sharpening), DLSS Frame Generation 2x–4x on RTX 20/30/40/50, and Reflex. Configure them in-game with <strong>F10</strong> and they're saved for the next launch.</li>
+          <li><strong>Why this guide focuses on VODKA:</strong> <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">skuza-oss/vodka</a> is currently the best-performing LARP fork and the easiest to set up. It has a real Windows installer, one launcher (Windows and Linux), a PC Setup checker, automatic shader prep, SHA-256-verified updates with one-click rollback, and native keyboard &amp; mouse (1:1 raw aim, per-vehicle controls, live <strong>F10 → Controls</strong> editor).</li>
+          <li><strong>Other forks:</strong> <strong>whiskey</strong> (a VODKA fork by nerofrizzy, same setup), <strong>GIMZZY</strong> (best visuals, slower), <strong>LarpCity</strong> (NVIDIA, AMD, Intel Arc and Linux), <strong>bandaid</strong> (good on low-end hardware) and <strong>CNF</strong> (the original). The flow is the same for all of them: download, point to your game folder, set up the NVIDIA profile, let the shaders compile, play. Fork-specific steps are in <em>Other LARP Forks</em> below.</li>
+          <li><strong>Upscaling &amp; Frame Gen:</strong> DLSS / FSR (mode, sharpening), native DLSS Frame Generation 2x–4x + Reflex on RTX 20/30/40/50 (via the built-in MFG-Unlocker), FSR or XeSS frame gen, and opt-in DLSS 5 Neural Rendering. Configure them in-game with <strong>F10</strong> and they're saved for the next launch.</li>
         </ul>
       </div>
     </section>
@@ -400,10 +405,11 @@
       </div>
       <div id="headsup-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>System requirements:</strong> Windows 10/11 x64, a CPU with <strong>AVX2</strong> (x86-64-v3), an <strong>NVIDIA GeForce RTX</strong> card with a current driver, and your own Xbox Series game files (the folder with <code>game_scarlett_master.exe</code>).</li>
+          <li><strong>System requirements:</strong> Windows 10/11 x64, a CPU with <strong>AVX2</strong> (x86-64-v3), an <strong>NVIDIA GeForce RTX</strong> card with a current driver (that's the tested setup, and AMD RDNA 2+ is experimental), and your own Xbox Series game files (the folder with <code>game_scarlett_master.exe</code>).</li>
           <li><strong>DLSS 5 Neural Rendering (optional):</strong> Off by default. On RTX 20/30/40 it needs driver <strong>610.88+</strong> and native Windows.</li>
           <li><strong>Inspect first:</strong> Only download from the official <a href="https://github.com/skuza-oss/vodka/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and check the SHA-256 hash (Step 1).</li>
-          <li><strong>Folder:</strong> Extract to a writable folder <strong>outside</strong> your game directory (e.g. <code>C:\Games\vodka</code>), not inside <code>Program Files</code>.</li>
+          <li><strong>Linux (experimental):</strong> Use <code>vodka-linux-x86_64.tar.gz</code> plus Proton/umu or a Wine prefix, following VODKA's <a href="https://github.com/skuza-oss/vodka/blob/main/linux/README.md" target="_blank" rel="noopener noreferrer" class="inline-link">Linux guide</a>.</li>
+          <li><strong>Folder:</strong> Install or extract to a writable folder <strong>outside</strong> your game directory (e.g. <code>C:\Games\vodka</code>), not inside <code>Program Files</code>.</li>
         </ul>
       </div>
     </section>
@@ -416,25 +422,28 @@
         <div class="step-left">
           <span class="step-num">1</span>
           <div>
-            <div class="panel-title">Download, Verify &amp; Unpack</div>
-            <div class="panel-desc">Est. time: ~2 min · Grab the release zip and its checksum file.</div>
+            <div class="panel-title">Download, Verify &amp; Install</div>
+            <div class="panel-desc">Est. time: ~2 min · Installer (easiest) or portable zip, both with a checksum file.</div>
           </div>
         </div>
         <span class="card-tag tag-external">Part 1 · Download</span>
       </div>
       <ul class="info-list">
-        <li>From the <a href="https://github.com/skuza-oss/vodka/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">latest VODKA release</a>, download <code>vodka-win64.zip</code> and <code>SHA256SUMS.txt</code>.</li>
-        <li>Check the hash in PowerShell and compare it with the line in <code>SHA256SUMS.txt</code>:</li>
+        <li>Go to the <a href="https://github.com/skuza-oss/vodka/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">latest VODKA release</a>.</li>
+        <li><strong>Installer (recommended):</strong> Download <code>VODKA-Setup.exe</code> + <code>SHA256SUMS.txt</code>. This is a per-user install, so pick a dedicated VODKA folder.</li>
+        <li><strong>Portable:</strong> Download <code>vodka-win64.zip</code> + <code>SHA256SUMS.txt</code>. To keep the launcher settings next to the exe, create an empty <code>vodka-portable.txt</code> beside <code>vodka-launcher.exe</code> before the first start.</li>
+        <li>Check the hash in PowerShell and compare it with the matching line in <code>SHA256SUMS.txt</code>:</li>
       </ul>
       <div class="code-block">
         <div class="code-head">
           <span>POWERSHELL · VERIFY THE DOWNLOAD</span>
           <button type="button" class="btn copy-btn" data-target="cmd-hash">COPY</button>
         </div>
-        <pre id="cmd-hash" class="code-pre"><span class="c-cmd">Get-FileHash</span> -Algorithm SHA256 .\vodka-win64.zip</pre>
+        <pre id="cmd-hash" class="code-pre"><span class="c-cmd">Get-FileHash</span> -Algorithm SHA256 .\VODKA-Setup.exe
+<span class="c-cmd">Get-FileHash</span> -Algorithm SHA256 .\vodka-win64.zip</pre>
       </div>
       <ul class="info-list">
-        <li>Extract the zip to its own writable folder outside your game directory.</li>
+        <li>Run the installer, or extract the zip to its own writable folder outside your game directory.</li>
       </ul>
       <div class="verify-box">
         <strong>Check:</strong> The hash matches, and you can see <code>vodka.exe</code> and <code>vodka-launcher.exe</code> side by side in the folder.
@@ -454,9 +463,10 @@
         <span class="card-tag tag-internal">Part 2 · Launcher</span>
       </div>
       <ul class="info-list">
-        <li>Start <code>vodka-launcher.exe</code>.</li>
-        <li>Set the <strong>game folder</strong>, meaning the one containing <code>game_scarlett_master.exe</code> and the <code>.rpf</code> files.</li>
-        <li>Let it <strong>install runtimes</strong> (D3D12 Agility SDK, DLSS / Streamline / Frame Gen, FSR, SDL3).</li>
+        <li>Start <code>vodka-launcher.exe</code>. It opens on <strong>Play</strong>.</li>
+        <li>Choose your <strong>game folder</strong>, meaning the one containing <code>game_scarlett_master.exe</code> and the <code>.rpf</code> files.</li>
+        <li>Under <strong>Runtimes</strong>, install the recommended files (D3D12 Agility SDK, DLSS / Streamline / MFG-Unlocker, FidelityFX, SDL3; XeSS and DLSS 5 are optional). Use <strong>Repair</strong> if anything fails verification.</li>
+        <li>The launcher follows your Windows language. You can change it under <strong>Settings → Game &amp; Paths → Launcher Language</strong>.</li>
       </ul>
       <div class="verify-box">
         <strong>Check:</strong> The launcher accepts the game folder and lists the runtimes as installed.
@@ -476,7 +486,7 @@
         <span class="card-tag tag-future">Part 3 · PC Setup</span>
       </div>
       <ul class="info-list">
-        <li>Open the <strong>PC Setup</strong> page and press <strong>Apply all recommended</strong>. This sets the NVIDIA shader-heap profile (prevents "GPU device removed") and flags pagefile, GPU scheduling, outdated drivers, overlays, low RAM / disk and the wrong GPU on dual-GPU laptops.</li>
+        <li>Open the <strong>PC Setup</strong> page and press <strong>Apply all recommended</strong>. This sets the NVIDIA shader-heap profile (prevents "GPU device removed") and fixes or flags pagefile, GPU scheduling, outdated drivers, overlays, controller remappers, low RAM / disk, VRAM settings and the wrong GPU on dual-GPU laptops. Pagefile and GPU scheduling ask for admin approval and a <strong>restart</strong>.</li>
         <li>Coming from <strong>LarpCity</strong>? PC Setup can import those saves and backs up VODKA's own saves first.</li>
         <li>Close overlays and controller remappers it flags (Steam overlay, DS4Windows etc.).</li>
       </ul>
@@ -498,7 +508,9 @@
         <span class="card-tag tag-internal">Part 4 · First Run</span>
       </div>
       <ul class="info-list">
-        <li>Press <strong>Play</strong>. The launcher prewarms the shader cache first, and the first run takes longer. After that, loads are much faster.</li>
+        <li>Press <strong>Play</strong>. The launcher prepares the shaders first, so the first run takes longer. After that, loads are much faster.</li>
+        <li><strong>Shader preparation</strong> (<strong>Settings → Advanced</strong>): <strong>Full</strong> is the default and smoothest. <strong>Balanced</strong> prepares compute shaders plus graphics shaders you've already hit. <strong>Fast</strong> only translates, so it starts quicker but stutters more at first.</li>
+        <li>Want the intro videos? Turn off <strong>Settings → Game &amp; Paths → Skip Intro Movies</strong> before starting.</li>
         <li>To prewarm by hand (e.g. after a big update), run:</li>
       </ul>
       <div class="code-block">
@@ -506,7 +518,8 @@
           <span>POWERSHELL · PREWARM SHADERS (FROM THE VODKA FOLDER)</span>
           <button type="button" class="btn copy-btn" data-target="cmd-prewarm">COPY</button>
         </div>
-        <pre id="cmd-prewarm" class="code-pre"><span class="c-cmd">.\vodka.exe</span> prepare-shaders <span class="c-val">"C:\Games\GTA6"</span> --pipelines</pre>
+        <pre id="cmd-prewarm" class="code-pre"><span class="c-cmd">.\vodka.exe</span> prepare-shaders <span class="c-val">"C:\Games\GTA6"</span> --pipelines
+<span class="c-cmd">.\vodka.exe</span> prepare-shaders <span class="c-val">"C:\Games\GTA6"</span> --prepare-mode balanced</pre>
       </div>
       <ul class="info-list">
         <li><strong>Fullscreen:</strong> <code>Alt + Enter</code> toggles borderless fullscreen.</li>
@@ -522,18 +535,21 @@
         <div class="step-left">
           <span class="step-num">5</span>
           <div>
-            <div class="panel-title">In-Game Settings, DLSS &amp; Hotkeys</div>
+            <div class="panel-title">Settings, DLSS, Controls &amp; Hotkeys</div>
             <div class="panel-desc">Est. time: ~1 min · Everything is changeable live and auto-saves.</div>
           </div>
         </div>
         <span class="card-tag tag-external">Part 5 · In-Game</span>
       </div>
       <ul class="info-list">
-        <li><strong>F10:</strong> Settings menu, with upscaler (DLSS / FSR, mode, sharpening), frame generation (2x–4x), Reflex, post-processing toggles (motion blur, DoF, vignette, heat haze…) and a live controls editor. Saved to <code>settings.ini</code>.</li>
-        <li><strong>F9:</strong> Performance HUD (FPS, frame time, memory).</li>
+        <li><strong>Launcher:</strong> Graphics live on <strong>Play</strong> / <strong>Graphics</strong>, keybinds under <strong>Settings → Controls</strong>, and everything auto-saves.</li>
+        <li><strong>F10 (in-game):</strong> Upscaler (DLSS / FSR / game default TAAU, modes from Native DLAA to Ultra Performance), frame generation (DLSS 2x–4x, FSR, XeSS), Reflex, post-processing toggles (motion blur, DoF, vignette, aim vignette, dark edges, heat haze), first-person FOV under <strong>Picture</strong> (70°–120°, needs game exe 1.0.2.1) and the live <strong>Controls</strong> editor.</li>
+        <li><strong>Good starting point (RTX):</strong> DLSS Quality + DLSS frame gen 2x + Reflex on. For Series S DLAA, keep the output at ≤ 2560×1440 and pick Native / DLAA.</li>
+        <li><strong>F9:</strong> Performance HUD (FPS, frame time, memory, actual render / output size). Change its size with <strong>Performance overlay size</strong> (75–200%).</li>
         <li><strong>F5</strong> force on-foot · <strong>F6</strong> cursor lock / unlock · <strong>F7</strong> first-person view · <strong>F8</strong> vehicle camera auto-center · <strong>[ / ]</strong> live aim sensitivity.</li>
-        <li><strong>Controller:</strong> Xbox and PlayStation pads both work (with PS button prompts). If the preset controls feel wrong, set the game's controller scheme to <strong>Classic</strong>.</li>
-        <li><strong>Ultrawide:</strong> Options live in <code>ultrawide\uw-options.ini</code>.</li>
+        <li><strong>Keyboard &amp; mouse:</strong> 1:1 raw mouse aim. Defaults are <strong>Shift</strong> run, <strong>Space</strong> jump / handbrake, <strong>Ctrl</strong> crouch, <strong>N</strong> horn, <strong>H</strong> headlights, <strong>G</strong> throw / detonate, <strong>X</strong> swap shoulder and <strong>RMB</strong> drive-by. For minigames that need steady trigger pressure, hold <strong>U</strong> (LT) or <strong>O</strong> (RT) and adjust with <strong>7/8</strong> and <strong>9/0</strong>. <code>bindings.ini</code> reloads live while you play.</li>
+        <li><strong>Controller:</strong> Xbox and PlayStation pads both work. Keep your current in-game controller scheme. If a PS pad doesn't respond, see Quick Fixes (SDL3).</li>
+        <li><strong>Ultrawide / 16:10:</strong> Pick 3440×1440 or a 16:10 size under <strong>Resolution</strong>, or turn on <strong>Ultrawide</strong> in Graphics to use your monitor's native shape (fine-tuning in <code>ultrawide\uw-options.ini</code>).</li>
       </ul>
       <div class="verify-box">
         <strong>Check:</strong> <strong>F9</strong> shows the HUD, and <strong>F10</strong> changes stick after a restart.
@@ -563,6 +579,7 @@
       <ul class="info-list">
         <li><code>--console series-s</code> is the lighter profile. Use <code>series-x</code> only on 16 GB+ VRAM.</li>
         <li><code>vodka.exe config</code> shows the active data / cache paths. Override them with <code>LARP_DATA_DIR</code> / <code>LARP_CACHE_DIR</code>.</li>
+        <li>Runtimes without the launcher: <code>.\scripts\get-runtimes.ps1 -Components D3D12,DLSS,Streamline,MFG,FSR,SDL3</code></li>
       </ul>
       <div class="verify-box">
         <strong>Check:</strong> The game starts with the same settings as from the launcher.
@@ -577,7 +594,7 @@
       </div>
       <div id="other-forks-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li><strong>whiskey:</strong> A VODKA fork, so the steps above apply 1:1.</li>
+          <li><strong>whiskey:</strong> A VODKA fork by nerofrizzy (some of its ideas went back into VODKA), so the steps above apply 1:1.</li>
           <li><strong>Classic larp.exe forks (CNF / GIMZZY / bandaid):</strong> Unpack the FULL zip, run <code>configure.cmd</code> to set the game folder, then start with <code>series-s.cmd</code> (8–12 GB VRAM) or <code>series-x.cmd</code> (16 GB+). Append <code>-Intro</code> for the intro video.</li>
           <li><strong>NVIDIA shader heap (classic forks):</strong> From Admin PowerShell, run <code>&amp; "C:\path\to\Larp\bin\larp.exe" nv-profile --mb 2048</code> (<code>--mb 1024</code> for 8 GB VRAM).</li>
           <li><strong>VRAM filling up (classic forks):</strong> Lower <code>stream_budget</code> in <code>options.ini</code> (e.g. <code>2500</code> or <code>2000</code>). Set <code>keyboard = off</code> there for controller prompts.</li>
@@ -597,7 +614,7 @@
       </div>
       <div id="save-migration-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li><strong>VODKA:</strong> Saves and settings live in <code>%LOCALAPPDATA%\larp\data</code>, and the shader cache in <code>%LOCALAPPDATA%\larp\cache</code> (check with <code>vodka.exe config</code>).</li>
+          <li><strong>VODKA:</strong> Saves and settings live in <code>%LOCALAPPDATA%\larp\data</code>, and the shader cache in <code>%LOCALAPPDATA%\larp\cache</code>. Portable installs with a <code>data</code> / <code>cache</code> folder next to <code>vodka.exe</code> use those instead (check with <code>vodka.exe config</code>).</li>
           <li><strong>From LarpCity:</strong> Use the import on the PC Setup page. It backs up existing VODKA saves first.</li>
           <li><strong>Manual / other forks:</strong> The save folder ID is <code>7952987A</code>. Copy it from your backup or the old fork's <code>data\</code> into the new data folder, and replace the existing one if prompted.</li>
         </ul>
@@ -615,10 +632,11 @@
       </div>
       <div id="src-vt-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li><strong>VODKA releases:</strong> <a href="https://github.com/skuza-oss/vodka/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/skuza-oss/vodka/releases/latest</a> (mirror on git.gtahub.st for when GitHub is down)</li>
+          <li><strong>VODKA releases:</strong> <a href="https://github.com/skuza-oss/vodka/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/skuza-oss/vodka/releases/latest</a> · mirror: <a href="https://git.gtahub.st/skuza/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/skuza/vodka</a> (the launcher uses it when GitHub is down)</li>
+          <li><strong>VODKA community:</strong> <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">Fluxer</a> · <a href="https://ko-fi.com/skuza" target="_blank" rel="noopener noreferrer" class="inline-link">Ko-fi</a></li>
           <li><strong>LarpCity:</strong> <a href="https://github.com/larpcity/larp" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/larpcity/larp</a></li>
           <li><strong>Classic LARP:</strong> <a href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/gamingwithhomie/larp</a> · <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">codeberg</a></li>
-          <li><strong>Community channel:</strong> <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer.gg/AIsq2bg7</a></li>
+          <li><strong>Classic LARP community channel:</strong> <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer.gg/AIsq2bg7</a></li>
         </ul>
         <div class="verify-box">
           <strong>Check:</strong> You downloaded from an official release page and the SHA-256 hash matches.
@@ -639,9 +657,11 @@
         <span class="card-tag tag-future">Updates</span>
       </div>
       <ul class="info-list">
-        <li>The launcher checks GitHub Releases on start and offers <strong>SHA-256-verified</strong> updates. Accept it and you're done.</li>
+        <li>The launcher checks GitHub Releases on start and offers <strong>SHA-256-verified</strong> updates. Accept it and you're done (or run the new <code>VODKA-Setup.exe</code>).</li>
+        <li><strong>Keep your shader cache</strong> when updating. The first launch after an update can take longer while VODKA refreshes its pipeline list.</li>
+        <li>Bad update? Go to <strong>Settings → Game &amp; Paths → Previous versions</strong> → <strong>Install and restart</strong> (any stable release from v0.4.15 onward).</li>
         <li>Saves and cache sit in <code>%LOCALAPPDATA%\larp</code>, outside the VODKA folder, so a fresh unpack doesn't lose anything.</li>
-        <li>If a release says it rebuilds shaders, expect one longer first load (or prewarm with Step 4).</li>
+        <li>Portable zip from older versions: extract the <strong>full</strong> zip, including <code>shader-replace/</code>, over the old folder.</li>
       </ul>
       <div class="path-copy-bar">
         <code id="save-dest-path">%LOCALAPPDATA%\larp</code>
@@ -649,7 +669,7 @@
       </div>
     </section>
 
-    <div class="footer">provided by n0ne · LARP / VODKA guide · <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">vodka</a> · <a href="https://github.com/larpcity/larp" target="_blank" rel="noopener noreferrer" class="inline-link">larpcity</a> · <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">classic larp</a> · <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer</a></div>
+    <div class="footer">provided by n0ne · LARP / VODKA guide · checked against VODKA v0.7.3 · <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">vodka</a> · <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">vodka fluxer</a> · <a href="https://github.com/larpcity/larp" target="_blank" rel="noopener noreferrer" class="inline-link">larpcity</a> · <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">classic larp</a> · <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer</a></div>
   </div>
 
   <div id="copy-toast" class="toast">✓ Copied to clipboard</div>

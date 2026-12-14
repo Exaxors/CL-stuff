@@ -217,6 +217,15 @@
     box-shadow: 0 0 15px rgba(96, 195, 58, 0.1);
   }
 
+  .lb-card.soon {
+    border-color: var(--text-dim);
+    border-style: dashed;
+    background: rgba(106, 122, 144, 0.06);
+  }
+
+  .glow-box.is-grey { background: var(--text-dim); box-shadow: 0 0 8px rgba(106, 122, 144, 0.8); animation: blink 3s ease-in-out infinite; }
+  .tag-soon { color: var(--text-dim); }
+
   .lb-card.dead {
     opacity: 0.8;
     border-color: var(--text-dim);
@@ -370,7 +379,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 14.12.2026 · 21:23 UTC</div>
+        <div class="update-date">LATEST UPDATE: 14.12.2026 · 21:31 UTC</div>
       </div>
     </div>
 
@@ -620,6 +629,47 @@
 
     </div>
 
+    <!-- COMING SOON SECTION (grey, auto-hides once BuildWatch no longer lists the build as coming soon) -->
+    <div id="coming-soon-section">
+    <div class="section-label">
+      <span class="glow-box is-grey"></span> Coming Soon (Confirmed legit by BuildWatch)
+    </div>
+    <div class="section-desc">
+      not out yet so not ranked, but buildwatch has seen it running so it's not vaporware. this section disappears by itself once it drops and then i'll rank it properly.
+    </div>
+    <div class="leaderboard-list">
+
+      <!-- Kelvaroq -->
+      <div class="lb-card soon" data-bw-match="kelvaroq">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">??</span>
+            <span class="lb-title"><a href="https://kelvaroq.eu/" target="_blank">Kelvaroq (private)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA</span>
+            <span class="card-tag tag-amd">AMD</span>
+            <span class="card-tag tag-soon">COMING SOON · PRIVATE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          the one everyone's waiting on lmao, Stellarr Studio (french studio) got their github repo nuked by take-two on dec 3 and went fully private + self-hosted after that, own Rust D3D12 runtime, no larp fork. buildwatch benchmarked it and has it estimated at 96% which would be #1 overall, claims fixed unified memory and 1:1 series x visual parity with every shader translated, can't test it myself obviously so take it with a grain of salt until it actually drops
+        </div>
+        <div class="lb-notes">
+          <em>BuildWatch (estimated):</em> 96% · Avg FPS: 27 (RTX 5060 Ti, DLSS Quality) · Stability: 93% · Graphics: 97% · Story: 100%
+        </div>
+        <div class="lb-notes">
+          <em>How to get it:</em> playtest applications on kelvaroq.eu/apply, builds drop first on their <a href="https://fluxer.gg/k4YJYj37" target="_blank" style="color: var(--cyan);">Fluxer</a>, official signed builds only from kelvaroq.eu (anything else is fake)
+        </div>
+        <div class="lb-actions">
+          <a href="https://kelvaroq.eu/" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">KELVAROQ SITE ↗</a>
+          <a href="https://kelvaroq.eu/apply" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">PLAYTEST ↗</a>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
     <!-- NUKED / DMCA SECTION -->
     <div class="section-label">
       <span class="glow-box is-red"></span> Nuked / DMCA / Abandoned (The Rest)
@@ -663,7 +713,7 @@
             <strong>DMCA / Nuked Repositories:</strong>
             <ul class="dmca-repo-list">
               <li><code>foxhound</code> — Nuked (DMCA)</li>
-              <li><code>stellarr-studio/kelvaroq</code> — DMCA / Nuked (<code>2026-12-03-take-two.md</code>; builds on <code>fxceless/victory-fork</code>)</li>
+              <li><code>stellarr-studio/kelvaroq</code> — DMCA / Nuked, now private (see Coming Soon) (<code>2026-12-03-take-two.md</code>; builds on <code>fxceless/victory-fork</code>)</li>
               <li><code>realblastex/flamingo</code> — DMCA / Nuked</li>
               <li><code>XaviFortes/VIctory-RDNA</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>)</li>
               <li><code>XaviFortes/Copperframe</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>; XaviFortes intended to continue the project in this repository per README before takedown)</li>
@@ -684,5 +734,29 @@
       provided by n0ne · no automated fetching · manual curation
     </div>
   </div>
+<script>
+  // Coming Soon: hide cards once BuildWatch no longer lists them as coming soon
+  (async () => {
+    try {
+      const res = await fetch("./buildwatch-status.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data.comingSoon)) return; // no info -> keep everything visible
+      const soon = data.comingSoon.map((n) => String(n).toLowerCase());
+      const section = document.getElementById("coming-soon-section");
+      if (!section) return;
+      let visible = 0;
+      section.querySelectorAll("[data-bw-match]").forEach((card) => {
+        const key = card.dataset.bwMatch.toLowerCase();
+        const stillSoon = soon.some((n) => n.includes(key));
+        card.style.display = stillSoon ? "" : "none";
+        if (stillSoon) visible++;
+      });
+      if (!visible) section.style.display = "none";
+    } catch (err) {
+      console.warn("coming soon check failed:", err);
+    }
+  })();
+</script>
 </body>
 </html>

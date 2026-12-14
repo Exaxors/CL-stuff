@@ -6,6 +6,9 @@
   "status": "Coming Soon",
   "verified": false,
   "finished": false,
+  "comingSoon": [
+    "kelvaroq (private)"
+  ],
   "nvidia": {
     "name": "vodka 0.7.2",
     "score": 94,

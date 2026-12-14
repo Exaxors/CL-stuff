@@ -116,6 +116,7 @@ async function get(url) {
     status: statusOf(top),
     verified: top.verified === true,
     finished: num(top.score) >= 100,
+    comingSoon: projects.filter((p) => p.comingSoon).map((p) => p.name),
     nvidia: vendorLead("nvidia"),
     amd: vendorLead("amd")
   };

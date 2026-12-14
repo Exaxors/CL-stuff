@@ -1143,9 +1143,7 @@ function mountManualLeaderboard() {
       const doc = parser.parseFromString(htmlText, "text/html");
       const fetchedLead = extractLeadFromLeaderboardHtml(htmlText, doc);
       const fetchedUpdated = extractUpdatedFromLeaderboardHtml(htmlText, doc);
-      if (fetchedLead && lbLeader) {
-        lbLeader.textContent = fetchedLead;
-      }
+      // Lead bleibt manuell (data-manual-lead), nur der Timestamp wird gefetcht
       if (lbUpdated) {
         if (fetchedLead && fetchedUpdated) {
           lbUpdated.textContent = "updated " + fetchedUpdated;

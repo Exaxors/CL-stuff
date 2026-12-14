@@ -1,6 +1,7 @@
 // Fetches BuildWatch (buildwatch.online) and writes buildwatch-status.json
 const fs = require("fs");
 const vm = require("vm");
+const https = require("https");
 
 const BASE = "https://buildwatch.online/";
 const headers = {
@@ -8,10 +9,59 @@ const headers = {
   "Accept": "text/html,application/javascript,*/*"
 };
 
+// Resolve via DNS-over-HTTPS (Google, then Cloudflare). The runner's own DNS
+// sometimes hands out a stale/parked IP for buildwatch.online (ECONNREFUSED).
+async function dohLookup(host) {
+  const resolvers = [
+    `https://dns.google/resolve?name=${host}&type=A`,
+    `https://cloudflare-dns.com/dns-query?name=${host}&type=A`
+  ];
+  for (const url of resolvers) {
+    try {
+      const res = await fetch(url, { headers: { Accept: "application/dns-json" } });
+      if (!res.ok) continue;
+      const json = await res.json();
+      const ip = (json.Answer || []).filter((a) => a.type === 1).map((a) => a.data)[0];
+      if (ip) return ip;
+    } catch (_) { /* try next resolver */ }
+  }
+  return null;
+}
+
+function httpsGet(url, ip) {
+  return new Promise((resolve, reject) => {
+    const opts = { headers };
+    if (ip) opts.lookup = (_h, o, cb) => (o && o.all ? cb(null, [{ address: ip, family: 4 }]) : cb(null, ip, 4));
+    https.get(url, opts, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        return resolve(httpsGet(new URL(res.headers.location, url).toString(), ip));
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${res.statusCode} for ${url}`));
+      }
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (c) => (body += c));
+      res.on("end", () => resolve(body));
+    }).on("error", reject).setTimeout(20000, function () { this.destroy(new Error(`Timeout for ${url}`)); });
+  });
+}
+
+let pinnedIp;
 async function get(url) {
-  const res = await fetch(url, { headers });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.text();
+  if (pinnedIp === undefined) {
+    pinnedIp = await dohLookup(new URL(url).hostname);
+    console.log(`DoH ${new URL(url).hostname} -> ${pinnedIp || "(none, using system DNS)"}`);
+  }
+  try {
+    return await httpsGet(url, pinnedIp);
+  } catch (err) {
+    if (!pinnedIp) throw err;
+    console.warn(`Pinned IP failed (${err.message}), retrying with system DNS`);
+    return httpsGet(url, null);
+  }
 }
 
 (async () => {

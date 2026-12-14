@@ -648,7 +648,7 @@
             <span class="pw-updated" id="bw-updated">waiting for data</span>
           </div>
           <div class="pw-hover-note" id="bw-hover-note">
-            <b>BuildWatch:</b> Reads the current leading build (<span id="bw-note-leader">…</span>) from the local BuildWatch status snapshot and checks whether the effort is marked finished. Click anywhere to open BuildWatch.
+            <span id="bw-note-leader">…</span><br>Click anywhere to open BuildWatch.
           </div>
         </a>
 
@@ -1018,8 +1018,27 @@ function mountJsonTracker({
         const label = hasScore ? `${leaderName} (${data.score}%)` : leaderName;
         const isFinished = data.finished === true || (hasScore && data.score >= 100);
 
-        setLeader(leader, noteLeader, label);
+        if (leader) leader.textContent = label;
+        if (noteLeader) {
+          const fmt = (v) => v && v.name ? `${v.name} ${v.score}%` : "n/a";
+          noteLeader.innerHTML = "";
+          const lines = [
+            `<b>NVIDIA lead:</b> ${fmt(data.nvidia)} (currently)`,
+            `<b>AMD lead:</b> ${fmt(data.amd)} (currently)`
+          ];
+          noteLeader.innerHTML = lines.join("<br>");
+        }
         setStatus(status, dot, updated, { finished: isFinished }, data.updatedAt);
+        if (status && !isFinished && data.status) {
+          const st = String(data.status).toLowerCase();
+          status.textContent = st;
+          status.classList.remove("is-not-finished", "is-almost", "is-playable");
+          status.classList.add(st === "playable" ? "is-playable" : "is-almost");
+          if (dot) {
+            dot.classList.remove("is-almost", "is-playable");
+            dot.classList.add(st === "playable" ? "is-playable" : "is-almost");
+          }
+        }
       } else {
         setStatus(status, dot, updated, null);
       }

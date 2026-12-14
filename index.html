@@ -492,6 +492,11 @@
     flex-shrink: 0;
   }
 
+  .glow-box.is-green {
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+  }
+
   .card-tag {
     font-size: 0.59rem;
     font-weight: 700;
@@ -780,15 +785,15 @@ const CORE_MODULES = [
 const BUILD_GUIDES = [
   {
     id: "larp-guide",
-    badge2: "NVIDIA OPTIMIZED",
+    badge2: "NVIDIA RTX",
     badge2Class: "tag-internal",
-    badge: "CNF/LARP",
+    badge: "LARP/VODKA",
     badgeClass: "tag-external",
-    glowClass: "is-gold",
-    badge3: "almost playable",
-    badge3Class: "tag-future",
-    title: "LARP",
-    description: "Build & run setup guide for LARP — a project based on VIctory. CNF is the original creator; two major forks exist (CNF's base and GIMZZY's).",
+    glowClass: "is-green",
+    badge3: "playable",
+    badge3Class: "tag-internal",
+    title: "LARP / VODKA",
+    description: "Build & run guide for LARP, tailored to VODKA (skuza-oss), the best-performing fork right now. Launcher, PC Setup, shader prewarm, DLSS/FG and hotkeys. Also covers the other LARP forks (whiskey, GIMZZY, LarpCity, bandaid, CNF).",
     href: "./build_guide_larp.html",
     external: false
   },
@@ -798,7 +803,9 @@ const BUILD_GUIDES = [
     badgeClass: "tag-external",
     badge2: "AMD RDNA 4",
     badge2Class: "tag-amd",
-    glowClass: "is-gold",
+    glowClass: "is-green",
+    badge3: "playable",
+    badge3Class: "tag-internal",
     title: "ReVIctory",
     description: "Source build setup for ReVIctory (AMD RX 9070 XT), FSR upscaling, in-game overlay, and troubleshooting.",
     href: "./build_guide_ReVIctory.html",

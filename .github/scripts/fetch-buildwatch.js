@@ -65,7 +65,15 @@ async function get(url) {
 }
 
 (async () => {
-  const html = await get(BASE);
+  let html;
+  try {
+    html = await get(BASE);
+  } catch (err) {
+    // Site unreachable (DNS/connection/HTTP error): keep the last snapshot and exit cleanly.
+    // Next run retries automatically, so it picks up again once BuildWatch is back online.
+    console.log(`::warning::BuildWatch unreachable (${err.message}) - keeping last snapshot`);
+    return;
+  }
   const m = html.match(/src=["']([^"']*builds\.js[^"']*)["']/i);
   if (!m) throw new Error("builds.js not found in BuildWatch HTML");
 

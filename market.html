@@ -233,6 +233,17 @@
       display: block;
     }
 
+    #mcapChart { touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+    #mcapChart.dragging { cursor: grabbing; }
+    tr[data-ts] { cursor: pointer; }
+    .zoom-info {
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      letter-spacing: 0.5px;
+      min-width: 150px;
+      text-align: right;
+    }
+
     .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -509,13 +520,20 @@
     <div class="panel-header">
       <div>
         <div class="panel-title">Market Cap Timeline</div>
-        <div class="panel-sub">Market cap history (USD) plotted with event markers · hover points for details</div>
+        <div class="panel-sub">Mouse wheel = zoom · drag = pan · double-click = reset · click a table row to jump to that event · dashed line = no data</div>
       </div>
       <div class="toolbar" id="chartCatFilters">
         <button data-cat="ALL" class="active">All Events</button>
         <button data-cat="Leak">Leaks</button>
         <button data-cat="Poll">Polls</button>
         <button data-cat="Announcement">Announcements</button>
+      </div>
+      <div class="toolbar" id="zoomBar">
+        <span class="zoom-info" id="viewInfo"></span>
+        <button id="zoomOutBtn" title="Zoom out">&minus;</button>
+        <button id="zoomInBtn" title="Zoom in">+</button>
+        <button id="zoomResetBtn" title="Show full range">Reset</button>
+        <button id="logBtn" title="Logarithmic Y axis">Log Y</button>
       </div>
     </div>
     <div class="chart-wrap">
@@ -610,6 +628,11 @@ let dedupEnabled = true;
 let sortKey = "timestamp_utc";
 let sortAsc = true;
 let loadedSources = { events: "", mcap: "" };
+
+// Titles come straight from the chain (anyone can create a poll/leak/notice) -> never insert them unescaped.
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 
 function showServerNotice(msg) {
   const box = document.getElementById("serverNotice");
@@ -833,6 +856,12 @@ function markDuplicates(list) {
   });
 }
 
+function staleHint() {
+  if (!mcapSeries.length) return "";
+  const ageH = (Date.now() / 1000 - mcapSeries[mcapSeries.length - 1][0]) / 3600;
+  return ageH > 6 ? ` · <span style="color:var(--red)">${(ageH / 24).toFixed(1)}d old</span>` : "";
+}
+
 function renderKpis() {
   const marked = markDuplicates(rows);
   const uniq = marked.filter((r) => !r._isDup);
@@ -863,7 +892,7 @@ function renderKpis() {
     <div class="kpi-card">
       <div class="kpi-label">Latest Cached Mcap</div>
       <div class="kpi-value">${fmtUsd(latestMc)}</div>
-      <div class="kpi-sub">${mcapSeries.length ? new Date(mcapSeries[mcapSeries.length - 1][0] * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC" : ""}</div>
+      <div class="kpi-sub">${mcapSeries.length ? new Date(mcapSeries[mcapSeries.length - 1][0] * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC" + staleHint() : ""}</div>
     </div>
   `;
 }
@@ -876,10 +905,10 @@ function renderTopBottom() {
   const makeItem = (r) => `
     <li class="rank-item">
       <div class="rank-left">
-        <span class="cat-pill cat-${r.category}">${r.category}</span>
+        <span class="cat-pill cat-${esc(r.category)}">${esc(r.category)}</span>
         <div style="min-width:0">
-          <div class="rank-title" title="${r.title}">${r.title}</div>
-          <div class="rank-meta">${r.timestamp_utc}</div>
+          <div class="rank-title" title="${esc(r.title)}">${esc(r.title)}</div>
+          <div class="rank-meta">${esc(r.timestamp_utc)}</div>
         </div>
       </div>
       <div>${fmtPct(r.delta_12h_peak_pct)}</div>
@@ -922,10 +951,10 @@ function renderTable() {
     list
       .map(
         (r) => `
-    <tr>
-      <td>${r.timestamp_utc || "—"}</td>
-      <td><span class="cat-pill cat-${r.category}">${r.category}</span></td>
-      <td style="color:var(--text-bright);font-weight:700">${r.title || "—"}${r._isDup ? '<span class="dup-tag">(dup)</span>' : ""}</td>
+    <tr data-ts="${r._ts}" title="Click to show this event in the chart">
+      <td>${esc(r.timestamp_utc) || "—"}</td>
+      <td><span class="cat-pill cat-${esc(r.category)}">${esc(r.category)}</span></td>
+      <td style="color:var(--text-bright);font-weight:700">${esc(r.title) || "—"}${r._isDup ? '<span class="dup-tag">(dup)</span>' : ""}</td>
       <td class="num">${fmtUsd(r.mcap_before_1h)}</td>
       <td class="num">${fmtPct(r.delta_12h_peak_pct)}</td>
       <td class="num">${fmtPct(r.delta_12h_pct)}</td>
@@ -937,22 +966,106 @@ function renderTable() {
       .join("") || '<tr><td colspan="8" style="text-align:center;color:var(--text-dim)">No matching events</td></tr>';
 }
 
+// ---------------------------------------------------------------- chart (zoom / pan) ----
+const MIN_VIEW_SPAN = 3 * 3600;      // can't zoom in closer than 3 hours
+const GAP_SECONDS = 6 * 3600;        // longer holes in the data are drawn dashed
+let view = null;                     // null = full range, otherwise [startTs, endTs]
+let logY = false;
+let focusTs = null;
 let eventMarkers = [];
+let layout = null;
+
+const tooltip = document.getElementById("tooltip");
+const chartCanvas = document.getElementById("mcapChart");
+
+function fullRange() {
+  return mcapSeries.length ? [mcapSeries[0][0], mcapSeries[mcapSeries.length - 1][0]] : [0, 1];
+}
+function currentView() { return view || fullRange(); }
+
+function lowerBound(ts) {
+  let lo = 0, hi = mcapSeries.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (mcapSeries[mid][0] < ts) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+// market cap at an arbitrary time (linear between the two neighbouring samples)
+function valueAt(ts) {
+  const i = lowerBound(ts);
+  if (i === 0) return mcapSeries[0][1];
+  if (i >= mcapSeries.length) return mcapSeries[mcapSeries.length - 1][1];
+  const [t0, m0] = mcapSeries[i - 1];
+  const [t1, m1] = mcapSeries[i];
+  return t1 === t0 ? m1 : m0 + ((m1 - m0) * (ts - t0)) / (t1 - t0);
+}
+
+function setView(a, b) {
+  if (!mcapSeries.length) return;
+  const [minTs, maxTs] = fullRange();
+  const full = maxTs - minTs;
+  const span = Math.min(Math.max(b - a, MIN_VIEW_SPAN), full);
+  if (span >= full * 0.999) {
+    view = null;
+  } else {
+    const start = Math.min(Math.max(a, minTs), maxTs - span);
+    view = [start, start + span];
+  }
+  drawChart();
+}
+
+function zoomAt(factor, centerTs) {
+  if (!mcapSeries.length) return;
+  const [a, b] = currentView();
+  const span = b - a;
+  const [minTs, maxTs] = fullRange();
+  const newSpan = Math.min(Math.max(span * factor, MIN_VIEW_SPAN), maxTs - minTs);
+  const ratio = (centerTs - a) / span;
+  const start = centerTs - ratio * newSpan;
+  setView(start, start + newSpan);
+}
+
+function panBy(dt) {
+  const [a, b] = currentView();
+  setView(a + dt, b + dt);
+}
+
+function pxToTs(mx) {
+  return layout.v0 + ((mx - layout.pad.left) / layout.plotW) * layout.span;
+}
+
+function fmtViewTs(ts) {
+  return new Date(ts * 1000).toISOString().replace("T", " ").slice(5, 16);
+}
+
+function updateViewInfo() {
+  const el = document.getElementById("viewInfo");
+  if (!mcapSeries.length) { el.textContent = ""; return; }
+  const [a, b] = currentView();
+  el.textContent = view ? `${fmtViewTs(a)} → ${fmtViewTs(b)} UTC` : "FULL RANGE";
+  document.getElementById("zoomResetBtn").classList.toggle("active", !!view);
+}
 
 function drawChart() {
-  const canvas = document.getElementById("mcapChart");
+  const canvas = chartCanvas;
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
   canvas.width = Math.max(300, Math.floor(rect.width * dpr));
   canvas.height = Math.max(200, Math.floor(rect.height * dpr));
   const ctx = canvas.getContext("2d");
-  ctx.scale(dpr, dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   const w = rect.width;
   const h = rect.height;
   ctx.clearRect(0, 0, w, h);
 
   if (!mcapSeries.length) {
+    layout = null;
+    eventMarkers = [];
+    updateViewInfo();
     ctx.fillStyle = "#6a7a90";
     ctx.font = '13px "Courier New", monospace';
     ctx.fillText("No market cap history fetched yet.", 20, 40);
@@ -963,97 +1076,289 @@ function drawChart() {
   const plotW = Math.max(10, w - pad.left - pad.right);
   const plotH = Math.max(10, h - pad.top - pad.bottom);
 
-  const minTs = mcapSeries[0][0];
-  const maxTs = mcapSeries[mcapSeries.length - 1][0];
-  const vals = mcapSeries.map((p) => p[1]);
-  const minVal = Math.min(...vals) * 0.9;
-  const maxVal = Math.max(...vals) * 1.05;
+  const [fullMin, fullMax] = fullRange();
+  const [v0, v1] = currentView();
+  const span = Math.max(1, v1 - v0);
 
-  const xOf = (ts) => pad.left + ((ts - minTs) / Math.max(1, maxTs - minTs)) * plotW;
-  const yOf = (val) => pad.top + (1 - (val - minVal) / Math.max(1e-9, maxVal - minVal)) * plotH;
+  // Y range follows what is visible, so zooming in also zooms vertically
+  const i0 = Math.max(0, lowerBound(v0) - 1);
+  const i1 = Math.min(mcapSeries.length - 1, lowerBound(v1));
+  let vmin = Infinity, vmax = -Infinity;
+  for (let i = i0; i <= i1; i++) {           // only samples really inside the view set the Y range
+    const [t, m] = mcapSeries[i];
+    if (t < v0 || t > v1) continue;
+    if (m < vmin) vmin = m;
+    if (m > vmax) vmax = m;
+  }
+  if (!Number.isFinite(vmin)) {              // no sample inside the view (zoomed into a data hole)
+    vmin = Math.min(valueAt(v0), valueAt(v1));
+    vmax = Math.max(valueAt(v0), valueAt(v1));
+  }
+  let yLo, yHi;
+  if (logY) {
+    yLo = vmin / 1.08;
+    yHi = vmax * 1.08;
+  } else {
+    const padV = Math.max((vmax - vmin) * 0.06, vmax * 0.02);
+    yLo = Math.max(0, vmin - padV);
+    yHi = vmax + padV;
+  }
+  const tr = logY ? Math.log : (x) => x;
+  const xOf = (ts) => pad.left + ((ts - v0) / span) * plotW;
+  const yOf = (val) => pad.top + (1 - (tr(val) - tr(yLo)) / Math.max(1e-9, tr(yHi) - tr(yLo))) * plotH;
 
-  ctx.strokeStyle = "#003299";
+  layout = { pad, plotW, plotH, v0, v1, span };
+
+  // grid + axis labels
   ctx.lineWidth = 1;
-  ctx.fillStyle = "#6a7a90";
   ctx.font = '11px "Courier New", monospace';
+  ctx.textAlign = "left";
   for (let i = 0; i <= 4; i++) {
     const ratio = i / 4;
-    const val = minVal + (1 - ratio) * (maxVal - minVal);
+    const tv = tr(yLo) + (1 - ratio) * (tr(yHi) - tr(yLo));
+    const val = logY ? Math.exp(tv) : tv;
     const y = pad.top + ratio * plotH;
+    ctx.strokeStyle = "#003299";
     ctx.beginPath();
     ctx.moveTo(pad.left, y);
     ctx.lineTo(pad.left + plotW, y);
     ctx.stroke();
+    ctx.fillStyle = "#6a7a90";
     ctx.fillText(fmtUsd(val), 8, y + 4);
   }
-
-  for (let i = 0; i <= 4; i++) {
-    const ts = minTs + (i / 4) * (maxTs - minTs);
+  const nTicks = Math.max(2, Math.min(6, Math.floor(plotW / 95)));
+  const showTime = span < 4 * 86400;
+  for (let i = 0; i <= nTicks; i++) {
+    const ts = v0 + (i / nTicks) * span;
     const x = xOf(ts);
-    const dStr = new Date(ts * 1000).toISOString().slice(5, 10);
-    ctx.fillText(dStr, Math.max(pad.left, x - 18), h - 10);
+    const iso = new Date(ts * 1000).toISOString();
+    const label = showTime ? iso.slice(5, 16).replace("T", " ") : iso.slice(5, 10);
+    ctx.strokeStyle = "rgba(0, 50, 153, 0.35)";
+    ctx.beginPath();
+    ctx.moveTo(x, pad.top);
+    ctx.lineTo(x, pad.top + plotH);
+    ctx.stroke();
+    ctx.fillStyle = "#6a7a90";
+    ctx.textAlign = i === 0 ? "left" : i === nTicks ? "right" : "center";
+    ctx.fillText(label, x, h - 10);
   }
+  ctx.textAlign = "left";
 
+  // everything below is clipped to the plot area
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pad.left, pad.top - 2, plotW, plotH + 4);
+  ctx.clip();
+
+  // line (holes in the data are drawn dashed instead of connecting through them)
   ctx.strokeStyle = "#0064ec";
   ctx.lineWidth = 2;
+  ctx.setLineDash([]);
   ctx.beginPath();
-  mcapSeries.forEach(([ts, val], i) => {
-    const x = xOf(ts);
-    const y = yOf(val);
-    if (i === 0) ctx.moveTo(x, y);
+  const gaps = [];
+  let started = false, prev = null, px = 0, py = 0;
+  for (let i = i0; i <= i1; i++) {
+    const p = mcapSeries[i];
+    const x = xOf(p[0]);
+    const y = yOf(p[1]);
+    if (prev && p[0] - prev[0] > GAP_SECONDS) {
+      gaps.push([px, py, x, y]);
+      started = false;
+    }
+    if (!started) { ctx.moveTo(x, y); started = true; }
     else ctx.lineTo(x, y);
-  });
+    prev = p; px = x; py = y;
+  }
   ctx.stroke();
+  if (gaps.length) {
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "rgba(0, 100, 236, 0.4)";
+    ctx.lineWidth = 1.5;
+    gaps.forEach(([x0, y0, x1, y1]) => {
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+  }
+  // zoomed in far enough: show the individual samples
+  if (span < 5 * 86400) {
+    ctx.fillStyle = "#0064ec";
+    for (let i = i0; i <= i1; i++) {
+      ctx.beginPath();
+      ctx.arc(xOf(mcapSeries[i][0]), yOf(mcapSeries[i][1]), 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
 
+  // events: thin vertical line (exact time) + dot on the curve
   const colorMap = { Leak: "#34d6d6", Poll: "#ff3355", Announcement: "#f5c542" };
   eventMarkers = [];
   rows.forEach((r) => {
     if (activeChartCat !== "ALL" && r.category !== activeChartCat) return;
-    if (!r._ts || r._ts < minTs || r._ts > maxTs) return;
-    let nearest = mcapSeries[0];
-    let bestDiff = Math.abs(nearest[0] - r._ts);
-    for (const p of mcapSeries) {
-      const diff = Math.abs(p[0] - r._ts);
-      if (diff < bestDiff) {
-        bestDiff = diff;
-        nearest = p;
-      }
-    }
+    if (!r._ts || r._ts < fullMin || r._ts > fullMax || r._ts < v0 || r._ts > v1) return;
     const cx = xOf(r._ts);
-    const cy = yOf(nearest[1]);
+    const cy = yOf(valueAt(r._ts));
     const c = colorMap[r.category] || "#d6efc1";
+    ctx.globalAlpha = 0.22;
+    ctx.strokeStyle = c;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx, pad.top);
+    ctx.lineTo(cx, pad.top + plotH);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
     ctx.fill();
+    if (focusTs !== null && r._ts === focusTs) {
+      ctx.strokeStyle = "#d6efc1";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     eventMarkers.push({ x: cx, y: cy, row: r });
   });
+  ctx.restore();
+  updateViewInfo();
 }
 
-const tooltip = document.getElementById("tooltip");
-document.getElementById("mcapChart").addEventListener("mousemove", (e) => {
-  const rect = e.currentTarget.getBoundingClientRect();
+// ---- tooltip -------------------------------------------------------------------------
+function placeTooltip(clientX, clientY) {
+  tooltip.style.display = "block";
+  const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+  tooltip.style.left = Math.max(4, Math.min(clientX + 12, window.innerWidth - tw - 8)) + "px";
+  tooltip.style.top = Math.max(4, Math.min(clientY + 12, window.innerHeight - th - 8)) + "px";
+}
+
+function showHover(e) {
+  if (!layout) return;
+  const rect = chartCanvas.getBoundingClientRect();
   const mx = e.clientX - rect.left;
   const my = e.clientY - rect.top;
-  const hit = eventMarkers.find((m) => Math.hypot(m.x - mx, m.y - my) < 9);
-  if (!hit) {
-    tooltip.style.display = "none";
+  const hits = eventMarkers.filter((m) => Math.hypot(m.x - mx, m.y - my) < 9);
+  if (hits.length) {
+    tooltip.innerHTML = hits.map(({ row: r }) => `
+      <div style="margin-bottom:6px">
+        <div style="font-weight:700;color:var(--text-bright);margin-bottom:3px">[${esc(r.category)}] ${esc(r.title)}</div>
+        <div style="color:var(--neon)">${esc(r.timestamp_utc)} UTC</div>
+        <div>Mcap -1h: <b>${fmtUsd(r.mcap_before_1h)}</b></div>
+        <div>Peak 12h: <b>${r.delta_12h_peak_pct !== "" ? Number(r.delta_12h_peak_pct).toFixed(2) + "%" : "—"}</b></div>
+        <div>Net 12h: <b>${r.delta_12h_pct !== "" ? Number(r.delta_12h_pct).toFixed(2) + "%" : "—"}</b></div>
+      </div>`).join("");
+    placeTooltip(e.clientX, e.clientY);
     return;
   }
-  const r = hit.row;
+  const { pad, plotW, span } = layout;
+  if (mx < pad.left || mx > pad.left + plotW) { tooltip.style.display = "none"; return; }
+  const ts = pxToTs(mx);
+  const i = lowerBound(ts);
+  let best = null;
+  for (const k of [i - 1, i]) {
+    if (k >= 0 && k < mcapSeries.length && (best === null || Math.abs(mcapSeries[k][0] - ts) < Math.abs(mcapSeries[best][0] - ts))) best = k;
+  }
+  const tolerance = Math.max(3600, (span / plotW) * 12);
+  if (best === null || Math.abs(mcapSeries[best][0] - ts) > tolerance) { tooltip.style.display = "none"; return; }
+  const [pts, pval] = mcapSeries[best];
   tooltip.innerHTML = `
-    <div style="font-weight:700;color:var(--text-bright);margin-bottom:3px">[${r.category}] ${r.title}</div>
-    <div style="color:var(--neon)">${r.timestamp_utc}</div>
-    <div>Peak 12h: <b>${r.delta_12h_peak_pct !== "" ? Number(r.delta_12h_peak_pct).toFixed(2) + "%" : "—"}</b></div>
-    <div>Net 12h: <b>${r.delta_12h_pct !== "" ? Number(r.delta_12h_pct).toFixed(2) + "%" : "—"}</b></div>
-  `;
-  tooltip.style.left = e.clientX + 12 + "px";
-  tooltip.style.top = e.clientY + 12 + "px";
-  tooltip.style.display = "block";
+    <div style="color:var(--neon)">${new Date(pts * 1000).toISOString().replace("T", " ").slice(0, 16)} UTC</div>
+    <div>Mcap: <b>$${Math.round(pval).toLocaleString("en-US")}</b></div>`;
+  placeTooltip(e.clientX, e.clientY);
+}
+
+// ---- mouse wheel / drag / pinch --------------------------------------------------------
+chartCanvas.addEventListener("wheel", (e) => {
+  if (!layout) return;
+  e.preventDefault();
+  const rect = chartCanvas.getBoundingClientRect();
+  const mx = Math.min(Math.max(e.clientX - rect.left, layout.pad.left), layout.pad.left + layout.plotW);
+  const delta = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  const factor = Math.exp(Math.max(-300, Math.min(300, delta)) * 0.0018);   // wheel down = zoom out
+  zoomAt(factor, pxToTs(mx));
+  tooltip.style.display = "none";
+}, { passive: false });
+
+const pointers = new Map();
+let dragMoved = false;
+let lastPinchDist = 0;
+
+function pinchInfo() {
+  const [p, q] = [...pointers.values()];
+  return { dist: Math.hypot(p.x - q.x, p.y - q.y), midX: (p.x + q.x) / 2 };
+}
+
+chartCanvas.addEventListener("pointerdown", (e) => {
+  if (!layout) return;
+  chartCanvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  dragMoved = false;
+  tooltip.style.display = "none";
+  if (pointers.size === 2) lastPinchDist = pinchInfo().dist;
+  if (e.pointerType === "mouse") chartCanvas.classList.add("dragging");
 });
 
-document.getElementById("mcapChart").addEventListener("mouseleave", () => {
-  tooltip.style.display = "none";
+chartCanvas.addEventListener("pointermove", (e) => {
+  if (!layout) return;
+  const rec = pointers.get(e.pointerId);
+  if (!rec) {
+    if (e.pointerType === "mouse") showHover(e);
+    return;
+  }
+  const dx = e.clientX - rec.x;
+  rec.x = e.clientX;
+  rec.y = e.clientY;
+  if (pointers.size === 2) {
+    const { dist, midX } = pinchInfo();
+    if (lastPinchDist > 0 && dist > 0) {
+      const rect = chartCanvas.getBoundingClientRect();
+      const mx = Math.min(Math.max(midX - rect.left, layout.pad.left), layout.pad.left + layout.plotW);
+      zoomAt(lastPinchDist / dist, pxToTs(mx));
+    }
+    lastPinchDist = dist;
+    dragMoved = true;
+  } else if (pointers.size === 1) {
+    if (Math.abs(dx) > 0) dragMoved = true;
+    panBy(-(dx / layout.plotW) * layout.span);
+  }
+});
+
+function endPointer(e) {
+  const had = pointers.delete(e.pointerId);
+  if (pointers.size < 2) lastPinchDist = 0;
+  if (!pointers.size) chartCanvas.classList.remove("dragging");
+  // a tap on a touch screen shows the tooltip
+  if (had && e.type === "pointerup" && e.pointerType !== "mouse" && !dragMoved) showHover(e);
+}
+chartCanvas.addEventListener("pointerup", endPointer);
+chartCanvas.addEventListener("pointercancel", endPointer);
+chartCanvas.addEventListener("pointerleave", (e) => {
+  if (e.pointerType === "mouse" && !pointers.size) tooltip.style.display = "none";
+});
+chartCanvas.addEventListener("dblclick", () => { view = null; drawChart(); });
+
+// ---- buttons / table ---------------------------------------------------------------------
+function viewCenter() { const [a, b] = currentView(); return (a + b) / 2; }
+document.getElementById("zoomInBtn").addEventListener("click", () => zoomAt(0.5, viewCenter()));
+document.getElementById("zoomOutBtn").addEventListener("click", () => zoomAt(2, viewCenter()));
+document.getElementById("zoomResetBtn").addEventListener("click", () => { view = null; drawChart(); });
+document.getElementById("logBtn").addEventListener("click", (e) => {
+  logY = !logY;
+  e.currentTarget.classList.toggle("active", logY);
+  drawChart();
+});
+
+document.getElementById("eventsTbody").addEventListener("click", (e) => {
+  const tr = e.target.closest("tr[data-ts]");
+  if (!tr || !mcapSeries.length) return;
+  const ts = Number(tr.dataset.ts);
+  const [minTs, maxTs] = fullRange();
+  if (!Number.isFinite(ts) || ts < minTs || ts > maxTs) return;   // no price data around this event
+  focusTs = ts;
+  setView(ts - 6 * 3600, ts + 36 * 3600);
+  chartCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 function refreshAll() {

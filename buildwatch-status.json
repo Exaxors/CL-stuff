@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T10:31:02.178Z",
-  "sourceUpdated": "2026-12-14T16:17:14Z",
+  "updatedAt": "2026-12-16T11:01:23.482Z",
+  "sourceUpdated": "2026-12-16T10:12:16Z",
   "leader": "kelvaroq (private)",
   "score": 96,
   "status": "Coming Soon",
@@ -10,12 +10,12 @@
     "kelvaroq (private)"
   ],
   "nvidia": {
-    "name": "vodka 0.7.2",
-    "score": 94,
+    "name": "larp-more-better",
+    "score": 96,
     "status": "Playable"
   },
   "amd": {
-    "name": "SHADDER (v10.0)",
+    "name": "Vesper",
     "score": 94,
     "status": "Playable"
   }

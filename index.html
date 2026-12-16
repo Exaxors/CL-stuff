@@ -514,6 +514,8 @@
   .tag-future { color: var(--gold); }
   .tag-orange { color: var(--orange); }
   .tag-amd { color: var(--amd-red); }
+  .tag-nuked { color: var(--red); }
+  .glow-box.is-nuked { background: var(--red); box-shadow: 0 0 6px rgba(255, 51, 85, 0.6); animation: none; }
 
   .card-title {
     color: var(--text-bright);
@@ -803,9 +805,9 @@ const BUILD_GUIDES = [
     badgeClass: "tag-external",
     badge2: "AMD RDNA 4",
     badge2Class: "tag-amd",
-    glowClass: "is-green",
-    badge3: "playable",
-    badge3Class: "tag-internal",
+    glowClass: "is-nuked",
+    badge3: "repo nuked",
+    badge3Class: "tag-nuked",
     title: "ReVIctory",
     description: "Source build setup for ReVIctory (AMD RX 9070 XT), FSR upscaling, in-game overlay, and troubleshooting.",
     href: "./build_guide_ReVIctory.html",

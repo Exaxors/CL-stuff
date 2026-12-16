@@ -377,7 +377,7 @@
           <li><strong>Mods causing trouble:</strong> Close the game, switch them off under <strong>Mods</strong> in the launcher, and check <strong>Console</strong> for load errors. On the command line, <code>LARP_NO_MODS=1</code> starts without them.</li>
           <li><strong>Random hitches:</strong> Search the log for <code>hitch: frame interval</code>, which lists every frame of 65 ms or more.</li>
           <li><strong>Not sure where your data / cache lives:</strong> Run <code>.\vodka.exe config</code>, it prints the active paths.</li>
-          <li><strong>On an AMD card:</strong> Radeon RDNA 2+ is experimental. Use FSR, leave the NVIDIA features off, and expect missing objects on GPUs without mesh shaders. Dark or flickering car windows are the glass shader being skipped on purpose (some drivers crash on it). If it's rough, <strong>LarpCity</strong> or <a href="./build_guide_ReVIctory.html" class="inline-link">ReVIctory</a> are the safer AMD picks.</li>
+          <li><strong>On an AMD card:</strong> Radeon RDNA 2+ is experimental. Use FSR, leave the NVIDIA features off, and expect missing objects on GPUs without mesh shaders. Dark or flickering car windows are the glass shader being skipped on purpose (some drivers crash on it). If it's rough, <a href="https://github.com/shadder6/SHADDER" target="_blank" rel="noopener noreferrer" class="inline-link">SHADDER</a> is the safer AMD pick right now (LarpCity and ReVIctory got nuked on 15.12).</li>
           <li><strong>Reporting an issue:</strong> Include your GPU, driver, CPU and RAM plus the VODKA version, and post it in the VODKA <a href="https://github.com/skuza-oss/vodka/issues" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Issues</a> or on the <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">VODKA Fluxer</a>.</li>
         </ul>
       </div>
@@ -392,7 +392,7 @@
         <ul class="info-list">
           <li><strong>What LARP is:</strong> A family of forks built on <a href="https://github.com/Marvisak/VIctory" target="_blank" rel="noopener noreferrer" class="inline-link">VIctory</a>, a D3D12 compatibility layer that runs the Xbox Series build of the game on PC. CNF started it, and none of the forks ship game files.</li>
           <li><strong>Why this guide focuses on VODKA:</strong> <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">skuza-oss/vodka</a> is currently the best-performing LARP fork and the easiest to set up. It has a real Windows installer, one launcher (Windows and Linux), a PC Setup checker, automatic shader prep, SHA-256-verified updates with one-click rollback, and native keyboard &amp; mouse (1:1 raw aim, per-vehicle controls, live <strong>F10 → Controls</strong> editor).</li>
-          <li><strong>Other forks:</strong> <strong>whiskey</strong> (a VODKA fork by nerofrizzy, same setup), <strong>GIMZZY</strong> (best visuals, slower), <strong>LarpCity</strong> (NVIDIA, AMD, Intel Arc and Linux), <strong>bandaid</strong> (good on low-end hardware) and <strong>CNF</strong> (the original). The flow is the same for all of them: download, point to your game folder, set up the NVIDIA profile, let the shaders compile, play. Fork-specific steps are in <em>Other LARP Forks</em> below.</li>
+          <li><strong>Other forks:</strong> <strong>whiskey</strong> (a VODKA fork by nerofrizzy, same setup), <strong>GIMZZY</strong> (best visuals, slower), <strong>bandaid</strong> (good on low-end hardware) and <strong>CNF</strong> (the original). <strong>LarpCity</strong> was nuked by Take-Two on 15.12 together with its 1600+ forks. The flow is the same for all of them: download, point to your game folder, set up the NVIDIA profile, let the shaders compile, play. Fork-specific steps are in <em>Other LARP Forks</em> below.</li>
           <li><strong>Upscaling &amp; Frame Gen:</strong> DLSS / FSR (mode, sharpening), native DLSS Frame Generation 2x–4x + Reflex on RTX 20/30/40/50 (via the built-in MFG-Unlocker), FSR or XeSS frame gen, and opt-in DLSS 5 Neural Rendering. Configure them in-game with <strong>F10</strong> and they're saved for the next launch.</li>
         </ul>
       </div>
@@ -589,7 +589,7 @@
     <!-- OTHER FORKS -->
     <section class="collapsible-box box-orange">
       <div class="collapsible-head">
-        <div class="collapsible-title">⇄ OTHER LARP FORKS (CNF · GIMZZY · LARPCITY · BANDAID)</div>
+        <div class="collapsible-title">⇄ OTHER LARP FORKS (CNF · GIMZZY · BANDAID)</div>
         <button type="button" class="btn toggle-box-btn" data-target="other-forks-body" data-open-label="Collapse" data-closed-label="Extend">Extend</button>
       </div>
       <div id="other-forks-body" class="collapsible-body hidden">
@@ -600,8 +600,9 @@
           <li><strong>VRAM filling up (classic forks):</strong> Lower <code>stream_budget</code> in <code>options.ini</code> (e.g. <code>2500</code> or <code>2000</code>). Set <code>keyboard = off</code> there for controller prompts.</li>
           <li><strong>Logs (classic forks):</strong> <code>larp.exe zip-logs</code> writes a sanitized <code>logs\larp-logs-*.zip</code>.</li>
           <li><strong>Updating (classic forks):</strong> Point releases only need a new <code>bin\larp.exe</code>. For major updates, unpack fresh and move <code>data\</code>, <code>cache\</code> and <code>game-dir.txt</code> over.</li>
-          <li><strong>LarpCity:</strong> Has its own builds for NVIDIA, AMD, Intel Arc and Linux on <a href="https://github.com/larpcity/larp/releases" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/larpcity/larp</a>. Use the non-<code>[Test]</code> release.</li>
-          <li><strong>Downloads:</strong> My classic package is on <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile</a>, and the community fork is on <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a> / <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">Codeberg</a>. There's also bandaid at <a href="https://github.com/dasidk/bandaid" target="_blank" rel="noopener noreferrer" class="inline-link">dasidk/bandaid</a>.</li>
+          <li><strong>GIMZZY:</strong> Own launcher since v4.8, releases on <a href="https://git.gtahub.st/gimzzy/GimzzyLarp/releases" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/gimzzy/GimzzyLarp</a>.</li>
+          <li><strong>LarpCity:</strong> Nuked by Take-Two on 15.12 (whole org incl. all forks). Old builds still run, but there are no more updates.</li>
+          <li><strong>Downloads:</strong> My classic package is on <a href="https://gofile.io/d/QE5eENAE" target="_blank" rel="noopener noreferrer" class="inline-link">Gofile</a>, and the community fork is on <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">Codeberg</a>. There's also bandaid at <a href="https://github.com/dasidk/bandaid" target="_blank" rel="noopener noreferrer" class="inline-link">dasidk/bandaid</a>.</li>
         </ul>
       </div>
     </section>
@@ -634,8 +635,7 @@
         <ul class="info-list">
           <li><strong>VODKA releases:</strong> <a href="https://github.com/skuza-oss/vodka/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/skuza-oss/vodka/releases/latest</a> · mirror: <a href="https://git.gtahub.st/skuza/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/skuza/vodka</a> (the launcher uses it when GitHub is down)</li>
           <li><strong>VODKA community:</strong> <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">Fluxer</a></li>
-          <li><strong>LarpCity:</strong> <a href="https://github.com/larpcity/larp" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/larpcity/larp</a></li>
-          <li><strong>Classic LARP:</strong> <a href="https://github.com/gamingwithhomie/larp/releases/latest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/gamingwithhomie/larp</a> · <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">codeberg</a></li>
+          <li><strong>Classic LARP:</strong> <a href="https://codeberg.org/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">codeberg.org/gamingwithhomie/larp</a> (the GitHub repo is nuked)</li>
           <li><strong>Classic LARP community channel:</strong> <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer.gg/AIsq2bg7</a></li>
         </ul>
         <div class="verify-box">
@@ -669,7 +669,7 @@
       </div>
     </section>
 
-    <div class="footer">provided by n0ne · LARP / VODKA guide · checked against VODKA v0.7.3 · <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">vodka</a> · <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">vodka fluxer</a> · <a href="https://github.com/larpcity/larp" target="_blank" rel="noopener noreferrer" class="inline-link">larpcity</a> · <a href="https://github.com/gamingwithhomie/larp" target="_blank" rel="noopener noreferrer" class="inline-link">classic larp</a> · <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer</a></div>
+    <div class="footer">provided by n0ne · LARP / VODKA guide · checked against VODKA v0.7.3 · <a href="https://github.com/skuza-oss/vodka" target="_blank" rel="noopener noreferrer" class="inline-link">vodka</a> · <a href="https://fluxer.gg/KWtkSeP9" target="_blank" rel="noopener noreferrer" class="inline-link">vodka fluxer</a> · <a href="https://git.gtahub.st/gimzzy/GimzzyLarp/releases" target="_blank" rel="noopener noreferrer" class="inline-link">gimzzy</a> · <a href="https://fluxer.gg/AIsq2bg7" target="_blank" rel="noopener noreferrer" class="inline-link">fluxer</a></div>
   </div>
 
   <div id="copy-toast" class="toast">✓ Copied to clipboard</div>

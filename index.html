@@ -1208,6 +1208,9 @@ function mountLiveTimer() {
     let diff = Math.floor((now - targetDate) / 1000);
     if (diff < 0) diff = 0;
 
+    const weeks = Math.floor(diff / (7 * 24 * 60 * 60));
+    diff -= weeks * (7 * 24 * 60 * 60);
+
     const days = Math.floor(diff / (24 * 60 * 60));
     diff -= days * (24 * 60 * 60);
 
@@ -1217,7 +1220,7 @@ function mountLiveTimer() {
     const minutes = Math.floor(diff / 60);
     const seconds = diff % 60;
 
-    timerEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    timerEl.textContent = `${weeks}w ${days}d ${hours}h ${minutes}m ${seconds}s`;
   }
 
   updateTimer();

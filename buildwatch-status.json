@@ -1,22 +1,20 @@
 {
-  "updatedAt": "2026-12-16T11:01:23.482Z",
+  "updatedAt": "2026-12-16T11:31:03.171Z",
   "sourceUpdated": "2026-12-16T10:12:16Z",
-  "leader": "kelvaroq (private)",
+  "leader": "larp-more-better",
   "score": 96,
-  "status": "Coming Soon",
-  "verified": false,
+  "status": "Playable",
+  "verified": true,
   "finished": false,
-  "comingSoon": [
-    "kelvaroq (private)"
-  ],
+  "comingSoon": [],
   "nvidia": {
     "name": "larp-more-better",
     "score": 96,
     "status": "Playable"
   },
   "amd": {
-    "name": "Vesper",
-    "score": 94,
+    "name": "vodka",
+    "score": 95,
     "status": "Playable"
   }
 }

@@ -49,43 +49,89 @@ function httpsGet(url, ip) {
   });
 }
 
-let pinnedIp;
-async function get(url) {
-  if (pinnedIp === undefined) {
-    pinnedIp = await dohLookup(new URL(url).hostname);
-    console.log(`DoH ${new URL(url).hostname} -> ${pinnedIp || "(none, using system DNS)"}`);
-  }
+// Parse a builds file: plain JSON or a JS file that sets window.BUILDWATCH_DATA
+function parseData(text) {
   try {
-    return await httpsGet(url, pinnedIp);
+    const json = JSON.parse(text);
+    const d = Array.isArray(json) ? { projects: json } : json;
+    if (d && Array.isArray(d.projects) && d.projects.length) return d;
+  } catch (_) { /* not JSON, try as JS */ }
+  try {
+    const sandbox = { window: {} };
+    sandbox.globalThis = sandbox;
+    sandbox.self = sandbox.window;
+    vm.createContext(sandbox);
+    vm.runInContext(text, sandbox, { timeout: 2000 });
+    const d = sandbox.window.BUILDWATCH_DATA || sandbox.BUILDWATCH_DATA;
+    if (d && Array.isArray(d.projects) && d.projects.length) return d;
+  } catch (_) { /* not usable */ }
+  return null;
+}
+
+// Try one host route (pinned DoH IP or system DNS): read the HTML, then every
+// candidate data file (script srcs that look like data first, then known paths)
+async function loadFrom(ip, label, diag) {
+  let html;
+  try {
+    html = await httpsGet(BASE, ip);
   } catch (err) {
-    if (!pinnedIp) throw err;
-    console.warn(`Pinned IP failed (${err.message}), retrying with system DNS`);
-    return httpsGet(url, null);
+    diag.push(`[${label}] HTML failed: ${err.message}`);
+    return { data: null, reachable: false };
   }
+  const srcs = [...html.matchAll(/<script[^>]*\ssrc=["']([^"']+)["']/gi)].map((m) => m[1]);
+  const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || "(no title)";
+  diag.push(`[${label}] HTML ${html.length} bytes, title "${title.trim()}", scripts: ${srcs.join(", ") || "(none)"}`);
+
+  // Inline data in the HTML itself
+  const inline = parseData((html.match(/window\.BUILDWATCH_DATA\s*=[\s\S]*?<\/script>/i) || [""])[0].replace(/<\/script>$/i, ""));
+  if (inline) return { data: inline, reachable: true, from: `${label} inline` };
+
+  const local = srcs.filter((u) => !/^https?:/i.test(u) || u.includes("buildwatch.online"));
+  const candidates = [
+    ...local.filter((u) => /build|data/i.test(u)),
+    "builds.js", "builds.json", "data/builds.json", "api/builds",
+    ...local.filter((u) => !/build|data/i.test(u))
+  ];
+  for (const c of [...new Set(candidates)]) {
+    const url = new URL(c, BASE).toString();
+    try {
+      const data = parseData(await httpsGet(url, ip));
+      if (data) return { data, reachable: true, from: `${label} ${url}` };
+    } catch (_) { /* next candidate */ }
+  }
+  diag.push(`[${label}] no BUILDWATCH_DATA in: ${[...new Set(candidates)].join(", ")}`);
+  diag.push(`[${label}] HTML start: ${html.slice(0, 300).replace(/\s+/g, " ")}`);
+  return { data: null, reachable: true };
 }
 
 (async () => {
-  let html;
-  try {
-    html = await get(BASE);
-  } catch (err) {
-    // Site unreachable (DNS/connection/HTTP error): keep the last snapshot and exit cleanly.
-    // Next run retries automatically, so it picks up again once BuildWatch is back online.
-    console.log(`::warning::BuildWatch unreachable (${err.message}) - keeping last snapshot`);
-    return;
+  const diag = [];
+  const ip = await dohLookup(new URL(BASE).hostname);
+  console.log(`DoH ${new URL(BASE).hostname} -> ${ip || "(none)"}`);
+
+  // Pinned IP first (dodges stale runner DNS), then system DNS (in case the site moved)
+  const routes = ip ? [[ip, "doh " + ip], [null, "system dns"]] : [[null, "system dns"]];
+  let result = { data: null, reachable: false };
+  let anyReachable = false;
+  for (const [routeIp, label] of routes) {
+    result = await loadFrom(routeIp, label, diag);
+    anyReachable = anyReachable || result.reachable;
+    if (result.data) break;
   }
-  const m = html.match(/src=["']([^"']*builds\.js[^"']*)["']/i);
-  if (!m) throw new Error("builds.js not found in BuildWatch HTML");
 
-  const js = await get(new URL(m[1], BASE).toString());
-  const sandbox = { window: {} };
-  sandbox.globalThis = sandbox;
-  vm.createContext(sandbox);
-  vm.runInContext(js, sandbox, { timeout: 2000 });
-
-  const data = sandbox.window.BUILDWATCH_DATA || sandbox.BUILDWATCH_DATA;
-  const projects = data && Array.isArray(data.projects) ? data.projects : [];
-  if (!projects.length) throw new Error("BUILDWATCH_DATA.projects empty / missing");
+  if (!result.data) {
+    diag.forEach((l) => console.log(l));
+    if (!anyReachable) {
+      // Site unreachable: keep the last snapshot and exit cleanly, next run retries
+      console.log("::warning::BuildWatch unreachable - keeping last snapshot");
+      return;
+    }
+    // Reachable but no data: BuildWatch changed its structure -> fail on purpose (see log above)
+    throw new Error("BuildWatch reachable but no build data found (structure changed?)");
+  }
+  console.log(`Data from: ${result.from}`);
+  const data = result.data;
+  const projects = data.projects;
 
   const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
   const statusOf = (p) => (p.comingSoon ? "Coming Soon" : String(p.status || "").trim() || null);

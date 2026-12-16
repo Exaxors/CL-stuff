@@ -379,7 +379,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 16.12.2026 · 06:13 UTC</div>
+        <div class="update-date">LATEST UPDATE: 16.12.2026 · 17:37 UTC</div>
       </div>
     </div>
 
@@ -392,7 +392,26 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. vodka/larp -->
+      <!-- 1. larp more better -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" target="_blank">larp more better (v0.6.2)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · BUILDWATCH #1</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          The new #1 and BuildWatch's leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier.
+        </div>
+        <div class="lb-actions">
+          <a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+        </div>
+      </div>
+
+      <!-- 2. vodka/larp -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
@@ -405,7 +424,7 @@
           </div>
         </div>
         <div class="lb-desc">
-          Currently the best performing LARP build out there and the easiest to get running. Outperforms the other LARP forks in both framerate and setup simplicity — this is the one I'd recommend first right now.
+          Right behind larp more better now and still really easy to get running. Installer, launcher and PC Setup do most of the work for you, and it's the AMD lead on BuildWatch at the moment.
         </div>
         <div class="lb-actions">
           <a href="https://github.com/skuza-oss/vodka" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
@@ -413,7 +432,7 @@
         </div>
       </div>
 
-      <!-- 2. whiskey/larp (fork of vodka) -->
+      <!-- 3. whiskey/larp (fork of vodka) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
@@ -426,14 +445,34 @@
           </div>
         </div>
         <div class="lb-desc">
-          A fork of vodka and right behind it — same easy setup and solid performance, sits at #2 for now.
+          A fork of vodka and right behind it — same easy setup and solid performance.
         </div>
         <div class="lb-actions">
           <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
         </div>
       </div>
 
-      <!-- 3. gimzzy/larp (v4.8) -->
+      <!-- 4. Kelvaroq -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://kelvaroq.eu/" target="_blank">Kelvaroq</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA</span>
+            <span class="card-tag tag-amd">AMD</span>
+            <span class="card-tag tag-status">PLAYABLE · NOT TESTED BY ME</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Finally released after the github takedown, own Rust D3D12 runtime from Stellarr Studio, no LARP fork. Haven't tested it myself yet, but from what I've seen it's playable and runs worse than vodka, so it sits behind the LARP forks for now. Official signed builds only come from kelvaroq.eu, anything else is fake.
+        </div>
+        <div class="lb-actions">
+          <a href="https://kelvaroq.eu/" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">KELVAROQ SITE ↗</a>
+        </div>
+      </div>
+
+      <!-- 5. gimzzy/larp (v4.8) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
@@ -454,7 +493,7 @@
         </div>
       </div>
 
-      <!-- 4. bandaid/larp (v1.0.7) -->
+      <!-- 6. bandaid/larp (v1.0.7) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
@@ -566,7 +605,7 @@
     </div>
 
     <!-- COMING SOON SECTION (grey, auto-hides once BuildWatch no longer lists the build as coming soon) -->
-    <div id="coming-soon-section">
+    <div id="coming-soon-section" style="display:none">
     <div class="section-label">
       <span class="glow-box is-grey"></span> Coming Soon (Confirmed legit by BuildWatch)
     </div>
@@ -575,33 +614,7 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- Kelvaroq -->
-      <div class="lb-card soon" data-bw-match="kelvaroq">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">??</span>
-            <span class="lb-title"><a href="https://kelvaroq.eu/" target="_blank">Kelvaroq (private)</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA</span>
-            <span class="card-tag tag-amd">AMD</span>
-            <span class="card-tag tag-soon">COMING SOON · PRIVATE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          the one everyone's waiting on lmao, Stellarr Studio (french studio) got their github repo nuked by take-two on dec 3 and went fully private + self-hosted after that, own Rust D3D12 runtime, no larp fork. buildwatch benchmarked it and has it estimated at 96% which would be #1 overall, claims fixed unified memory and 1:1 series x visual parity with every shader translated, can't test it myself obviously so take it with a grain of salt until it actually drops
-        </div>
-        <div class="lb-notes">
-          <em>BuildWatch (estimated):</em> 96% · Avg FPS: 27 (RTX 5060 Ti, DLSS Quality) · Stability: 93% · Graphics: 97% · Story: 100%
-        </div>
-        <div class="lb-notes">
-          <em>How to get it:</em> playtest applications on kelvaroq.eu/apply, builds drop first on their <a href="https://fluxer.gg/k4YJYj37" target="_blank" style="color: var(--cyan);">Fluxer</a>, official signed builds only from kelvaroq.eu (anything else is fake)
-        </div>
-        <div class="lb-actions">
-          <a href="https://kelvaroq.eu/" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">KELVAROQ SITE ↗</a>
-          <a href="https://kelvaroq.eu/apply" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">PLAYTEST ↗</a>
-        </div>
-      </div>
+      <!-- add coming-soon cards here (data-bw-match="name"), then remove style="display:none" above -->
 
     </div>
     </div>
@@ -658,7 +671,7 @@
               <li><code>ByBogdy/victory-bogdy</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>)</li>
               <li><code>claytonblythe/Native-Victory-macOS</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>)</li>
               <li><code>sebbeeee/foxhound</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>)</li>
-              <li><code>stellarr-studio/kelvaroq</code> — DMCA / Nuked, now private (see Coming Soon) (<code>2026-12-03-take-two.md</code>; builds on <code>fxceless/victory-fork</code>)</li>
+              <li><code>stellarr-studio/kelvaroq</code> — DMCA / Nuked, now released self-hosted on kelvaroq.eu (<code>2026-12-03-take-two.md</code>; builds on <code>fxceless/victory-fork</code>)</li>
               <li><code>realblastex/flamingo</code> — DMCA / Nuked</li>
               <li><code>XaviFortes/VIctory-RDNA</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>)</li>
               <li><code>XaviFortes/Copperframe</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>; XaviFortes intended to continue the project in this repository per README before takedown)</li>
@@ -697,7 +710,7 @@
         card.style.display = stillSoon ? "" : "none";
         if (stillSoon) visible++;
       });
-      if (!visible) section.style.display = "none";
+      section.style.display = visible ? "" : "none";
     } catch (err) {
       console.warn("coming soon check failed:", err);
     }

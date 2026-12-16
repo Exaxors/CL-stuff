@@ -161,7 +161,7 @@ async function loadFrom(ip, label, diag) {
     score: num(top.score),
     status: statusOf(top),
     verified: top.verified === true,
-    finished: num(top.score) >= 100,
+    finished: num(top.score) >= 100 || /finish|complete/i.test(String(top.status || "")),
     comingSoon: projects.filter((p) => p.comingSoon).map((p) => p.name),
     nvidia: vendorLead("nvidia"),
     amd: vendorLead("amd")

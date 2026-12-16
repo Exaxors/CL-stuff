@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="./icon.ico" type="image/ico" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n0ne · Supported Mods</title>
+<!-- CRT Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #00050d;
+    --card: #00102b;
+    --card-2: #00173d;
+    --border: #003299;
+    --neon: #0064ec;
+    --green: #60c33a;
+    --red: #ff3355;
+    --gold: #f5c542;
+    --cyan: #34d6d6;
+    --orange: #ff944d;
+    --amd-red: #ed1c24;
+    --text: #a0b0c8;
+    --text-bright: #d6efc1;
+    --text-dim: #6a7a90;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", "Lucida Console", monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem;
+    line-height: 1.4;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      rgba(0, 0, 0, 0.04) 4px,
+      rgba(0, 0, 0, 0.04) 8px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .wrapper {
+    width: 95vw;
+    max-width: 1000px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 0 50px rgba(0, 100, 236, 0.1);
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .header h1 {
+    font-family: 'VT323', monospace;
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--neon);
+    text-shadow: 0 0 10px rgba(0, 100, 236, 0.6);
+    margin-bottom: 0.2rem;
+    line-height: 1;
+  }
+
+  .header .sub {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    background: var(--card-2);
+    color: var(--text-bright);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); background: #001f54; }
+
+  .intro-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+
+  .intro-rig {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .intro-rig strong {
+    color: var(--text-bright);
+  }
+
+  .update-date {
+    font-family: 'VT323', monospace;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 1rem;
+    margin-top: 1.5rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .section-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+    padding-left: 20px;
+    line-height: 1.4;
+  }
+
+  .glow-box {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  .glow-box.is-green {
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(96, 195, 58, 0.8);
+    animation: blink 2.6s ease-in-out infinite;
+  }
+
+  .glow-box.is-gold { background: var(--gold); box-shadow: 0 0 8px rgba(245, 197, 66, 0.8); animation: blink 2.6s ease-in-out infinite; }
+  .glow-box.is-orange { background: var(--orange); box-shadow: 0 0 8px rgba(255, 148, 77, 0.8); animation: blink 2.2s ease-in-out infinite; }
+  .glow-box.is-red { background: var(--red); box-shadow: 0 0 8px rgba(255, 51, 85, 0.8); animation: blink 1.2s ease-in-out infinite; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+  }
+
+  .leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lb-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .lb-card.playable {
+    border-color: var(--green);
+    background: rgba(96, 195, 58, 0.05);
+    box-shadow: 0 0 15px rgba(96, 195, 58, 0.1);
+  }
+
+  .lb-card.soon {
+    border-color: var(--text-dim);
+    border-style: dashed;
+    background: rgba(106, 122, 144, 0.06);
+  }
+
+  .glow-box.is-grey { background: var(--text-dim); box-shadow: 0 0 8px rgba(106, 122, 144, 0.8); animation: blink 3s ease-in-out infinite; }
+  .tag-soon { color: var(--text-dim); }
+
+  .lb-card.dead {
+    opacity: 0.8;
+    border-color: var(--text-dim);
+  }
+
+  .lb-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lb-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lb-rank {
+    font-family: 'VT323', monospace;
+    font-size: 2.2rem;
+    color: var(--neon);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 5px rgba(0, 100, 236, 0.4);
+  }
+
+  .lb-title {
+    color: var(--text-bright);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .lb-title a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--cyan);
+  }
+  .lb-title a:hover { color: var(--cyan); }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+  }
+
+  /* Consistent Tag Color System */
+  .tag-nvidia { color: var(--green); }          /* NVIDIA-leaning builds */
+  .tag-amd { color: var(--amd-red); }           /* AMD-leaning builds */
+  .tag-allrounder { color: var(--cyan); }       /* All-rounder / multi-target builds */
+  .tag-emulator { color: var(--orange); }       /* Emulator builds */
+  .tag-status { color: var(--gold); }           /* Testing / borderline / stalled / revived status */
+  .tag-guide { color: #9ab8ff; }                /* Build guide available */
+  .tag-dead { color: var(--text-dim); }         /* Abandoned / rebrands */
+  .tag-dmca { color: var(--red); }              /* Nuked / DMCA */
+
+  .lb-desc {
+    font-size: 0.78rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .lb-notes {
+    background: var(--card);
+    border-left: 2px solid var(--text-dim);
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+  }
+
+  .lb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .dmca-repo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+  }
+
+  .dmca-repo-list li {
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .dmca-repo-list code {
+    color: var(--text-bright);
+    font-family: inherit;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+    padding-top: 0.8rem;
+    margin-top: 2rem;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .wrapper { padding: 1rem; width: 100%; }
+    .header h1 { font-size: 1.8rem; }
+    .lb-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <div>
+        <h1>SUPPORTED MODS</h1>
+        <div class="sub">MODS THAT RUN ON THE CURRENT BUILDS · TEST PAGE, NOT LINKED YET</div>
+      </div>
+      <div class="btn-group">
+        <a href="./index.html" class="btn">← BACK TO HUB</a>
+      </div>
+    </header>
+
+    <div class="intro-box">
+      <p>
+        Mods that work on the current builds (mainly LARP / VODKA, and most likely larp more better too). Descriptions are pulled from each mod's own README, so check the release notes before updating and always grab them from the official release pages linked here.
+      </p>
+      <p style="margin-top: 0.5rem;">
+        Most of them need a mod loader (ViceHook or VISE) in your <code>mods</code> folder. Kerosene ships its own ViceHook, so if you install that first the others usually just work.
+      </p>
+      <p style="margin-top: 0.5rem;">
+        <strong>larp more better:</strong> none of these mods list it officially yet, but it uses the same LARP layout (<code>bin\larp.exe</code>) and has its own plugin loader, so the LARP versions should work. Not confirmed by the mod authors though, so if something breaks that's probably why.
+      </p>
+    </div>
+
+    <div class="section-label">
+      <span class="glow-box is-green"></span> Supported Mods
+    </div>
+    <div class="leaderboard-list">
+
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/ACDevkit/Kerosene/releases/latest" target="_blank" rel="noopener noreferrer">Kerosene (v0.13.0-alpha)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-allrounder">MOD MENU</span>
+            <span class="card-tag tag-allrounder">LARP · VODKA · VICTORY</span>
+            <span class="card-tag tag-status">ALPHA</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Story-mode mod menu built on the ViceHook SDK, offline only. Weapon customization (every part, finish and camo on 85 guns), every weapon in the game incl. unique variants, an item spawner for all 1,627 items, search + favorites, vehicle pictures and a weather fix. Also ships its own ViceHook, which other mods can use as their loader.
+        </div>
+        <div class="lb-notes"><em>Works with:</em> LARP and its forks (GIMZZY, bandaid, …), VODKA, VIctory, foxhound, Ocean Drive, darner. Two zips: <code>-larp</code> for LARP / VODKA, <code>-victory-darner</code> for the rest. <code>install.bat</code> finds your game and tells you if you grabbed the wrong one.</div>
+        <div class="lb-actions">
+          <a href="https://github.com/ACDevkit/Kerosene/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="https://kerosene.gg/" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">SITE &amp; DOCS ↗</a>
+        </div>
+      </div>
+
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/SirReborn/wardrobe-studio/releases/latest" target="_blank" rel="noopener noreferrer">Wardrobe Studio (v1.0.2)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-allrounder">NPC CLOTHING</span>
+            <span class="card-tag tag-allrounder">VODKA · LARPCITY</span>
+            <span class="card-tag tag-status">STORY MODE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Try on NPC clothing as Jason or Lucia right in the game's own wardrobe page (new Wardrobe row in the pause menu). Over 24,000 added pieces and 2,300+ complete outfits, all free, hand-reviewed, renamed and re-sorted into proper categories (costumes, crop tops, piercings, badges …). Keep what you like and it waits in your safehouse wardrobe.
+        </div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 with VODKA (or LarpCity), plus a mod loader in your <code>mods</code> folder: ViceHook (or the copy that comes with Kerosene) or VISE 0.6.0+. No game files included, the setup builds the wardrobe from your own copy (~2.5 GB free space during install).</div>
+        <div class="lb-actions">
+          <a href="https://github.com/SirReborn/wardrobe-studio/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+        </div>
+      </div>
+
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/embrayage/VI-Stance/releases" target="_blank" rel="noopener noreferrer">VI-Stance (v0.8.4-alpha.1)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-allrounder">VEHICLE STANCE</span>
+            <span class="card-tag tag-allrounder">LARP RUNNERS</span>
+            <span class="card-tag tag-status">ALPHA</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Stance your cars: ride height, camber, track width, wheel diameter and wheel width per axle, live from an F6 panel (or an optional in-game phone app). Save up to three presets, Airfit mode animates between them when you start / stop / park, and Static mode keeps the stance and only changes suspension behaviour. Saved cars get their stance before you even get in.
+        </div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1, VISE (v0.3.2 or compatible) with the official Luau plugin, and <code>enable_overlay</code> + <code>enable_luau_watch</code> set in <code>vise.ini</code>. Extract next to the runner exe (normally <code>Larp/bin/</code>). Still alpha, the physical travel limit is experimental.</div>
+        <div class="lb-actions">
+          <a href="https://github.com/embrayage/VI-Stance/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      provided by n0ne · no automated fetching · manual curation
+    </div>
+  </div>
+</body>
+</html>

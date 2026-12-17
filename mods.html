@@ -4,7 +4,7 @@
 <link rel="icon" href="./icon.ico" type="image/ico" />
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>n0ne · Recommended Mods</title>
+<title>n0ne · Tools &amp; Mods</title>
 <!-- CRT Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -360,8 +360,8 @@
   <div class="wrapper">
     <header class="header">
       <div>
-        <h1>RECOMMENDED MODS</h1>
-        <div class="sub">MODS THAT RUN ON THE CURRENT BUILDS</div>
+        <h1>TOOLS &amp; MODS</h1>
+        <div class="sub">TOOLS AND MODS THAT RUN ON THE CURRENT BUILDS</div>
       </div>
       <div class="btn-group">
         <a href="./index.html" class="btn">← BACK TO HUB</a>
@@ -376,12 +376,15 @@
         Most of them need a mod loader (ViceHook or VISE) in your <code>mods</code> folder. Kerosene ships its own ViceHook, so if you install that first the others usually just work.
       </p>
       <p style="margin-top: 0.5rem;">
+        <strong>Heads up, F10:</strong> VODKA's settings menu, larp more better's quick menu and VISE's shared mods hub all sit on F10. If two of them pop up at once, change the key in one of them (VISE: <code>vise.ini</code> / VISE Menu settings).
+      </p>
+      <p style="margin-top: 0.5rem;">
         <strong>larp more better:</strong> none of these mods list it officially yet, but it uses the same LARP layout (<code>bin\larp.exe</code>) and has its own plugin loader, so the LARP versions should work. Not confirmed by the mod authors though, so if something breaks that's probably why.
       </p>
     </div>
 
     <div class="section-label">
-      <span class="glow-box is-green"></span> Recommended Mods
+      <span class="glow-box is-green"></span> Tools
     </div>
     <div class="leaderboard-list">
 
@@ -403,6 +406,32 @@
           <a href="https://github.com/VIrage-bench/VIrage/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
           <a href="https://github.com/VIrage-bench/VIrage" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
         </div>
+    </div>
+
+    <div class="section-label">
+      <span class="glow-box is-green"></span> Mods
+    </div>
+    <div class="leaderboard-list">
+
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/letilav0/VISE/releases/latest" target="_blank" rel="noopener noreferrer">VISE (v0.7.1)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-allrounder">MOD LOADER + MENU</span>
+            <span class="card-tag tag-allrounder">45+ RUNNERS</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          The base most other mods sit on. VISE (VI Script Extender) loads <code>.asi</code> plugins and hot-reloading <code>.luau</code> scripts, has ViceHook / ScriptHook-VI compatibility built in (so Kerosene runs on it) and a <code>mods/</code> folder for loose file overrides. It also comes with its own trainer menu: 400+ vehicles incl. My Garage, 117 weapons, story flow / mission skip, NPC model changer and wardrobe, free-cam / photo mode, money, wanted level and more, in 9 languages.
+        </div>
+        <div class="lb-notes"><em>Works with:</em> VODKA (0.7.0+ even has a built-in <strong>Mods → VISE</strong> tab), GIMZZY, CNF and most other LARP / VIctory forks, also Linux. larp more better isn't listed officially, but it has the same <code>bin\larp.exe</code> layout, so it should work too. <em>Install:</em> grab <code>VISE-Runner-Bundle-*-windows-x64.zip</code>, extract it and run <code>Install-VISE.cmd</code>, it finds your runner by itself and lets you pick your trainer: <strong>VISE Menu</strong>, <strong>Kerosene + VISE Menu</strong> or <strong>Kerosene only</strong> (Kerosene comes bundled in the release, so that's the easiest way to install it). Everything lands next to the runner exe: <code>.asi</code> mods go in <code>plugins\</code>, <code>.luau</code> in <code>scripts\</code>, file overrides in <code>mods\</code>. <em>Opens with:</em> <strong>Insert</strong> for the VISE Menu (F4 if you upgraded from an older VISE), LB + D-Pad Right on a pad. <strong>F10</strong> opens the shared mods hub (LB + RB), see the F10 note above. Don't put another loader's <code>xinput1_4.dll</code> over VISE's. After the first start a <code>vise.log</code> next to the exe shows if it loaded.</div>
+        <div class="lb-actions">
+          <a href="https://github.com/letilav0/VISE/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="https://github.com/letilav0/VISE" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+        </div>
+      </div>
       </div>
 
       <div class="lb-card playable">
@@ -419,7 +448,7 @@
         <div class="lb-desc">
           Story-mode mod menu built on the ViceHook SDK, offline only. Weapon customization (every part, finish and camo on 85 guns), every weapon in the game incl. unique variants, an item spawner for all 1,627 items, search + favorites, vehicle pictures and a weather fix. Also ships its own ViceHook, which other mods can use as their loader.
         </div>
-        <div class="lb-notes"><em>Works with:</em> LARP and its forks (GIMZZY, bandaid, …), VODKA, VIctory, foxhound, Ocean Drive, darner. Two zips: <code>-larp</code> for LARP / VODKA, <code>-victory-darner</code> for the rest. <code>install.bat</code> finds your game and tells you if you grabbed the wrong one.</div>
+        <div class="lb-notes"><em>Works with:</em> LARP and its forks (GIMZZY, bandaid, …), VODKA, VIctory, foxhound, Ocean Drive, darner. Two zips: <code>-larp</code> for LARP / VODKA, <code>-victory-darner</code> for the rest. <code>install.bat</code> finds your game and tells you if you grabbed the wrong one. Easier: pick <strong>Kerosene</strong> in the VISE installer and it gets installed together with VISE. <em>Opens with:</em> <strong>F4</strong> on LARP / VODKA / GIMZZY / bandaid (F7 on VIctory, foxhound, Ocean Drive · F6 on darner), RB + D-Pad Left on a pad. Change it in Settings &gt; Hotkeys.</div>
         <div class="lb-actions">
           <a href="https://github.com/ACDevkit/Kerosene/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
           <a href="https://kerosene.gg/" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">SITE &amp; DOCS ↗</a>
@@ -440,7 +469,7 @@
         <div class="lb-desc">
           Try on NPC clothing as Jason or Lucia right in the game's own wardrobe page (new Wardrobe row in the pause menu). Over 24,000 added pieces and 2,300+ complete outfits, all free, hand-reviewed, renamed and re-sorted into proper categories (costumes, crop tops, piercings, badges …). Keep what you like and it waits in your safehouse wardrobe.
         </div>
-        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 with VODKA (or LarpCity), plus a mod loader in your <code>mods</code> folder: ViceHook (or the copy that comes with Kerosene) or VISE 0.6.0+. No game files included, the setup builds the wardrobe from your own copy (~2.5 GB free space during install).</div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 with VODKA (or LarpCity), plus a mod loader in your <code>mods</code> folder: ViceHook (or the copy that comes with Kerosene) or VISE 0.6.0+. No game files included, the setup builds the wardrobe from your own copy (~2.5 GB free space during install). <em>Opens with:</em> pause menu → <strong>Wardrobe</strong> row.</div>
         <div class="lb-actions">
           <a href="https://github.com/SirReborn/wardrobe-studio/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
         </div>
@@ -460,7 +489,7 @@
         <div class="lb-desc">
           Stance your cars: ride height, camber, track width, wheel diameter and wheel width per axle, live from an F6 panel (or an optional in-game phone app). Save up to three presets, Airfit mode animates between them when you start / stop / park, and Static mode keeps the stance and only changes suspension behaviour. Saved cars get their stance before you even get in.
         </div>
-        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1, VISE (v0.3.2 or compatible) with the official Luau plugin, and <code>enable_overlay</code> + <code>enable_luau_watch</code> set in <code>vise.ini</code>. Extract next to the runner exe (normally <code>Larp/bin/</code>). Still alpha, the physical travel limit is experimental.</div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1, VISE (v0.3.2 or compatible) with the official Luau plugin, and <code>enable_overlay</code> + <code>enable_luau_watch</code> set in <code>vise.ini</code>. Extract next to the runner exe (normally <code>Larp/bin/</code>). Still alpha, the physical travel limit is experimental. <em>Opens with:</em> <strong>F6</strong> (Escape or B on a pad closes it), or the Stance app on the in-game phone.</div>
         <div class="lb-actions">
           <a href="https://github.com/embrayage/VI-Stance/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
         </div>
@@ -480,7 +509,7 @@
         <div class="lb-desc">
           Buy and furnish your own homes in free roam. 13 homes up for sale, lock doors, reserve a parking spot, sell a home again for credit and change the prices in the settings. Furnishing comes with 400+ pieces you place with the mouse. Opens from the pause menu under Settings.
         </div>
-        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 on VODKA 0.7.6 (RC10) or LarpCity 1.3.1 NVIDIA, Windows 64-bit with WebView2. ViceHook is optional. Download <strong>both</strong> zips from the releases page into the same new folder, close the game, run <code>Homestead.exe</code> (unsigned, so Windows may warn you) and let setup find your game. Buying works on pad, furnishing needs keyboard + mouse. It's a release candidate, so back up your save folder first.</div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 on VODKA 0.7.6 (RC10) or LarpCity 1.3.1 NVIDIA, Windows 64-bit with WebView2. ViceHook is optional. Download <strong>both</strong> zips from the releases page into the same new folder, close the game, run <code>Homestead.exe</code> (unsigned, so Windows may warn you) and let setup find your game. Buying works on pad, furnishing needs keyboard + mouse. It's a release candidate, so back up your save folder first. <em>Opens with:</em> pause menu → <strong>Settings</strong> → Homestead.</div>
         <div class="lb-actions">
           <a href="https://git.gtahub.st/seven/homestead/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
         </div>

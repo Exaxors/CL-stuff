@@ -580,6 +580,19 @@
     margin-top: 0.16rem;
   }
 
+  /* Mobile: legal notice moves above the footer text instead of overlapping it */
+  @media (max-width: 700px) {
+    .footer {
+      padding-left: 1.6rem;
+      padding-right: 1.6rem;
+    }
+    .footer-left-btns {
+      position: static;
+      justify-content: center;
+      margin-bottom: 0.35rem;
+    }
+  }
+
   @media (max-width: 1200px) {
     .wrapper { width: 95vw; }
     .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -488,22 +488,24 @@ const ZONES = [
   ["fast-drive", "Fast drive", "172 s · 180 km/h"]
 ];
 const BUILDS = [
-  { name: "larp more better", short: "LMB", version: "v0.7.0-hotfix2", date: "19.12.2026", virage: "0.7.2", note: "median of 3",
+  { name: "larp more better", short: "LMB", version: "v0.7.0-hotfix2", date: "19.12.2026", virage: "0.7.2", note: "median of 3, DLSS Performance",
     url: "https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.7.0-hotfix2",
     fps: 15.82, p99: 80.89,
     zones: { "abismo-key-road": [17.91, 71.55], "vice-city-downtown-1": [16.71, 70.17], "atlantic-coast": [15.18, 78.92], "port-gellhorn-road": [16.01, 71.64], "jason-house": [16.03, 76.01], "fast-drive": [14.83, 86.11] },
     runs: ["complete", "contaminated", "contaminated"] },
-  { name: "VODKA", short: "VODKA", version: "0.8.1", date: "19.12.2026", virage: "0.7.2", note: "median of 3",
+  { name: "VODKA", short: "VODKA", version: "0.8.1", date: "19.12.2026", virage: "0.7.2", note: "median of 3, DLSS Balanced",
     url: "https://github.com/skuza-oss/vodka/releases",
     fps: 13.13, p99: 111.75,
     zones: { "abismo-key-road": [13.88, 81.94], "vice-city-downtown-1": [13.58, 103.06], "atlantic-coast": [12.74, 89.94], "port-gellhorn-road": [13.55, 83.13], "jason-house": [13.71, 90.68], "fast-drive": [12.56, 116.85] },
     runs: ["complete", "complete", "complete"] },
   { name: "tequila (DLSS)", short: "TEQ DLSS", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "1 run, DLSS Quality",
+    rig: { name: "tequila", note: "3 runs: 1 contaminated to hell (dropped), 1 DLSS Quality, 1 XeSS Ultra Quality" },
     url: "https://github.com/recompdev/tequila",
     fps: 18.72, p99: 107.70,
     zones: { "abismo-key-road": [21.48, 58.47], "vice-city-downtown-1": [20.31, 59.66], "atlantic-coast": [18.15, 66.91], "port-gellhorn-road": [19.97, 58.89], "jason-house": [19.71, 66.98], "fast-drive": [16.76, 126.34] },
     runs: ["contaminated"] },
   { name: "tequila (XeSS)", short: "TEQ XESS", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "1 run, XeSS Ultra Quality", color: "#dcc2ff",
+    rig: false,
     url: "https://github.com/recompdev/tequila",
     fps: 15.52, p99: 152.42,
     zones: { "abismo-key-road": [18.86, 64.72], "vice-city-downtown-1": [17.98, 67.40], "atlantic-coast": [16.24, 73.63], "port-gellhorn-road": [17.86, 64.10], "jason-house": [16.05, 82.76], "fast-drive": [12.42, 176.85] },
@@ -521,8 +523,9 @@ const BUILDS = [
   const dates = [...new Set(B.map(b => b.date))];
 
   document.getElementById("bm-sub").textContent = "VIRAGE v" + [...new Set(B.map(b => b.virage))].join(" / v") + " · REFERENCE TRACK · " + dates.join(" / ");
-  document.getElementById("bm-builds").innerHTML = B.map(b =>
-    `<span class="bl"><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="inline-link" style="color:${b.color}">${esc(b.name)} ${esc(b.version)}</a> <small style="color:var(--text-dim)">· ${esc(b.note)} · benched ${esc(b.date)}</small></span>`).join("");
+  /* rig list: one line per build; `rig: {name, note}` overrides, `rig: false` hides a second entry of the same build */
+  document.getElementById("bm-builds").innerHTML = B.filter(b => b.rig !== false).map(b => { const r = b.rig || {};
+    return `<span class="bl"><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="inline-link" style="color:${b.color}">${esc(r.name || b.name)} ${esc(b.version)}</a> <small style="color:var(--text-dim)">· ${esc(r.note || b.note)} · benched ${esc(b.date)}</small></span>`; }).join("");
 
   document.getElementById("bm-tiles").innerHTML = B.map(b => {
     const diff = b.fps === best ? "fastest" : `${Math.round((b.fps / best - 1) * 100)}% vs. fastest`;

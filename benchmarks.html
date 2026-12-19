@@ -457,7 +457,7 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila from 2560×1440 (DLSS Quality or XeSS Ultra Quality, ray reconstruction on, full textures). So tequila rendered the most pixels of the three and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
+    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila from 2560×1440 (DLSS Quality, full textures). So tequila rendered the most pixels of the three and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>AVG FPS PER ZONE</h3>
@@ -469,7 +469,7 @@
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
       <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). larp more better and VODKA: median of 3 runs. tequila: one run per upscaler (a first run was dropped because the settings changed mid-run). 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). Every build: median of 3 runs on the same settings. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
     </div>
 
     <div class="footer">provided by n0ne · benchmarks on my own rig unless noted</div>
@@ -498,18 +498,11 @@ const BUILDS = [
     fps: 13.13, p99: 111.75,
     zones: { "abismo-key-road": [13.88, 81.94], "vice-city-downtown-1": [13.58, 103.06], "atlantic-coast": [12.74, 89.94], "port-gellhorn-road": [13.55, 83.13], "jason-house": [13.71, 90.68], "fast-drive": [12.56, 116.85] },
     runs: ["complete", "complete", "complete"] },
-  { name: "tequila (DLSS)", short: "TEQ DLSS", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "1 run, DLSS Quality",
-    rig: { name: "tequila", note: "3 runs: 1 contaminated to hell (dropped), 1 DLSS Quality, 1 XeSS Ultra Quality" },
+  { name: "tequila", short: "TEQUILA", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "median of 3, DLSS Quality",
     url: "https://github.com/recompdev/tequila",
-    fps: 18.72, p99: 107.70,
-    zones: { "abismo-key-road": [21.48, 58.47], "vice-city-downtown-1": [20.31, 59.66], "atlantic-coast": [18.15, 66.91], "port-gellhorn-road": [19.97, 58.89], "jason-house": [19.71, 66.98], "fast-drive": [16.76, 126.34] },
-    runs: ["contaminated"] },
-  { name: "tequila (XeSS)", short: "TEQ XESS", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "1 run, XeSS Ultra Quality", color: "#dcc2ff",
-    rig: false,
-    url: "https://github.com/recompdev/tequila",
-    fps: 15.52, p99: 152.42,
-    zones: { "abismo-key-road": [18.86, 64.72], "vice-city-downtown-1": [17.98, 67.40], "atlantic-coast": [16.24, 73.63], "port-gellhorn-road": [17.86, 64.10], "jason-house": [16.05, 82.76], "fast-drive": [12.42, 176.85] },
-    runs: ["contaminated"] }
+    fps: 18.35, p99: 116.89,
+    zones: { "abismo-key-road": [21.33, 58.61], "vice-city-downtown-1": [20.30, 61.78], "atlantic-coast": [17.93, 67.97], "port-gellhorn-road": [19.85, 61.31], "jason-house": [19.71, 67.76], "fast-drive": [16.02, 152.55] },
+    runs: ["contaminated", "contaminated", "complete"] }
 ];
 
 (function render() {

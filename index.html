@@ -622,9 +622,40 @@
     .header h1 { font-size: 1.58rem; word-break: break-word; }
     .core-grid { grid-template-columns: 1fr; }
   }
+  /* one-time first-visit disclaimer */
+  .first-visit { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,5,13,.82); backdrop-filter: blur(2px); }
+  .first-visit.is-open { display: flex; }
+  .fv-box { max-width: 520px; width: 100%; border: 1px solid var(--neon, #0064ec); background: #00081a; box-shadow: 0 0 24px rgba(0,100,236,.35); padding: 18px 20px; color: var(--text, #a0b0c8); font-size: .85rem; line-height: 1.55; }
+  .fv-title { font-family: "VT323", monospace; font-size: 1.5rem; letter-spacing: 2px; color: var(--cyan, #34d6d6); margin-bottom: 8px; }
+  .fv-box p { margin: 0 0 .6rem; }
+  .fv-box b { color: var(--text-bright, #d6efc1); }
+  .fv-btn { margin-top: 6px; font: inherit; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; cursor: pointer; color: var(--cyan, #34d6d6); background: transparent; border: 1px solid var(--cyan, #34d6d6); }
+  .fv-btn:hover { background: rgba(52,214,214,.12); }
 </style>
 </head>
 <body>
+  <!-- ONE-TIME DISCLAIMER (first visit only, remembered in localStorage) -->
+  <div class="first-visit" id="first-visit" role="dialog" aria-modal="true" aria-labelledby="fv-title">
+    <div class="fv-box">
+      <div class="fv-title" id="fv-title">HEADS UP</div>
+      <p><b>We don't host any files here.</b> No game files, no builds, no EXEs.</p>
+      <p>This site is just a source of information about CyberLeek and the current state of things in the GTA VI PC port scene. Links go to the projects' own pages.</p>
+      <button class="fv-btn" id="fv-ok" type="button">Got it</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var KEY = "n0ne-disclaimer-seen-v1", box = document.getElementById("first-visit");
+      var seen = false;
+      try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+      if (seen) return;
+      box.classList.add("is-open");
+      document.getElementById("fv-ok").addEventListener("click", function () {
+        box.classList.remove("is-open");
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      });
+    })();
+  </script>
   <div class="wrapper">
     <header class="header">
       <!-- Left: Title -->
@@ -646,8 +677,9 @@
 
       <!-- Right: Trackers -->
       <div class="trackers-wrap">
-        <!-- BUILDWATCH (frozen: BuildWatch shut down on 17.12.2026, no link, no fetching) -->
-        <div class="pw-box is-frozen" id="buildwatch-widget" tabindex="0" aria-label="BuildWatch (frozen)">
+        <!-- BUILDWATCH (frozen: BuildWatch shut down on 17.12.2026, no link, no fetching)
+             HIDDEN as a placeholder for a future tracker source: remove style="display:none" to show it again -->
+        <div class="pw-box is-frozen" id="buildwatch-widget" style="display:none" tabindex="0" aria-label="BuildWatch (frozen)">
           <div class="pw-top">
             <span class="pw-label">
               <span class="pw-dot is-playable is-frozen" id="bw-dot" aria-hidden="true"></span>

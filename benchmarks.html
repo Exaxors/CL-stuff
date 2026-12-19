@@ -381,23 +381,26 @@
   .gy-repos summary { cursor: pointer; color: var(--text-bright); font-weight: 700; letter-spacing: 1px; font-size: 0.72rem; }
   .gy-repos ul { margin: 0.7rem 0 0 1.1rem; line-height: 1.7; }
 
-  /* ===== Benchmarks ===== */
+  /* ===== Benchmarks (data-driven: add a build to BUILDS below) ===== */
+  :root { --purple: #b47cff; }
   .bm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
   @media (max-width: 760px) { .bm-grid { grid-template-columns: 1fr; } }
   .bm-box { border: 1px solid var(--border); background: rgba(0,16,43,.6); padding: 1rem 1.1rem; }
   .bm-box h3 { font-size: .72rem; letter-spacing: 2px; color: var(--text-dim); margin-bottom: .7rem; font-weight: 700; }
   .rig { display: grid; grid-template-columns: auto 1fr; gap: .25rem .9rem; font-size: .78rem; }
   .rig dt { color: var(--text-dim); } .rig dd { color: var(--text-bright); }
+  .rig dd .bl { display: block; }
   .bm-note { font-size: .68rem; color: var(--text-dim); margin-top: .7rem; line-height: 1.5; }
-  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
-  .tile { border: 1px solid var(--border); padding: .6rem .7rem; }
-  .tile .lbl { font-size: .6rem; letter-spacing: 1.5px; color: var(--text-dim); }
-  .tile .val { font-family: "VT323", monospace; font-size: 2rem; line-height: 1; margin-top: .2rem; }
-  .tile .sub { font-size: .65rem; color: var(--text-dim); }
-  .c-lmb { color: var(--cyan); } .c-vod { color: var(--gold); }
-  .bm-legend { display: flex; gap: 1.2rem; font-size: .7rem; color: var(--text); margin-bottom: .8rem; flex-wrap: wrap; }
+  .brow { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: .5rem; margin-bottom: .5rem; }
+  .brow .bname { grid-column: 1 / -1; font-size: .68rem; letter-spacing: 1px; font-weight: 700; margin-bottom: -.2rem; }
+  .brow .bname small { color: var(--text-dim); font-weight: 400; letter-spacing: 0; }
+  .tile { border: 1px solid var(--border); padding: .5rem .6rem; }
+  .tile .lbl { font-size: .58rem; letter-spacing: 1.5px; color: var(--text-dim); }
+  .tile .val { font-family: "VT323", monospace; font-size: 1.8rem; line-height: 1; margin-top: .15rem; }
+  .tile .sub { font-size: .62rem; color: var(--text-dim); }
+  .bm-legend { display: flex; gap: .4rem 1.2rem; font-size: .7rem; color: var(--text); margin-bottom: .8rem; flex-wrap: wrap; }
+  .bm-legend small { color: var(--text-dim); }
   .sw { display: inline-block; width: 10px; height: 10px; margin-right: .4rem; vertical-align: -1px; }
-  .sw.lmb { background: var(--cyan); } .sw.vod { background: var(--gold); }
   .zone { display: grid; grid-template-columns: 170px 1fr; gap: .2rem .8rem; align-items: center; margin-bottom: .65rem; }
   @media (max-width: 560px) { .zone { grid-template-columns: 1fr; } }
   .zone .zn { font-size: .72rem; color: var(--text-bright); }
@@ -405,14 +408,14 @@
   .bars { display: flex; flex-direction: column; gap: 3px; }
   .bar { position: relative; height: 15px; background: rgba(255,255,255,.03); }
   .bar span { display: block; height: 100%; }
-  .bar.lmb span { background: linear-gradient(90deg, rgba(52,214,214,.35), var(--cyan)); }
-  .bar.vod span { background: linear-gradient(90deg, rgba(245,197,66,.3), var(--gold)); }
   .bar b { position: absolute; right: 6px; top: 0; font-size: .65rem; line-height: 15px; color: var(--text-bright); font-weight: 700; }
+  .bm-table-wrap { overflow-x: auto; }
   .bm-table { width: 100%; border-collapse: collapse; font-size: .74rem; }
-  .bm-table th, .bm-table td { padding: .4rem .5rem; border-bottom: 1px solid rgba(0,50,153,.5); text-align: right; }
+  .bm-table th, .bm-table td { padding: .4rem .5rem; border-bottom: 1px solid rgba(0,50,153,.5); text-align: right; white-space: nowrap; }
   .bm-table th:first-child, .bm-table td:first-child { text-align: left; }
   .bm-table th { color: var(--text-dim); font-size: .62rem; letter-spacing: 1px; font-weight: 700; }
-  .runs { font-size: .68rem; color: var(--text-dim); }
+  .bm-table td small { color: var(--text-dim); }
+  .runs { font-size: .68rem; color: var(--text-dim); line-height: 1.6; }
   .runs .ok { color: var(--green); } .runs .warn { color: var(--orange); }
   a.inline-link { color: var(--cyan); }
   .bm-warn { border-left: 3px solid var(--orange); padding: .6rem .8rem; background: rgba(255,148,77,.06); font-size: .74rem; line-height: 1.55; color: var(--text); margin-bottom: 1.2rem; }
@@ -423,14 +426,14 @@
     <header class="header">
       <div>
         <h1>BENCHMARKS</h1>
-        <div class="sub">VIRAGE REFERENCE TRACK · MEDIAN OF 3 RUNS PER BUILD · 19.12.2026</div>
+        <div class="sub" id="bm-sub">VIRAGE v0.7.2 · REFERENCE TRACK</div>
       </div>
       <div class="btn-group">
         <a href="./leaderboard.html" class="btn">← LEADERBOARD</a>
       </div>
     </header>
 
-    <div class="section-label"><span class="glow-box is-green"></span> larp more better vs. VODKA</div>
+    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">My Benchmarks</span></div>
 
     <div class="bm-grid">
       <div class="bm-box">
@@ -441,56 +444,111 @@
           <dt>RAM</dt><dd>32 GB DDR4-3200 (2× 16 GB)</dd>
           <dt>Board</dt><dd>MSI MPG X570 Gaming Plus</dd>
           <dt>Storage</dt><dd>Samsung 970 EVO Plus 1 TB (NVMe)</dd>
-          <dt>Build</dt><dd>Xbox 1.0.2.1 · <a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.7.0-hotfix2" target="_blank" rel="noopener noreferrer" class="inline-link">larp more better v0.7.0-hotfix2</a> (larp.exe) · <a href="https://github.com/skuza-oss/vodka/releases" target="_blank" rel="noopener noreferrer" class="inline-link">VODKA 0.8.1</a></dd>
-          <dt>Output</dt><dd>3840×2160 (4K), DLSS, frame gen off</dd>
+          <dt>Game</dt><dd>Xbox 1.0.2.1</dd>
+          <dt>Builds</dt><dd id="bm-builds"></dd>
+          <dt>Output</dt><dd>3840×2160 (4K), upscaled, frame gen off</dd>
+          <dt>Tool</dt><dd><a href="https://github.com/VIrage-bench/VIrage/releases/tag/v0.7.2" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage v0.7.2</a> (latest on 19.12.2026), track <code>virage-reference</code></dd>
         </dl>
         <div class="bm-note">These runs are on my own PC. If I add benchmarks from other people, their specs go right next to their numbers.</div>
       </div>
       <div class="bm-box">
-        <h3>OVERALL (MEDIAN)</h3>
-        <div class="tiles">
-          <div class="tile"><div class="lbl">AVG FPS · LMB</div><div class="val c-lmb">15.8</div><div class="sub">+20% vs. VODKA</div></div>
-          <div class="tile"><div class="lbl">AVG FPS · VODKA</div><div class="val c-vod">13.1</div><div class="sub">all 6 zones</div></div>
-          <div class="tile"><div class="lbl">1% LOW · LMB</div><div class="val c-lmb">12.4</div><div class="sub">p99 frametime 81 ms</div></div>
-          <div class="tile"><div class="lbl">1% LOW · VODKA</div><div class="val c-vod">8.9</div><div class="sub">p99 frametime 112 ms</div></div>
-        </div>
+        <h3>OVERALL</h3>
+        <div id="bm-tiles"></div>
       </div>
     </div>
 
-    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> both rendered to a 4K output with DLSS and frame gen off, but larp more better upscaled from 1920×1088 (DLSS Performance), while VODKA upscaled from 2224×1248 (DLSS Balanced) with ray reconstruction on. That's about 33% more pixels for VODKA, so part of the gap comes from the settings, not the build. Take the difference with a grain of salt until there's a run on identical settings.</div>
+    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila from 2560×1440 (DLSS Quality or XeSS Ultra Quality, ray reconstruction on, full textures). So tequila rendered the most pixels of the three and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>AVG FPS PER ZONE</h3>
-      <div class="bm-legend"><span><i class="sw lmb"></i>larp more better v0.7.0-hotfix2</span><span><i class="sw vod"></i>VODKA 0.8.1</span></div>
-      
-        <div class="zone"><div class="zn">Abismo Key road<small>60 s · 18 km/h</small></div>
-          <div class="bars"><div class="bar lmb"><span style="width:89.5%"></span><b>17.9 fps</b></div><div class="bar vod"><span style="width:69.4%"></span><b>13.9 fps</b></div></div></div>
-        <div class="zone"><div class="zn">Vice City downtown<small>60 s · 18 km/h</small></div>
-          <div class="bars"><div class="bar lmb"><span style="width:83.5%"></span><b>16.7 fps</b></div><div class="bar vod"><span style="width:67.9%"></span><b>13.6 fps</b></div></div></div>
-        <div class="zone"><div class="zn">Atlantic coast<small>60 s · 18 km/h</small></div>
-          <div class="bars"><div class="bar lmb"><span style="width:75.9%"></span><b>15.2 fps</b></div><div class="bar vod"><span style="width:63.7%"></span><b>12.7 fps</b></div></div></div>
-        <div class="zone"><div class="zn">Port Gellhorn road<small>51 s · 18 km/h</small></div>
-          <div class="bars"><div class="bar lmb"><span style="width:80.1%"></span><b>16.0 fps</b></div><div class="bar vod"><span style="width:67.8%"></span><b>13.6 fps</b></div></div></div>
-        <div class="zone"><div class="zn">Jason's house<small>46 s · walk</small></div>
-          <div class="bars"><div class="bar lmb"><span style="width:80.2%"></span><b>16.0 fps</b></div><div class="bar vod"><span style="width:68.5%"></span><b>13.7 fps</b></div></div></div>
-        <div class="zone"><div class="zn">Fast drive<small>172 s · 180 km/h</small></div>
-          <div class="bars"><div class="bar lmb"><span style="width:74.2%"></span><b>14.8 fps</b></div><div class="bar vod"><span style="width:62.8%"></span><b>12.6 fps</b></div></div></div>
+      <div class="bm-legend" id="bm-legend"></div>
+      <div id="bm-zones"></div>
     </div>
 
     <div class="bm-box">
-      <h3>ALL NUMBERS (MEDIAN OF 3)</h3>
-      <table class="bm-table">
-        <tr><th>ZONE</th><th>LMB FPS</th><th>VODKA FPS</th><th>LMB P99</th><th>VODKA P99</th></tr>
-        <tr><td>Abismo Key road</td><td class="c-lmb">17.9</td><td class="c-vod">13.9</td><td class="c-lmb">72 ms</td><td class="c-vod">82 ms</td></tr><tr><td>Vice City downtown</td><td class="c-lmb">16.7</td><td class="c-vod">13.6</td><td class="c-lmb">70 ms</td><td class="c-vod">103 ms</td></tr><tr><td>Atlantic coast</td><td class="c-lmb">15.2</td><td class="c-vod">12.7</td><td class="c-lmb">79 ms</td><td class="c-vod">90 ms</td></tr><tr><td>Port Gellhorn road</td><td class="c-lmb">16.0</td><td class="c-vod">13.6</td><td class="c-lmb">72 ms</td><td class="c-vod">83 ms</td></tr><tr><td>Jason's house</td><td class="c-lmb">16.0</td><td class="c-vod">13.7</td><td class="c-lmb">76 ms</td><td class="c-vod">91 ms</td></tr><tr><td>Fast drive</td><td class="c-lmb">14.8</td><td class="c-vod">12.6</td><td class="c-lmb">86 ms</td><td class="c-vod">117 ms</td></tr>
-        <tr><td><b>Overall</b></td><td class="c-lmb"><b>15.8</b></td><td class="c-vod"><b>13.1</b></td><td class="c-lmb"><b>81 ms</b></td><td class="c-vod"><b>112 ms</b></td></tr>
-      </table>
-      <div class="runs" style="margin-top:.7rem;">
-        Runs · larp more better: <span class="ok">complete</span>, <span class="warn">contaminated</span>, <span class="warn">contaminated</span> (background load above VIrage's 15% CPU limit in some zones, numbers still recorded) · VODKA: <span class="ok">complete ×3</span>
-      </div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). 1% low = 1000 / p99 frametime. Lower frametime is better.</div>
+      <h3>ALL NUMBERS</h3>
+      <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
+      <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). larp more better and VODKA: median of 3 runs. tequila: one run per upscaler (a first run was dropped because the settings changed mid-run). 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
     </div>
 
     <div class="footer">provided by n0ne · benchmarks on my own rig unless noted</div>
   </div>
+
+<script>
+/* ===== ADD A BENCHMARK: copy one block into BUILDS. Colors are given out in order of BUILDS: cyan, gold, purple, green, red, orange, …
+   A build can set its own `color` (e.g. a lighter tint for a second run of the same build). Everything on the page is sorted by FPS, highest first. ===== */
+const PALETTE = ["#34d6d6", "#f5c542", "#b47cff", "#60c33a", "#ff3355", "#ff944d", "#5aa0ff", "#ff7ad9"];
+const ZONES = [
+  ["abismo-key-road", "Abismo Key road", "60 s · 18 km/h"],
+  ["vice-city-downtown-1", "Vice City downtown", "60 s · 18 km/h"],
+  ["atlantic-coast", "Atlantic coast", "60 s · 18 km/h"],
+  ["port-gellhorn-road", "Port Gellhorn road", "51 s · 18 km/h"],
+  ["jason-house", "Jason's house", "46 s · walk"],
+  ["fast-drive", "Fast drive", "172 s · 180 km/h"]
+];
+const BUILDS = [
+  { name: "larp more better", short: "LMB", version: "v0.7.0-hotfix2", date: "19.12.2026", virage: "0.7.2", note: "median of 3",
+    url: "https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.7.0-hotfix2",
+    fps: 15.82, p99: 80.89,
+    zones: { "abismo-key-road": [17.91, 71.55], "vice-city-downtown-1": [16.71, 70.17], "atlantic-coast": [15.18, 78.92], "port-gellhorn-road": [16.01, 71.64], "jason-house": [16.03, 76.01], "fast-drive": [14.83, 86.11] },
+    runs: ["complete", "contaminated", "contaminated"] },
+  { name: "VODKA", short: "VODKA", version: "0.8.1", date: "19.12.2026", virage: "0.7.2", note: "median of 3",
+    url: "https://github.com/skuza-oss/vodka/releases",
+    fps: 13.13, p99: 111.75,
+    zones: { "abismo-key-road": [13.88, 81.94], "vice-city-downtown-1": [13.58, 103.06], "atlantic-coast": [12.74, 89.94], "port-gellhorn-road": [13.55, 83.13], "jason-house": [13.71, 90.68], "fast-drive": [12.56, 116.85] },
+    runs: ["complete", "complete", "complete"] },
+  { name: "tequila (DLSS)", short: "TEQ DLSS", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "1 run, DLSS Quality",
+    url: "https://github.com/recompdev/tequila",
+    fps: 18.72, p99: 107.70,
+    zones: { "abismo-key-road": [21.48, 58.47], "vice-city-downtown-1": [20.31, 59.66], "atlantic-coast": [18.15, 66.91], "port-gellhorn-road": [19.97, 58.89], "jason-house": [19.71, 66.98], "fast-drive": [16.76, 126.34] },
+    runs: ["contaminated"] },
+  { name: "tequila (XeSS)", short: "TEQ XESS", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "1 run, XeSS Ultra Quality", color: "#dcc2ff",
+    url: "https://github.com/recompdev/tequila",
+    fps: 15.52, p99: 152.42,
+    zones: { "abismo-key-road": [18.86, 64.72], "vice-city-downtown-1": [17.98, 67.40], "atlantic-coast": [16.24, 73.63], "port-gellhorn-road": [17.86, 64.10], "jason-house": [16.05, 82.76], "fast-drive": [12.42, 176.85] },
+    runs: ["contaminated"] }
+];
+
+(function render() {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let ci = 0;
+  const B = BUILDS.map(b => ({ ...b, color: b.color || PALETTE[ci++ % PALETTE.length] })).sort((x, y) => y.fps - x.fps);
+  const f1 = n => n.toFixed(1);
+  const low = p => 1000 / p;
+  const best = Math.max(...B.map(b => b.fps));
+  const maxZone = Math.ceil(Math.max(...B.flatMap(b => Object.values(b.zones).map(z => z[0]))) / 5) * 5;
+  const dates = [...new Set(B.map(b => b.date))];
+
+  document.getElementById("bm-sub").textContent = "VIRAGE v" + [...new Set(B.map(b => b.virage))].join(" / v") + " · REFERENCE TRACK · " + dates.join(" / ");
+  document.getElementById("bm-builds").innerHTML = B.map(b =>
+    `<span class="bl"><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="inline-link" style="color:${b.color}">${esc(b.name)} ${esc(b.version)}</a> <small style="color:var(--text-dim)">· ${esc(b.note)} · benched ${esc(b.date)}</small></span>`).join("");
+
+  document.getElementById("bm-tiles").innerHTML = B.map(b => {
+    const diff = b.fps === best ? "fastest" : `${Math.round((b.fps / best - 1) * 100)}% vs. fastest`;
+    return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(b.name)} <small>${esc(b.version)} · ${esc(b.note)} · ${esc(b.date)}</small></div>
+      <div class="tile"><div class="lbl">AVG FPS</div><div class="val" style="color:${b.color}">${f1(b.fps)}</div><div class="sub">${diff}</div></div>
+      <div class="tile"><div class="lbl">1% LOW</div><div class="val" style="color:${b.color}">${f1(low(b.p99))}</div><div class="sub">fps</div></div>
+      <div class="tile"><div class="lbl">P99</div><div class="val" style="color:${b.color}">${Math.round(b.p99)}</div><div class="sub">ms frametime</div></div></div>`;
+  }).join("");
+
+  document.getElementById("bm-legend").innerHTML = B.map(b =>
+    `<span><i class="sw" style="background:${b.color}"></i>${esc(b.name)} ${esc(b.version)} <small>· ${esc(b.date)}</small></span>`).join("");
+
+  document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
+    `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
+    [...B].sort((x, y) => y.zones[id][0] - x.zones[id][0]).map(b => { const v = b.zones[id][0];
+      return `<div class="bar"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><b>${f1(v)} fps</b></div>`; }).join("") +
+    `</div></div>`).join("");
+
+  const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
+  const rows = ZONES.map(([id, label]) => `<tr><td>${label}</td>${B.map(b => `<td style="color:${b.color}">${f1(b.zones[id][0])}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${Math.round(b.zones[id][1])} ms</td>`).join("")}</tr>`).join("");
+  const total = `<tr><td><b>Overall</b></td>${B.map(b => `<td style="color:${b.color}"><b>${f1(b.fps)}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${Math.round(b.p99)} ms</b></td>`).join("")}</tr>`;
+  document.getElementById("bm-table").innerHTML = head + rows + total;
+
+  document.getElementById("bm-runs").innerHTML = "Runs · " + B.map(b =>
+    `<span style="color:${b.color}">${esc(b.name)}</span> (${esc(b.date)}, VIrage v${esc(b.virage)}): ` + b.runs.map(r => `<span class="${r === "complete" ? "ok" : "warn"}">${r}</span>`).join(", ")).join(" · ");
+})();
+</script>
 </body>
 </html>

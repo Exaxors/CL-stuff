@@ -381,6 +381,7 @@
   .gy-repos { margin-top: 1.4rem; border: 1px solid var(--border); padding: 0.7rem 1rem; font-size: 0.75rem; color: var(--text); }
   .gy-repos summary { cursor: pointer; color: var(--text-bright); font-weight: 700; letter-spacing: 1px; font-size: 0.72rem; }
   .gy-repos ul { margin: 0.7rem 0 0 1.1rem; line-height: 1.7; }
+  .lb-desc a.inline-link{color:var(--cyan);border-bottom:1px dashed var(--cyan);text-decoration:none}
   .bm-strip{display:flex;align-items:center;gap:12px;margin:0 0 1.6rem;padding:10px 14px;border:1px solid var(--cyan);background:rgba(52,214,214,.06);color:var(--text);text-decoration:none;font-size:.85rem;transition:background .2s}
   .bm-strip:hover{background:rgba(52,214,214,.14)}
   .bm-strip b{color:var(--cyan)}
@@ -413,14 +414,14 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 19.12.2026 · 16:39 UTC</div>
+        <div class="update-date">LATEST UPDATE: 19.12.2026 · 18:08 UTC</div>
       </div>
     </div>
 
     <a href="./benchmarks.html" class="bm-strip">
       <span class="bm-strip-tag">NEW</span>
-      <span><b>Benchmarks:</b> larp more better vs. VODKA on my rig · 6 zones · VIrage</span>
-      <span class="bm-strip-go">15.8 vs 13.1 FPS →</span>
+      <span><b>My Benchmarks:</b> tequila, larp more better and VODKA on my rig · 6 zones · VIrage v0.7.2</span>
+      <span class="bm-strip-go">18.7 / 15.8 / 13.1 FPS →</span>
     </a>
 
     <!-- PLAYABLE SECTION -->
@@ -432,26 +433,7 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. larp more better -->
-      <div class="lb-card playable">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-title"><a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" target="_blank">larp more better (v0.7.0-hotfix2)</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">PLAYABLE · BUILDWATCH #1</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          The new #1 and BuildWatch's leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier.
-        </div>
-        <div class="lb-actions">
-          <a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
-        </div>
-      </div>
-
-      <!-- 2. tequila/larp (fork of vodka) -->
+      <!-- 1. tequila/larp (fork of vodka) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
@@ -464,13 +446,32 @@
           </div>
         </div>
         <div class="lb-desc">
-          Another fork of vodka (by recompdev), based on vodka 0.7.7 with its own launcher, and pulls in fixes from larp more better and whiskey (crash guards, a fix for paging hangs, more streaming / shader workers, tweaks for 8–12 GB VRAM cards). ASI mods and DLSS 5 work again since 0.4.3, and it can import your vodka profiles. Reported to run smoother than vodka (better 1% lows, fewer stutters, same avg FPS), still very fresh with hotfixes coming in daily, testing it myself right now.
+          Another fork of vodka (by recompdev), based on vodka 0.7.7 with its own launcher, and pulls in fixes from larp more better and whiskey (crash guards, a fix for paging hangs, more streaming / shader workers, tweaks for 8–12 GB VRAM cards). ASI mods and DLSS 5 work again since 0.4.3, and it can import your vodka profiles. The new #1 on my rig: in my <a href="./benchmarks.html" class="inline-link">benchmark</a> it beat larp more better by about 18% avg FPS (18.7 vs 15.8) while rendering more pixels (DLSS Quality vs. Performance), only the fast drive stutters more. Still very fresh with hotfixes coming in daily.
         </div>
         <div class="lb-actions">
           <a href="https://github.com/recompdev/tequila" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
           <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
         </div>
       </div>
+      <!-- 2. larp more better -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" target="_blank">larp more better (v0.7.0-hotfix2)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · BUILDWATCH #1</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          #2 on my rig behind tequila, and BuildWatch's final leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier.
+        </div>
+        <div class="lb-actions">
+          <a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+        </div>
+      </div>
+
       <!-- 3. vodka/larp -->
       <div class="lb-card playable">
         <div class="lb-header">

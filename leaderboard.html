@@ -354,6 +354,32 @@
     .header h1 { font-size: 1.8rem; }
     .lb-header { flex-direction: column; align-items: flex-start; }
   }
+  /* ===== Graveyard timeline  ===== */
+  .gy-intro { font-size: 0.8rem; color: var(--text); line-height: 1.6; margin-bottom: 1rem; }
+  .gy-alive { border: 1px dashed var(--text-dim); padding: 0.9rem 1.1rem; margin-bottom: 1.6rem; font-size: 0.78rem; line-height: 1.6; color: var(--text); }
+  .gy-alive b { color: var(--text-bright); }
+  .timeline { position: relative; margin-left: 0.6rem; padding-left: 1.6rem; border-left: 2px solid var(--border); }
+  .tl-event { position: relative; margin-bottom: 1.5rem; }
+  .tl-event::before { content: ""; position: absolute; left: calc(-1.6rem - 7px); top: 0.35rem; width: 12px; height: 12px; background: var(--bg); border: 2px solid var(--red); }
+  .tl-event.dev::before { border-color: var(--orange); }
+  .tl-event.scene::before { border-color: var(--text-dim); }
+  .tl-event.start::before { border-color: var(--green); background: var(--green); box-shadow: 0 0 8px rgba(96,195,58,.8); }
+  .tl-date { font-family: "VT323", monospace; font-size: 1.35rem; color: var(--neon); letter-spacing: 1px; line-height: 1; }
+  .tl-title { font-size: 0.85rem; font-weight: 700; color: var(--text-bright); margin: 0.25rem 0 0.4rem; letter-spacing: .5px; }
+  .tl-kind { display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 1px; padding: 1px 6px; border: 1px solid currentColor; margin-left: 0.5rem; vertical-align: middle; }
+  .k-dmca { color: var(--red); } .k-dev { color: var(--orange); } .k-scene { color: var(--text-dim); } .k-start { color: var(--green); }
+  .tl-body { font-size: 0.78rem; line-height: 1.6; color: var(--text); }
+  .tl-tombs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.45rem 0 0.2rem; }
+  .tomb { font-size: 0.68rem; padding: 2px 7px; border: 1px solid rgba(255,51,85,.55); color: var(--text-bright); background: rgba(255,51,85,.06); }
+  .tomb.fork { border-style: dashed; border-color: rgba(255,51,85,.35); color: var(--text); }
+  .tomb.dev { border-color: rgba(255,148,77,.6); background: rgba(255,148,77,.06); }
+  .tomb.alive { border-color: var(--green); background: rgba(96,195,58,.06); }
+  .tl-src { font-size: 0.65rem; color: var(--text-dim); margin-top: 0.3rem; }
+  .gy-legend { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.68rem; color: var(--text-dim); margin-bottom: 1.2rem; }
+  .gy-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .gy-repos { margin-top: 1.4rem; border: 1px solid var(--border); padding: 0.7rem 1rem; font-size: 0.75rem; color: var(--text); }
+  .gy-repos summary { cursor: pointer; color: var(--text-bright); font-weight: 700; letter-spacing: 1px; font-size: 0.72rem; }
+  .gy-repos ul { margin: 0.7rem 0 0 1.1rem; line-height: 1.7; }
 </style>
 </head>
 <body>
@@ -379,7 +405,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 16.12.2026 · 17:37 UTC</div>
+        <div class="update-date">LATEST UPDATE: 19.12.2026 · 12:29 UTC</div>
       </div>
     </div>
 
@@ -514,11 +540,46 @@
         </div>
       </div>
 
+      <!-- 7. Ocean Drive -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title">Ocean Drive</span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Made the jump to Playable. Offers specific advantages for NVIDIA cards (DLSS / Frame Gen) and keeps pushing the boundaries, sits last in Playable for now.
+        </div>
+        <div class="lb-notes">
+          <em>Status:</em> Playable now, behind the LARP forks and Kelvaroq.
+        </div>
+        <div class="lb-actions">
+          <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">OCEAN DRIVE SITE ↗</a>
+        </div>
+      </div>
+
     </div>
 
-    <!-- ALMOST PLAYABLE -->
+    <!-- ALMOST PLAYABLE (hidden for now: empty) -->
+    <div id="almost-playable-section" style="display:none">
     <div class="section-label">
       <span class="glow-box is-gold"></span> Almost Playable
+    </div>
+    <div class="leaderboard-list">
+
+      <!-- (empty for now, cnf moved to Stalling, Ocean Drive to Playable) -->
+
+
+    </div>
+    </div>
+
+    <!-- STALLING SECTION (Orange) -->
+    <div class="section-label">
+      <span class="glow-box is-orange"></span> Stalling
     </div>
     <div class="leaderboard-list">
 
@@ -531,12 +592,12 @@
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">ALMOST PLAYABLE</span>
+            <span class="card-tag tag-status">STALLING</span>
             <span class="card-tag tag-guide">BUILD GUIDE</span>
           </div>
         </div>
         <div class="lb-desc">
-          #1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing. Hasn't updated in the last 2 days.
+          #1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing. Hasn't really moved since, while the LARP forks built on it kept going, so it's stalling for now.
         </div>
         <div class="lb-notes">
           <em>Stats:</em> Avg FPS: 16 · Stability: 90% · Graphics: 92% · Story: N/A
@@ -546,44 +607,12 @@
         </div>
       </div>
 
-      <!-- 2. Ocean Drive -->
+      <!-- 2. XEL -->
       <div class="lb-card">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#2</span>
-            <span class="lb-title">Ocean Drive</span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">IN TESTING</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          Still a strong contender at #2. It offers specific advantages for NVIDIA cards (DLSS/Frame Gen) and is pushing the boundaries.
-        </div>
-        <div class="lb-notes">
-          <em>Status:</em> Still testing at #2. Not fully playable from start to finish yet, but it's close.
-        </div>
-        <div class="lb-actions">
-          <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--text-dim); color: var(--text-dim);">OCEAN DRIVE SITE ↗</a>
-        </div>
-      </div>
-
-
-    </div>
-
-    <!-- STALLING SECTION (Orange) -->
-    <div class="section-label">
-      <span class="glow-box is-orange"></span> Stalling
-    </div>
-    <div class="leaderboard-list">
-
-      <!-- 3. XEL -->
-      <div class="lb-card">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#3</span>
-            <span class="lb-title"><a href="https://github.com/xcl-dev/xcl" target="_blank">XEL (formerly XCL)</a></span>
+            <span class="lb-title"><a href="https://discord.gg/HvDUsXwWj" target="_blank">XEL (formerly XCL)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-emulator">EMULATOR</span>
@@ -595,10 +624,10 @@
           I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). Renamed to XEL after Prime took over. As the sole emulator on the list, it claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Sitting at #3; nuked by DMCA, but reviving / continuing under the XEL name. Claims around unified memory still need solid public proof.
+          <em>Status:</em> Sitting at #2; nuked by DMCA (03.12), still in limbo, updates only on their Discord now. Claims around unified memory still need solid public proof.
         </div>
         <div class="lb-actions">
-          <a href="https://github.com/xcl-dev/xcl" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">XEL GITHUB ↗</a>
+          <a href="https://discord.gg/HvDUsXwWj" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">XEL DISCORD ↗</a>
         </div>
       </div>
 
@@ -619,49 +648,87 @@
     </div>
     </div>
 
-    <!-- NUKED / DMCA SECTION -->
+    <!-- GRAVEYARD (timeline: newest at the top, the EXE drop at the bottom) -->
     <div class="section-label">
-      <span class="glow-box is-red"></span> Nuked / DMCA / Abandoned (The Rest)
+      <span class="glow-box is-red"></span> Graveyard
     </div>
-    <div class="leaderboard-list">
-      
-      <!-- Whiplash -->
-      <div class="lb-card dead">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">--</span>
-            <span class="lb-title">Whiplash</span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-allrounder">ALL-ROUNDER</span>
-            <span class="card-tag tag-dead">ABANDONED / REBRANDS</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          Stalled then got binned (will continue on vulkan but cnf basically left them in the dust looking like drooling idiots)
-        </div>
-      </div>
+    <div class="gy-intro">Everything that died since the EXE dropped, scroll down to go back in time. Checked against every Take-Two notice in <code>github/dmca</code> and the repos themselves. Nobody here said they quit out of fear of Take-Two.</div>
+    <div class="gy-legend">
+      <span><span class="tomb">name</span> nuked (named in a notice)</span>
+      <span><span class="tomb fork">name</span> went down with a nuked fork network</span>
+      <span><span class="tomb dev">name</span> closed / stalled by the dev</span>
+    </div>
 
-      <div class="lb-card dead">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">--</span>
-            <span class="lb-title">Nuked (DMCA) &amp; Abandoned Repos</span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-dmca">NUKED / DMCA</span>
-            <span class="card-tag tag-dead">ABANDONED / REBRANDS</span>
-          </div>
-        </div>
-        <div class="lb-desc" style="display: flex; flex-direction: column; gap: 0.6rem;">
-          <p><strong>LARP shutdown (15.12):</strong> Take-Two's second big wave hit <code>larpcity/larp</code> (1600+ forks), ReVIctory, Darner, VIctory-xmem, foxhound and more, all including their forks (<code>2026-12-15-take-two.md</code>). VODKA, GIMZZY, bandaid and SHADDER weren't in the notice and are still up for now.</p>
-          <p><strong>Foxhound:</strong> Moved to Nuked (DMCA) — no longer active / taken down.</p>
-          <p><strong>VIctory-NVIDIA:</strong> Fell off hard. The repository was nuked by Take-Two / GitHub, and the code has been scattered or deleted. Do not use outdated builds.</p>
-          <p><strong>Portheon:</strong> A rebrand of VIctory-NVIDIA. It contains no original code, just repackaged work from the nuked repo. Skip it.</p>
-          <p><strong>Leonida &amp; Others:</strong> Either nuked, completely unstable, or private builds that will never see the light of day.</p>
-          <div>
-            <strong>DMCA / Nuked Repositories:</strong>
-            <ul class="dmca-repo-list">
+    <div class="gy-alive">
+      <b>Retired on PortWatch, but not dead:</b> still online, just not tested anymore. Kovak (v1.3.0 on 15.12) · vesper (v1.1.0 on 18.12) · Leila · SlaktarnVI · NVIctory · longroad · HITMAN-V7 · VIctory-Hydra · VIctory-LITE · LinkoArts-build · sixmoon (moved to its own site as sixmoon 4)<br>
+      <b>Unclear / no info:</b> Eikkapine's AMD build (repo deleted, no reason) · Valhalla-xmem · IVlime-1.0 · VIctory-Nvidia-Fire · VKtory · kuma · Northstar · Launcher-AnizZ · blackbebec · Orla · victory-amd-xen · VIctory-INTEL
+    </div>
+    <div class="timeline">
+      <div class="tl-event scene">
+        <div class="tl-date">17.12.2026</div>
+        <div class="tl-title">BuildWatch shuts down<span class="tl-kind k-scene">TRACKER</span></div>
+        <div class="tl-body">Traizer pulls the plug on BuildWatch: too much to run solo next to his studies, plus legal risks he doesn't want to take. Not a build, but the scene lost its main tracker.</div>
+        
+      </div>
+      <div class="tl-event dmca">
+        <div class="tl-date">15.12.2026</div>
+        <div class="tl-title">LARP shutdown · DMCA wave 4<span class="tl-kind k-dmca">DMCA</span></div>
+        <div class="tl-body">One combined notice with 9 targets, asking for "all associated forks". The LARP base itself is gone, everything built straight on it went down too. VODKA, GIMZZY, bandaid and SHADDER weren't named and are still up.</div><div class="tl-tombs"><span class="tomb ">larpcity/larp (1600+ forks)</span><span class="tomb ">ReVIctory</span><span class="tomb ">ReVictory-RDNA3</span><span class="tomb ">Darner</span><span class="tomb ">foxhound</span><span class="tomb ">VIctory-xmem / larp-xmem</span><span class="tomb ">victory-unified</span><span class="tomb ">victory-bogdy</span><span class="tomb ">Native-Victory-macOS</span><span class="tomb fork">MiniXS (built on larp)</span><span class="tomb fork">ReVIctory-RT ?</span><span class="tomb fork">VIctory-xmem-cadyx ?</span></div>
+        <div class="tl-src">github/dmca · 2026-12-15-take-two.md · dashed = went down with it / not confirmed</div>
+      </div>
+      <div class="tl-event scene">
+        <div class="tl-date">11.12.2026</div>
+        <div class="tl-title">Take-Two goes after LARP's own git server<span class="tl-kind k-scene">CLOUDFLARE</span></div>
+        <div class="tl-body">LarpCity had left GitHub around 10.12 and self-hosted, Take-Two sent a DMCA complaint to Cloudflare next. Four days later the GitHub side got nuked anyway.</div>
+        
+      </div>
+      <div class="tl-event dev">
+        <div class="tl-date">05.12.2026</div>
+        <div class="tl-title">Arbor-mix closes<span class="tl-kind k-dev">DEV CLOSED</span></div>
+        <div class="tl-body">"This repository is closed… no longer developed or supported", files removed, points people to larp (which then got nuked 10 days later).</div><div class="tl-tombs"><span class="tomb dev">Arbor-mix</span></div>
+        
+      </div>
+      <div class="tl-event dmca">
+        <div class="tl-date">03.12.2026</div>
+        <div class="tl-title">DMCA wave 3<span class="tl-kind k-dmca">DMCA</span></div>
+        <div class="tl-body">10 notices, ~2,900 repos, every fork network processed. Kelvaroq came back self-hosted and is playable now, XEL is still in limbo on Discord.</div><div class="tl-tombs"><span class="tomb ">mandy</span><span class="tomb ">xcl / XEL</span><span class="tomb ">kelvaroq (back, self-hosted)</span><span class="tomb ">Xbox2Windows</span><span class="tomb ">VIctory-macOS</span><span class="tomb ">TuxBox</span><span class="tomb ">OpenScarlett</span><span class="tomb ">ruff-lab</span><span class="tomb ">flamingo</span><span class="tomb ">Copperframe / VIctory-RDNA</span></div>
+        <div class="tl-src">github/dmca · 2026-12-03-take-two(-2…-10).md</div>
+      </div>
+      <div class="tl-event dev">
+        <div class="tl-date">02.12.2026</div>
+        <div class="tl-title">foxhound dev hangs up his boots<span class="tl-kind k-dev">DEV PAUSED</span></div>
+        <div class="tl-body">Dev paused after burning through his employer's weekly Claude limit ("I hang my boots for now"). The repo stayed up until the 15.12 wave took it.</div><div class="tl-tombs"><span class="tomb dev">foxhound (paused)</span></div>
+        
+      </div>
+      <div class="tl-event dmca">
+        <div class="tl-date">01.12.2026</div>
+        <div class="tl-title">The big one · DMCA wave 2<span class="tl-kind k-dmca">DMCA</span></div>
+        <div class="tl-body">11 notices, ~7,800 repos, whole fork networks wiped. The original VIctory and VIctory-NVIDIA went down and took most of the VIctory-* variants with them. Portheon, a rebrand of VIctory-NVIDIA with no own code, is just repackaged work from the nuked repo, skip it.</div><div class="tl-tombs"><span class="tomb ">VIctory (Marvisak, original)</span><span class="tomb ">VIctory-NVIDIA (3.4k network)</span><span class="tomb ">victory-fork (fxceless)</span><span class="tomb ">ScarlettPort</span><span class="tomb ">AnyXboxX</span><span class="tomb ">Vice-Tay</span><span class="tomb ">klbf-lab</span><span class="tomb ">VI-BR-PORT</span><span class="tomb ">vilocity</span><span class="tomb fork">DexNom</span><span class="tomb fork">VIctory-NVIDIA-HWRT</span><span class="tomb fork">RAZDA4A-XEN</span><span class="tomb fork">VIctory-8GB</span><span class="tomb fork">LINUX-NVIDIA-VI ?</span></div>
+        <div class="tl-src">github/dmca · 2026-12-01-take-two(-2…-11).md · PortWatch news 01.12</div>
+      </div>
+      <div class="tl-event dev">
+        <div class="tl-date">30.11.2026</div>
+        <div class="tl-title">Whiplash stalls<span class="tl-kind k-dev">STALLED</span></div>
+        <div class="tl-body">Stalled then got binned (will continue on vulkan but cnf basically left them in the dust looking like drooling idiots). No official repo ever, mirrors frozen since.</div><div class="tl-tombs"><span class="tomb dev">Whiplash</span><span class="tomb dev">Whiplash-NVIDIA</span><span class="tomb dev">Whiplash-AMD</span></div>
+        
+      </div>
+      <div class="tl-event dmca">
+        <div class="tl-date">24.11.2026</div>
+        <div class="tl-title">First blood · DMCA wave 1<span class="tl-kind k-dmca">DMCA</span></div>
+        <div class="tl-body">Take-Two's first GTA VI notice: Leonida and its whole network of 3,007 repos. Its lead quit the same day (server shutdown was "only part of the reason").</div><div class="tl-tombs"><span class="tomb ">Leonida (3,007 repos)</span></div>
+        <div class="tl-src">github/dmca · 2026-11-24-take-two.md</div>
+      </div>
+      <div class="tl-event start">
+        <div class="tl-date">23.11.2026</div>
+        <div class="tl-title">The EXE drops<span class="tl-kind k-start">THE RACE STARTS</span></div>
+        <div class="tl-body">CL releases the Xbox 1.0.2.1 build, the port race begins.</div>
+        
+      </div>
+    </div>
+
+    <details class="gy-repos">
+      <summary>FULL LIST OF NUKED REPOS (owner/repo + notice)</summary>
+      <ul class="dmca-repo-list">
               <li><code>larpcity/larp</code> — DMCA / Nuked incl. 1600+ forks (<code>2026-12-15-take-two.md</code>); the whole larpcity org (incl. <code>larpcity-neo</code>) is offline</li>
               <li><code>ReTerryDavis/ReVIctory</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>, named in two notices)</li>
               <li><code>VGLALALA/ReVictory-RDNA3</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>)</li>
@@ -672,10 +739,16 @@
               <li><code>claytonblythe/Native-Victory-macOS</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>)</li>
               <li><code>sebbeeee/foxhound</code> — DMCA / Nuked (<code>2026-12-15-take-two.md</code>)</li>
               <li><code>stellarr-studio/kelvaroq</code> — DMCA / Nuked, now released self-hosted on kelvaroq.eu (<code>2026-12-03-take-two.md</code>; builds on <code>fxceless/victory-fork</code>)</li>
-              <li><code>realblastex/flamingo</code> — DMCA / Nuked</li>
+              <li><code>realblastex/flamingo</code> — DMCA / Nuked (<code>2026-12-03-take-two-10.md</code>)</li>
+              <li><code>Marvisak/VIctory</code> — DMCA / Nuked, the original, whole network of 2.7k repos + 37 mirrors (<code>2026-12-01-take-two-6.md</code>)</li>
+              <li><code>trustno1-coder/VIctory-NVIDIA</code> — DMCA / Nuked, whole network of 3.4k repos (<code>2026-12-01-take-two-2.md</code>)</li>
+              <li><code>fxceless/victory-fork</code> — DMCA / Nuked, ~1k network + 12 mirrors (<code>2026-12-01-take-two-8.md</code>)</li>
+              <li><code>ZigZagBoi1/ScarlettPort</code> — DMCA / Nuked (<code>2026-12-01-take-two-9.md</code>)</li>
+              <li><code>TaynanGT/Vice-Tay</code>, <code>LooperSalty/AnyXboxX</code>, <code>PastiiJay/klbf-lab</code>, <code>edsuuu/VI-BR-PORT</code>, <code>voidopcode/vilocity</code>, <code>halfwave50/VIctory-macOS-halfwave50</code> — DMCA / Nuked (Dec 1 wave, 11 notices, ~7,800 repos total)</li>
+              <li><code>ItsNotRexed/Leonida</code> — DMCA / Nuked, 3,007 repos (<code>2026-11-24-take-two.md</code>)</li>
               <li><code>XaviFortes/VIctory-RDNA</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>)</li>
               <li><code>XaviFortes/Copperframe</code> — DMCA / Nuked (<code>2026-12-03-take-two-2.md</code>; XaviFortes intended to continue the project in this repository per README before takedown)</li>
-              <li><code>xcl-dev/xcl</code> — Nuked (DMCA, <code>2026-12-03-take-two-3.md</code>), but continuing / <strong>(revived)</strong></li>
+              <li><code>xcl-dev/xcl</code> — Nuked (DMCA, <code>2026-12-03-take-two-3.md</code>), XEL still in limbo on Discord</li>
               <li><code>ProjectLeonida/mandy</code> — DMCA / Nuked (<code>2026-12-03-take-two-4.md</code>)</li>
               <li><code>R0Y00/Xbox2Windows</code> — DMCA / Nuked (<code>2026-12-03-take-two-5.md</code>; flagged with <code>src/startup_stubs/console_mode.h</code>)</li>
               <li><code>pragyaangaur/VIctory-macOS</code> — DMCA / Nuked (<code>2026-12-03-take-two-6.md</code>)</li>
@@ -683,10 +756,8 @@
               <li><code>californiaAlmonds/OpenScarlett</code> — DMCA / Nuked (<code>2026-12-03-take-two-8.md</code>; flagged with <code>include/openscarlett/gpu/rdna2_xbox_container.h</code>)</li>
               <li><code>LoverCatys/ruff-lab</code> — DMCA / Nuked (<code>2026-12-03-take-two-9.md</code>)</li>
             </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+    </details>
+
 
     <div class="footer">
       provided by n0ne · no automated fetching · manual curation

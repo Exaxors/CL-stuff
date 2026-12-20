@@ -469,8 +469,10 @@
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
       <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). Every build: median of 3 runs on the same settings. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). Every build: median of 3 runs on the same settings (absinthe 0.0.3: ray reconstruction was off in run 1, on in runs 2–3). 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
     </div>
+
+    <div id="bm-own"></div>
 
     <div class="footer">provided by n0ne · benchmarks on my own rig unless noted</div>
   </div>
@@ -504,11 +506,17 @@ const BUILDS = [
     zones: { "abismo-key-road": [21.33, 58.61], "vice-city-downtown-1": [20.30, 61.78], "atlantic-coast": [17.93, 67.97], "port-gellhorn-road": [19.85, 61.31], "jason-house": [19.71, 67.76], "fast-drive": [16.02, 152.55] },
     runs: ["contaminated", "contaminated", "complete"] }
 ,
-  { name: "absinthe", short: "ABSINTHE", version: "0.0.2", date: "20.12.2026", virage: "0.7.2", note: "median of 3, DLSS Quality", own: true, color: "#3df08a",
+  { name: "absinthe", short: "ABSINTHE", version: "0.0.2", date: "20.12.2026", virage: "0.7.2", note: "median of 3, DLSS Quality", own: true, private: true, color: "#3df08a",
     url: "",
     fps: 18.82, p99: 76.15,
     zones: { "abismo-key-road": [21.42, 57.78], "vice-city-downtown-1": [19.96, 61.68], "atlantic-coast": [18.20, 66.51], "port-gellhorn-road": [19.60, 58.61], "jason-house": [19.59, 70.13], "fast-drive": [17.27, 83.99] },
     runs: ["contaminated", "contaminated", "contaminated"] }
+,
+  { name: "absinthe", short: "ABSINTHE", version: "0.0.3", date: "20.12.2026", virage: "0.7.2", note: "median of 3, DLSS Quality", own: true, private: true, color: "#3df08a",
+    url: "",
+    fps: 11.17, p99: 126.52,
+    zones: { "abismo-key-road": [11.81, 97.23], "vice-city-downtown-1": [11.61, 127.40], "atlantic-coast": [10.82, 136.86], "port-gellhorn-road": [11.45, 119.21], "jason-house": [11.52, 122.18], "fast-drive": [10.73, 117.94] },
+    runs: ["contaminated", "contaminated", "complete"] }
 ];
 
 (function render() {
@@ -516,6 +524,7 @@ const BUILDS = [
   let ci = 0;
   /* sorted by FPS, highest first; own builds are labeled (MY OWN) */
   const nm = b => b.name + (b.own ? " (MY OWN)" : "");
+  const ver = b => b.version + (b.private ? " (PRIVATE)" : "");
   const byFps = (x, y) => y.fps - x.fps;
   /* same build, other version: the newest keeps its color, older versions get a washed-out tint */
   const desat = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255], g = (c[0] + c[1] + c[2]) / 3;
@@ -524,8 +533,13 @@ const BUILDS = [
   const newer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
   const base = {};
   BUILDS.forEach(b => { if (!base[b.name]) base[b.name] = b.color || PALETTE[ci++ % PALETTE.length]; });
-  const B = BUILDS.map(b => { const older = BUILDS.filter(o => o.name === b.name && newer(o.version, b.version)).length;
-    return { ...b, color: older ? desat(base[b.name], Math.min(0.75, 0.45 * older)) : base[b.name] }; }).sort(byFps);
+  const ALL = BUILDS.map(b => { const older = BUILDS.filter(o => o.name === b.name && newer(o.version, b.version)).length;
+    return { ...b, older, color: older ? desat(base[b.name], Math.min(0.75, 0.45 * older)) : base[b.name] }; });
+  /* own builds: only the newest version goes into the main comparison, all versions go into their own history box below */
+  const bestOwn = {};
+  ALL.filter(b => b.own).forEach(b => { if (!bestOwn[b.name] || b.fps > bestOwn[b.name].fps) bestOwn[b.name] = b; });
+  /* own builds: only the best-performing version goes into the main comparison (in its full color), every version is in the history box below */
+  const B = ALL.filter(b => !b.own || b === bestOwn[b.name]).map(b => b.own ? { ...b, color: base[b.name] } : b).sort(byFps);
   const f1 = n => n.toFixed(1);
   const low = p => 1000 / p;
   const best = Math.max(...B.map(b => b.fps));
@@ -535,18 +549,18 @@ const BUILDS = [
   document.getElementById("bm-sub").textContent = "VIRAGE v" + [...new Set(B.map(b => b.virage))].join(" / v") + " · REFERENCE TRACK · " + dates.join(" / ");
   /* rig list: one line per build; `rig: {name, note}` overrides, `rig: false` hides a second entry of the same build */
   document.getElementById("bm-builds").innerHTML = B.filter(b => b.rig !== false).map(b => { const r = b.rig || {};
-    return `<span class="bl">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="inline-link" style="color:${b.color}">` : `<span style="color:${b.color}">`}${esc(r.name || nm(b))} ${esc(b.version)}${b.url ? "</a>" : "</span>"} <small style="color:var(--text-dim)">· ${esc(r.note || b.note)} · benched ${esc(b.date)}</small></span>`; }).join("");
+    return `<span class="bl">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="inline-link" style="color:${b.color}">` : `<span style="color:${b.color}">`}${esc(r.name || nm(b))} ${esc(ver(b))}${b.url ? "</a>" : "</span>"} <small style="color:var(--text-dim)">· ${esc(r.note || b.note)} · benched ${esc(b.date)}</small></span>`; }).join("");
 
   document.getElementById("bm-tiles").innerHTML = B.map(b => {
     const diff = b.fps === best ? "fastest" : `${Math.round((b.fps / best - 1) * 100)}% vs. fastest`;
-    return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(nm(b))} <small>${esc(b.version)} · ${esc(b.note)} · ${esc(b.date)}</small></div>
+    return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(nm(b))} <small>${esc(ver(b))} · ${esc(b.note)} · ${esc(b.date)}</small></div>
       <div class="tile"><div class="lbl">AVG FPS</div><div class="val" style="color:${b.color}">${f1(b.fps)}</div><div class="sub">${diff}</div></div>
       <div class="tile"><div class="lbl">1% LOW</div><div class="val" style="color:${b.color}">${f1(low(b.p99))}</div><div class="sub">fps</div></div>
       <div class="tile"><div class="lbl">P99</div><div class="val" style="color:${b.color}">${Math.round(b.p99)}</div><div class="sub">ms frametime</div></div></div>`;
   }).join("");
 
   document.getElementById("bm-legend").innerHTML = B.map(b =>
-    `<span><i class="sw" style="background:${b.color}"></i>${esc(nm(b))} ${esc(b.version)} <small>· ${esc(b.date)}</small></span>`).join("");
+    `<span><i class="sw" style="background:${b.color}"></i>${esc(nm(b))} ${esc(ver(b))} <small>· ${esc(b.date)}</small></span>`).join("");
 
   document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
     `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
@@ -561,6 +575,31 @@ const BUILDS = [
 
   document.getElementById("bm-runs").innerHTML = "Runs · " + B.map(b =>
     `<span style="color:${b.color}">${esc(nm(b))}</span> (${esc(b.date)}, VIrage v${esc(b.virage)}): ` + b.runs.map(r => `<span class="${r === "complete" ? "ok" : "warn"}">${r}</span>`).join(", ")).join(" · ");
+
+  /* ===== version history of my own builds (newest first, each version vs. the one before) ===== */
+  const ownNames = [...new Set(ALL.filter(b => b.own).map(b => b.name))];
+  const pct = (a, b) => (a / b - 1) * 100;
+  const dCell = (d, lowerBetter) => { if (d === null) return `<small>–</small>`;
+    const good = lowerBetter ? d < 0 : d > 0, col = Math.abs(d) < 1 ? "var(--text-dim)" : good ? "var(--green)" : "var(--red)";
+    return `<small style="color:${col}">${d > 0 ? "+" : ""}${d.toFixed(1)}%</small>`; };
+  document.getElementById("bm-own").innerHTML = ownNames.map(name => {
+    const V = ALL.filter(b => b.name === name).sort((x, y) => newer(x.version, y.version) ? -1 : 1);
+    const rows = V.map((v, i) => { const prev = V[i + 1];
+      const d = (a, b, lb) => dCell(prev ? pct(a, b) : null, lb);
+      return `<tr><td style="color:${v.color}"><b>${esc(ver(v))}</b> <small>· ${esc(v.date)}</small></td>
+        <td style="color:${v.color}">${f1(v.fps)} ${d(v.fps, prev && prev.fps)}</td>
+        <td style="color:${v.color}">${f1(low(v.p99))} ${d(low(v.p99), prev && low(prev.p99))}</td>
+        <td style="color:${v.color}">${Math.round(v.p99)} ms ${d(v.p99, prev && prev.p99, true)}</td>` +
+        ZONES.map(([id]) => `<td style="color:${v.color}">${f1(v.zones[id][0])} ${d(v.zones[id][0], prev && prev.zones[id][0])}</td>`).join("") + `</tr>`; }).join("");
+    const head = `<tr><th>VERSION</th><th>AVG FPS</th><th>1% LOW</th><th>P99</th>${ZONES.map(([, l]) => `<th>${l.toUpperCase()}</th>`).join("")}</tr>`;
+    const latest = V[0], prev = V[1];
+    const verdict = !prev ? `Only ${esc(ver(latest))} so far, the next version shows up here with its change vs. this one.`
+      : `${esc(ver(latest))} vs. ${esc(ver(prev))}: ${pct(latest.fps, prev.fps) >= 0 ? "+" : ""}${pct(latest.fps, prev.fps).toFixed(1)}% avg FPS, ${pct(low(latest.p99), low(prev.p99)) >= 0 ? "+" : ""}${pct(low(latest.p99), low(prev.p99)).toFixed(1)}% 1% low.`;
+    return `<div class="section-label" style="margin-top:1.6rem;"><span class="glow-box is-green"></span> ${esc(name)} (MY OWN) · version history</div>
+      <div class="bm-box"><h3>EVERY VERSION, NEWEST FIRST · % = CHANGE VS. THE VERSION BELOW</h3>
+      <div class="bm-table-wrap"><table class="bm-table">${head}${rows}</table></div>
+      <div class="bm-note">${verdict} Only the best-performing version is in the comparison above. Same rig, same VIrage track, median of 3 runs per version. Green = better, red = worse, grey = within 1%.</div></div>`;
+  }).join("");
 })();
 </script>
 </body>

@@ -514,9 +514,9 @@ const BUILDS = [
 (function render() {
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let ci = 0;
-  /* own builds (own: true) always go last in every list, so nobody can call it bias */
+  /* sorted by FPS, highest first; own builds are labeled (MY OWN) */
   const nm = b => b.name + (b.own ? " (MY OWN)" : "");
-  const byFps = (x, y) => (!!x.own - !!y.own) || (y.fps - x.fps);
+  const byFps = (x, y) => y.fps - x.fps;
   /* same build, other version: the newest keeps its color, older versions get a washed-out tint */
   const desat = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255], g = (c[0] + c[1] + c[2]) / 3;
     return "#" + c.map(v => Math.round(v + (g - v) * k).toString(16).padStart(2, "0")).join(""); };
@@ -550,7 +550,7 @@ const BUILDS = [
 
   document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
     `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
-    [...B].sort((x, y) => (!!x.own - !!y.own) || (y.zones[id][0] - x.zones[id][0])).map(b => { const v = b.zones[id][0];
+    [...B].sort((x, y) => y.zones[id][0] - x.zones[id][0]).map(b => { const v = b.zones[id][0];
       return `<div class="bar"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><b>${f1(v)} fps</b></div>`; }).join("") +
     `</div></div>`).join("");
 

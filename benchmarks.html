@@ -457,7 +457,7 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila and absinthe (mine) from 2560×1440 (DLSS Quality; absinthe with ray reconstruction on). So those two rendered the most pixels and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
+    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila and absinthe (MY OWN) from 2560×1440 (DLSS Quality; absinthe with ray reconstruction on). So those two rendered the most pixels and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>AVG FPS PER ZONE</h3>
@@ -515,7 +515,7 @@ const BUILDS = [
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let ci = 0;
   /* own builds (own: true) always go last in every list, so nobody can call it bias */
-  const nm = b => b.name + (b.own ? " (mine)" : "");
+  const nm = b => b.name + (b.own ? " (MY OWN)" : "");
   const byFps = (x, y) => (!!x.own - !!y.own) || (y.fps - x.fps);
   /* same build, other version: the newest keeps its color, older versions get a washed-out tint */
   const desat = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255], g = (c[0] + c[1] + c[2]) / 3;

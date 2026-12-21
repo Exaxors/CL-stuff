@@ -414,14 +414,14 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 20.12.2026 · 19:53 UTC</div>
+        <div class="update-date">LATEST UPDATE: 21.12.2026 · 21:05 UTC</div>
       </div>
     </div>
 
     <a href="./benchmarks.html" class="bm-strip">
       <span class="bm-strip-tag">NEW</span>
-      <span><b>My Benchmarks:</b> absinthe (MY OWN), tequila, larp more better, VODKA on my rig · VIrage</span>
-      <span class="bm-strip-go">lead: 18.8 avg FPS at 4K →</span>
+      <span><b>My Benchmarks:</b> tequila, absinthe (MY OWN), larp more better, VODKA on my rig · VIrage</span>
+      <span class="bm-strip-go">lead: 18.4 avg FPS at 4K →</span>
     </a>
 
     <!-- PLAYABLE SECTION -->
@@ -433,27 +433,11 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. absinthe (MY OWN) -->
+      <!-- 1. tequila/larp (fork of vodka) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#1</span>
-            <span class="lb-title">absinthe (v0.0.2 PRIVATE) · MY OWN</span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">PLAYABLE · MY OWN BUILD</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          My own build, a vodka-based fork. In my <a href="./benchmarks.html" class="inline-link">benchmark</a> it's on top right now: 18.8 avg FPS (vs. 18.4 for tequila) with the best 1% lows of all builds (13.1 fps), on DLSS Quality at 4K, median of 3 runs. It's my own build, so take my ranking with a grain of salt, numbers are all on the benchmark page. No public links yet.
-        </div>
-      </div>
-      <!-- 2. tequila/larp (fork of vodka) -->
-      <div class="lb-card playable">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#2</span>
             <span class="lb-title"><a href="https://github.com/recompdev/tequila" target="_blank">tequila (v0.4.3)</a></span>
           </div>
           <div class="tag-row">
@@ -463,11 +447,27 @@
           </div>
         </div>
         <div class="lb-desc">
-          Another fork of vodka (by recompdev), based on vodka 0.7.7 with its own launcher, and pulls in fixes from larp more better and whiskey (crash guards, a fix for paging hangs, more streaming / shader workers, tweaks for 8–12 GB VRAM cards). ASI mods and DLSS 5 work again since 0.4.3, and it can import your vodka profiles. #2 on my rig behind my own absinthe: in my <a href="./benchmarks.html" class="inline-link">benchmark</a> it beat larp more better by about 16% avg FPS (18.4 vs 15.8, median of 3 runs) while rendering more pixels (DLSS Quality vs. Performance), only the fast drive stutters more. Still very fresh with hotfixes coming in daily.
+          Another fork of vodka (by recompdev), based on vodka 0.7.7 with its own launcher, and pulls in fixes from larp more better and whiskey (crash guards, a fix for paging hangs, more streaming / shader workers, tweaks for 8–12 GB VRAM cards). ASI mods and DLSS 5 work again since 0.4.3, and it can import your vodka profiles. #1 on my rig: in my <a href="./benchmarks.html" class="inline-link">benchmark</a> it beat larp more better by about 16% avg FPS (18.4 vs 15.8, median of 3 runs) while rendering more pixels (DLSS Quality vs. Performance), only the fast drive stutters more. Still very fresh with hotfixes coming in daily.
         </div>
         <div class="lb-actions">
           <a href="https://github.com/recompdev/tequila" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
           <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
+      </div>
+      <!-- 2. absinthe (MY OWN) -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#2</span>
+            <span class="lb-title">absinthe (v0.0.4) · MY OWN</span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · MY OWN BUILD</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          My own build, now on a VODKA 0.9.0 base with parts from larp more better and tequila. In my <a href="./benchmarks.html" class="inline-link">benchmark</a> 0.0.4 is right behind tequila on avg FPS (18.2 vs 18.4) but clearly smoother, with better 1% lows (11.5 vs 8.6 fps) and p99 (87 vs 117 ms), on DLSS Quality at 4K, median of 3 runs. It's my own build, so take my ranking with a grain of salt, all numbers are on the benchmark page. No public links yet.
         </div>
       </div>
       <!-- 3. larp more better -->
@@ -483,7 +483,7 @@
           </div>
         </div>
         <div class="lb-desc">
-          #3 on my rig behind absinthe and tequila, and BuildWatch's final leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier.
+          #3 on my rig behind tequila and my own absinthe, and BuildWatch's final leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier.
         </div>
         <div class="lb-actions">
           <a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>

@@ -418,6 +418,7 @@
   .runs { font-size: .68rem; color: var(--text-dim); line-height: 1.6; }
   .runs .ok { color: var(--green); } .runs .warn { color: var(--orange); }
   a.inline-link { color: var(--cyan); }
+  .ups { display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .5px; padding: 1px 6px; margin-left: 4px; border: 1px solid var(--gold); color: var(--gold); background: rgba(245,197,66,.08); vertical-align: 1px; white-space: nowrap; }
   .bm-warn { border-left: 3px solid var(--orange); padding: .6rem .8rem; background: rgba(255,148,77,.06); font-size: .74rem; line-height: 1.55; color: var(--text); margin-bottom: 1.2rem; }
 </style>
 </head>
@@ -457,7 +458,7 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila and absinthe (MY OWN) from 2560×1440 (DLSS Quality; absinthe with ray reconstruction on). So those two rendered the most pixels and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
+    <div class="bm-warn"><b>Not 1:1 settings (yet):</b> every build rendered to a 4K output with frame gen off, but the internal resolution differs: larp more better upscaled from 1920×1088 (DLSS Performance), VODKA from 2224×1248 (DLSS Balanced, ray reconstruction on) and tequila and absinthe (MY OWN) from 2560×1440 (DLSS Quality; absinthe with ray reconstruction on). The upscaler mode is marked in gold next to every build. So those two rendered the most pixels and still came out on top in avg FPS, while larp more better rendered the fewest. Take the gaps with a grain of salt until there's a run on identical settings.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>AVG FPS PER ZONE</h3>
@@ -517,6 +518,12 @@ const BUILDS = [
     fps: 11.17, p99: 126.52,
     zones: { "abismo-key-road": [11.81, 97.23], "vice-city-downtown-1": [11.61, 127.40], "atlantic-coast": [10.82, 136.86], "port-gellhorn-road": [11.45, 119.21], "jason-house": [11.52, 122.18], "fast-drive": [10.73, 117.94] },
     runs: ["contaminated", "contaminated", "complete"] }
+,
+  { name: "absinthe", short: "ABSINTHE", version: "0.0.4", date: "21.12.2026", virage: "0.7.2", note: "median of 3, DLSS Quality", own: true, color: "#3df08a",
+    url: "",
+    fps: 18.17, p99: 86.69,
+    zones: { "abismo-key-road": [21.02, 59.2], "vice-city-downtown-1": [19.30, 63.0], "atlantic-coast": [17.94, 68.0], "port-gellhorn-road": [18.77, 62.8], "jason-house": [18.87, 71.2], "fast-drive": [16.33, 97.3] },
+    runs: ["complete", "complete", "complete"] }
 ];
 
 (function render() {
@@ -525,6 +532,7 @@ const BUILDS = [
   /* sorted by FPS, highest first; own builds are labeled (MY OWN) */
   const nm = b => b.name + (b.own ? " (MY OWN)" : "");
   const ver = b => b.version + (b.private ? " (PRIVATE)" : "");
+  const ups = b => { const m = (b.note || "").match(/(DLSS|XeSS|FSR)[^,]*/); return m ? `<span class="ups">${esc(m[0].trim())}</span>` : ""; };
   const byFps = (x, y) => y.fps - x.fps;
   /* same build, other version: the newest keeps its color, older versions get a washed-out tint */
   const desat = (hex, k) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255], g = (c[0] + c[1] + c[2]) / 3;
@@ -537,8 +545,10 @@ const BUILDS = [
     return { ...b, older, color: older ? desat(base[b.name], Math.min(0.75, 0.45 * older)) : base[b.name] }; });
   /* own builds: only the newest version goes into the main comparison, all versions go into their own history box below */
   const bestOwn = {};
-  ALL.filter(b => b.own).forEach(b => { if (!bestOwn[b.name] || b.fps > bestOwn[b.name].fps) bestOwn[b.name] = b; });
-  /* own builds: only the best-performing version goes into the main comparison (in its full color), every version is in the history box below */
+  /* own builds: the newest PUBLIC version goes into the main comparison (fallback: best-performing private one), every version is in the history box below */
+  ALL.filter(b => b.own).forEach(b => { const cur = bestOwn[b.name];
+    const better = !cur || (cur.private && !b.private) || (!!cur.private === !!b.private && (b.private ? b.fps > cur.fps : newer(b.version, cur.version)));
+    if (better) bestOwn[b.name] = b; });
   const B = ALL.filter(b => !b.own || b === bestOwn[b.name]).map(b => b.own ? { ...b, color: base[b.name] } : b).sort(byFps);
   const f1 = n => n.toFixed(1);
   const low = p => 1000 / p;
@@ -553,14 +563,14 @@ const BUILDS = [
 
   document.getElementById("bm-tiles").innerHTML = B.map(b => {
     const diff = b.fps === best ? "fastest" : `${Math.round((b.fps / best - 1) * 100)}% vs. fastest`;
-    return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(nm(b))} <small>${esc(ver(b))} · ${esc(b.note)} · ${esc(b.date)}</small></div>
+    return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(nm(b))} ${ups(b)} <small>${esc(ver(b))} · ${esc(b.note)} · ${esc(b.date)}</small></div>
       <div class="tile"><div class="lbl">AVG FPS</div><div class="val" style="color:${b.color}">${f1(b.fps)}</div><div class="sub">${diff}</div></div>
       <div class="tile"><div class="lbl">1% LOW</div><div class="val" style="color:${b.color}">${f1(low(b.p99))}</div><div class="sub">fps</div></div>
       <div class="tile"><div class="lbl">P99</div><div class="val" style="color:${b.color}">${Math.round(b.p99)}</div><div class="sub">ms frametime</div></div></div>`;
   }).join("");
 
   document.getElementById("bm-legend").innerHTML = B.map(b =>
-    `<span><i class="sw" style="background:${b.color}"></i>${esc(nm(b))} ${esc(ver(b))} <small>· ${esc(b.date)}</small></span>`).join("");
+    `<span><i class="sw" style="background:${b.color}"></i>${esc(nm(b))} ${esc(ver(b))} ${ups(b)} <small>· ${esc(b.date)}</small></span>`).join("");
 
   document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
     `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
@@ -568,7 +578,7 @@ const BUILDS = [
       return `<div class="bar"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><b>${f1(v)} fps</b></div>`; }).join("") +
     `</div></div>`).join("");
 
-  const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
+  const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS<br>${ups(b)}</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
   const rows = ZONES.map(([id, label]) => `<tr><td>${label}</td>${B.map(b => `<td style="color:${b.color}">${f1(b.zones[id][0])}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${Math.round(b.zones[id][1])} ms</td>`).join("")}</tr>`).join("");
   const total = `<tr><td><b>Overall</b></td>${B.map(b => `<td style="color:${b.color}"><b>${f1(b.fps)}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${Math.round(b.p99)} ms</b></td>`).join("")}</tr>`;
   document.getElementById("bm-table").innerHTML = head + rows + total;
@@ -598,7 +608,7 @@ const BUILDS = [
     return `<div class="section-label" style="margin-top:1.6rem;"><span class="glow-box is-green"></span> ${esc(name)} (MY OWN) · version history</div>
       <div class="bm-box"><h3>EVERY VERSION, NEWEST FIRST · % = CHANGE VS. THE VERSION BELOW</h3>
       <div class="bm-table-wrap"><table class="bm-table">${head}${rows}</table></div>
-      <div class="bm-note">${verdict} Only the best-performing version is in the comparison above. Same rig, same VIrage track, median of 3 runs per version. Green = better, red = worse, grey = within 1%.</div></div>`;
+      <div class="bm-note">${verdict} Only the newest public version is in the comparison above. Same rig, same VIrage track, median of 3 runs per version. Green = better, red = worse, grey = within 1%.</div></div>`;
   }).join("");
 })();
 </script>

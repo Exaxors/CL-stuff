@@ -435,7 +435,7 @@
       </div>
     </header>
 
-    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">My Benchmarks</span></div>
+    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">My Benchmarks · absinthe with DLSS Quality + RR</span></div>
 
     <div class="bm-grid">
       <div class="bm-box">
@@ -448,8 +448,8 @@
           <dt>Storage</dt><dd>Samsung 970 EVO Plus 1 TB (NVMe)</dd>
           <dt>Game</dt><dd>Xbox 1.0.2.1</dd>
           <dt>Builds</dt><dd id="bm-builds"></dd>
-          <dt>Output</dt><dd>3840×2160 (4K), upscaled, frame gen off</dd>
-          <dt>Tool</dt><dd><a href="https://github.com/VIrage-bench/VIrage/releases/tag/v0.7.2" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage v0.7.2</a> (latest on 19.12.2026), track <code>virage-reference</code></dd>
+          <dt>Output</dt><dd>3840×2160 (4K), DLSS Quality (2560×1440) + ray reconstruction, frame gen off</dd>
+          <dt>Tool</dt><dd><a href="https://github.com/VIrage-bench/VIrage/releases/tag/v0.7.3" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage v0.7.3</a> (latest on 22.12.2026), track <code>virage-reference</code></dd>
         </dl>
         <div class="bm-note">These runs are on my own PC. If I add benchmarks from other people, their specs go right next to their numbers.</div>
       </div>
@@ -459,7 +459,7 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>Correction (22.12.2026): only compare builds with the same badge.</b> The VIrage runs don't load DLSS on their own (the launcher normally sets the DLSS path), so even with DLSS picked in the settings, some builds ran without it. Checked in every run's log, this is what really ran: <b>tequila and absinthe 0.0.2 / 0.0.4</b> used the game's own upscaler with no DLSS and no ray reconstruction (grey badge), <b>larp more better</b> ran DLSS Performance (1920×1088) without RR, and <b>VODKA</b> ran DLSS Balanced (2224×1248) with RR. So tequila vs. absinthe is a fair comparison, but neither can be compared with larp more better or VODKA here. New runs with DLSS Quality + RR really active for every build are coming.</div>
+    <div class="bm-warn"><b>Only my own build for now (22.12.2026):</b> VODKA got nuked today and the earlier runs of tequila, larp more better and VODKA weren't on equal settings (VIrage doesn't load DLSS on its own, so some of them ran without it). So this page only shows absinthe, every run checked in its log for DLSS Quality at 2560×1440 with ray reconstruction really active. Other builds come back once they're re-run the same way.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>AVG FPS PER ZONE</h3>
@@ -471,7 +471,7 @@
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
       <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.2 (track <code>virage-reference</code>, about 7½ min measured per run). Every build: median of 3 runs on the same settings (absinthe 0.0.3: ray reconstruction was off in run 1, on in runs 2–3). 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.3 (track <code>virage-reference</code>, about 7½ min measured per run). Same settings for every run, DLSS and ray reconstruction confirmed in each log. 2 runs per version are enough here, the runs were within 0.1–0.7% of each other. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
     </div>
 
     <div id="bm-own"></div>
@@ -492,39 +492,21 @@ const ZONES = [
   ["fast-drive", "Fast drive", "172 s · 180 km/h"]
 ];
 const BUILDS = [
-  { name: "larp more better", short: "LMB", version: "v0.7.0-hotfix2", date: "19.12.2026", virage: "0.7.2", note: "median of 3, DLSS Performance, no RR", group: "C",
-    url: "https://git.gtahub.st/larp-more-better/larp-more-better/releases/tag/v0.7.0-hotfix2",
-    fps: 15.82, p99: 80.89,
-    zones: { "abismo-key-road": [17.91, 71.55], "vice-city-downtown-1": [16.71, 70.17], "atlantic-coast": [15.18, 78.92], "port-gellhorn-road": [16.01, 71.64], "jason-house": [16.03, 76.01], "fast-drive": [14.83, 86.11] },
-    runs: ["complete", "contaminated", "contaminated"] },
-  { name: "VODKA", short: "VODKA", version: "0.8.1", date: "19.12.2026", virage: "0.7.2", note: "median of 3, DLSS Balanced + RR", group: "B",
-    url: "https://github.com/skuza-oss/vodka/releases",
-    fps: 13.13, p99: 111.75,
-    zones: { "abismo-key-road": [13.88, 81.94], "vice-city-downtown-1": [13.58, 103.06], "atlantic-coast": [12.74, 89.94], "port-gellhorn-road": [13.55, 83.13], "jason-house": [13.71, 90.68], "fast-drive": [12.56, 116.85] },
-    runs: ["complete", "complete", "complete"] },
-  { name: "tequila", short: "TEQUILA", version: "0.4.3", date: "19.12.2026", virage: "0.7.2", note: "median of 3, game upscaler, no DLSS/RR", group: "A",
-    url: "https://github.com/recompdev/tequila",
-    fps: 18.35, p99: 116.89,
-    zones: { "abismo-key-road": [21.33, 58.61], "vice-city-downtown-1": [20.30, 61.78], "atlantic-coast": [17.93, 67.97], "port-gellhorn-road": [19.85, 61.31], "jason-house": [19.71, 67.76], "fast-drive": [16.02, 152.55] },
-    runs: ["contaminated", "contaminated", "complete"] }
-,
-  { name: "absinthe", short: "ABSINTHE", version: "0.0.2", date: "20.12.2026", virage: "0.7.2", note: "median of 3, game upscaler, no DLSS/RR", group: "A", own: true, private: true, color: "#3df08a",
+  { name: "absinthe 0.0.5 (test build)", short: "0.0.5", version: "5096bc7a", date: "22.12.2026", virage: "0.7.3", note: "median of 2, DLSS Quality + RR", color: "#3df08a",
     url: "",
-    fps: 18.82, p99: 76.15,
-    zones: { "abismo-key-road": [21.42, 57.78], "vice-city-downtown-1": [19.96, 61.68], "atlantic-coast": [18.20, 66.51], "port-gellhorn-road": [19.60, 58.61], "jason-house": [19.59, 70.13], "fast-drive": [17.27, 83.99] },
-    runs: ["contaminated", "contaminated", "contaminated"] }
-,
-  { name: "absinthe", short: "ABSINTHE", version: "0.0.3", date: "20.12.2026", virage: "0.7.2", note: "median of 3, DLSS Quality + RR", group: "B", own: true, private: true, color: "#3df08a",
+    fps: 11.05, p99: 133.1,
+    zones: { "abismo-key-road": [11.71, 97.0], "vice-city-downtown-1": [11.40, 127.1], "atlantic-coast": [10.76, 104.4], "port-gellhorn-road": [11.44, 100.8], "jason-house": [11.20, 126.5], "fast-drive": [10.66, 137.8] },
+    runs: ["complete", "complete"] },
+  { name: "absinthe 0.0.5 · old picture", short: "0.0.5 OLD PIC", version: "5096bc7a", date: "22.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, 16x AF + texture sharpness off", color: "#9ff5c3",
     url: "",
-    fps: 11.17, p99: 126.52,
-    zones: { "abismo-key-road": [11.81, 97.23], "vice-city-downtown-1": [11.61, 127.40], "atlantic-coast": [10.82, 136.86], "port-gellhorn-road": [11.45, 119.21], "jason-house": [11.52, 122.18], "fast-drive": [10.73, 117.94] },
-    runs: ["contaminated", "contaminated", "complete"] }
-,
-  { name: "absinthe", short: "ABSINTHE", version: "0.0.4", date: "21.12.2026", virage: "0.7.2", note: "median of 3, game upscaler, no DLSS/RR", group: "A", own: true, color: "#3df08a",
+    fps: 11.18, p99: 132.9,
+    zones: { "abismo-key-road": [11.93, 94.2], "vice-city-downtown-1": [11.44, 127.0], "atlantic-coast": [10.92, 103.0], "port-gellhorn-road": [11.56, 100.6], "jason-house": [11.54, 126.0], "fast-drive": [10.72, 139.5] },
+    runs: ["complete"] },
+  { name: "absinthe 0.0.2", short: "0.0.2", version: "(PRIVATE)", date: "22.12.2026", virage: "0.7.3", note: "median of 2, DLSS Quality + RR", color: "#7fa894",
     url: "",
-    fps: 18.17, p99: 86.69,
-    zones: { "abismo-key-road": [21.02, 59.2], "vice-city-downtown-1": [19.30, 63.0], "atlantic-coast": [17.94, 68.0], "port-gellhorn-road": [18.77, 62.8], "jason-house": [18.87, 71.2], "fast-drive": [16.33, 97.3] },
-    runs: ["complete", "complete", "complete"] }
+    fps: 11.16, p99: 133.45,
+    zones: { "abismo-key-road": [11.87, 95.8], "vice-city-downtown-1": [11.47, 129.9], "atlantic-coast": [10.86, 103.8], "port-gellhorn-road": [11.51, 101.9], "jason-house": [11.54, 127.0], "fast-drive": [10.71, 138.9] },
+    runs: ["complete", "complete"] }
 ];
 
 (function render() {

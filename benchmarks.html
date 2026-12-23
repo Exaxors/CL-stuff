@@ -431,14 +431,14 @@
     <header class="header">
       <div>
         <h1>ABSINTHE BENCHMARKS</h1>
-        <div class="sub" id="bm-sub">VIRAGE v0.7.2 · REFERENCE TRACK</div>
+        <div class="sub" id="bm-sub">VIRAGE v0.7.3 · REFERENCE TRACK</div>
       </div>
       <div class="btn-group">
         <a href="./leaderboard.html" class="btn">← LEADERBOARD</a>
       </div>
     </header>
 
-    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">My Benchmarks · absinthe with DLSS Quality + RR</span></div>
+    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">Absinthe 0.0.6: same FPS, 22% better 1% lows</span></div>
 
     <div class="bm-grid">
       <div class="bm-box">
@@ -462,27 +462,28 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>Only my own build for now (22.12.2026):</b> VODKA got nuked today and the earlier runs of tequila, larp more better and VODKA weren't on equal settings (VIrage doesn't load DLSS on its own, so some of them ran without it). So this page only shows absinthe, every run checked in its log for DLSS Quality at 2560×1440 with ray reconstruction really active. Other builds come back once they're re-run the same way.</div>
+    <div class="bm-warn"><b>New round (23.12.2026):</b> 0.0.6, 0.0.5 and 0.0.2 were each run once on the same day with the same settings, DLSS Quality at 2560×1440 with ray reconstruction confirmed in every log. Older runs aren't mixed in: the PC was 2–3% slower that day for every version, so numbers from other days don't compare. <b>The headline:</b> average FPS is a tie (the GPU is the limit), but 0.0.6's 1% lows are 8.9 fps vs. 7.3 for both older versions (+22%), so much less stutter.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
-      <h3>AVG FPS PER ZONE</h3>
+      <h3>AVG FPS PER ZONE · A TIE, THE GPU IS THE LIMIT</h3>
       <div class="bm-legend" id="bm-legend"></div>
-      <div class="bm-note" style="margin:0 0 .9rem;border-left:2px solid var(--gold);padding-left:.6rem;color:var(--text);"><b style="color:var(--gold);">HINT:</b> absinthe 0.0.5 has <b>16x anisotropic filtering</b> and <b>texture sharpness</b> turned on by default for a better picture. The "old picture" run has both turned off, which gives about 1% more FPS (11.18 vs 11.05). If you need every frame, turn these two settings off.</div>
+      <div class="bm-note" style="margin:0 0 .9rem;border-left:2px solid var(--gold);padding-left:.6rem;color:var(--text);"><b style="color:var(--gold);">HINT:</b> absinthe 0.0.5 has <b>16x anisotropic filtering</b> and <b>texture sharpness</b> turned on by default for a better picture. In an earlier test (22.12) turning both off gave about 1% more FPS. If you need every frame, turn these two settings off.</div>
       <div id="bm-zones"></div>
+      <div class="bm-note">Bars start at 0 fps, so small differences look as small as they are. All three are within about 2% in every zone.</div>
     </div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
-      <h3>FAST DRIVE · 0.0.6 PROGRESS</h3>
-      <div class="bm-note" style="margin:0 0 .8rem;">Only the fast drive (172 s at 180 km/h), the hardest part of the track, run on its own with a short VIrage track (<code>absinthe-fastdrive</code>). Same settings as above, DLSS Quality + RR confirmed in every log. Bars show the p99 frame time (the slowest 1% of frames, shorter is better). 0.0.6 is still a test build, these are its base runs as it changes.</div>
-      <div id="bm-fd"></div>
-      <div class="bm-table-wrap" style="margin-top:.8rem;"><table class="bm-table" id="bm-fd-table"></table></div>
+      <h3>1% LOW PER ZONE · HIGHER IS BETTER</h3>
+      <div class="bm-legend" id="bm-legend-low"></div>
+      <div id="bm-lows"></div>
+      <div class="bm-note">1% low = 1000 / p99 frame time, the slowest 1% of frames. 0.0.6 is better in Vice City downtown, Port Gellhorn road, Jason's house and the fast drive. Abismo Key road and Atlantic coast didn't improve: 0.0.6 is 1–2% lower there. * = background load during that zone in the 0.0.5 run. One run per version, same day.</div>
     </div>
 
     <div class="bm-box">
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
       <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.3 (track <code>virage-reference</code>, about 7½ min measured per run). Same settings for every run, DLSS and ray reconstruction confirmed in each log. 2 runs per version are enough here, the runs were within 0.1–0.7% of each other. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.3 (track <code>virage-reference</code>, about 7½ min measured per run). Same settings for every run, DLSS and ray reconstruction confirmed in each log. One run per version, all on 23.12.2026; the 0.0.5 run had background load in Port Gellhorn road. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
     </div>
 
     <div id="bm-own"></div>
@@ -503,21 +504,22 @@ const ZONES = [
   ["fast-drive", "Fast drive", "172 s · 180 km/h"]
 ];
 const BUILDS = [
-  { name: "absinthe 0.0.5 (test build)", short: "0.0.5", version: "5096bc7a", date: "22.12.2026", virage: "0.7.3", note: "median of 2, DLSS Quality + RR", color: "#3df08a",
+  { name: "absinthe 0.0.6 (test build)", short: "0.0.6", version: "6a93959f", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#ff944d",
     url: "",
-    fps: 11.05, p99: 133.1,
-    zones: { "abismo-key-road": [11.71, 97.0], "vice-city-downtown-1": [11.40, 127.1], "atlantic-coast": [10.76, 104.4], "port-gellhorn-road": [11.44, 100.8], "jason-house": [11.20, 126.5], "fast-drive": [10.66, 137.8] },
-    runs: ["complete", "complete"] },
-  { name: "absinthe 0.0.5 · old picture", short: "0.0.5 OLD PIC", version: "5096bc7a", date: "22.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, 16x AF + texture sharpness off", color: "#34d6d6",
-    url: "",
-    fps: 11.18, p99: 132.9,
-    zones: { "abismo-key-road": [11.93, 94.2], "vice-city-downtown-1": [11.44, 127.0], "atlantic-coast": [10.92, 103.0], "port-gellhorn-road": [11.56, 100.6], "jason-house": [11.54, 126.0], "fast-drive": [10.72, 139.5] },
+    fps: 10.777, p99: 112.729,
+    zones: { "abismo-key-road": [11.46, 99.9], "vice-city-downtown-1": [11.19, 101.6], "atlantic-coast": [10.49, 108.4], "port-gellhorn-road": [11.09, 100.2], "jason-house": [11.17, 106.8], "fast-drive": [10.29, 117.5] },
     runs: ["complete"] },
-  { name: "absinthe 0.0.2", short: "0.0.2", version: "(PRIVATE)", date: "22.12.2026", virage: "0.7.3", note: "median of 2, DLSS Quality + RR", color: "#c08cff",
+  { name: "absinthe 0.0.5", short: "0.0.5", version: "5096bc7a", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#3df08a",
     url: "",
-    fps: 11.16, p99: 133.45,
-    zones: { "abismo-key-road": [11.87, 95.8], "vice-city-downtown-1": [11.47, 129.9], "atlantic-coast": [10.86, 103.8], "port-gellhorn-road": [11.51, 101.9], "jason-house": [11.54, 127.0], "fast-drive": [10.71, 138.9] },
-    runs: ["complete", "complete"] }
+    fps: 10.752, p99: 137.779,
+    zones: { "abismo-key-road": [11.52, 98.6], "vice-city-downtown-1": [10.98, 130.6], "atlantic-coast": [10.47, 106.8], "port-gellhorn-road": [10.90, 106.5], "jason-house": [11.11, 131.3], "fast-drive": [10.36, 142.9] },
+    flagged: { "port-gellhorn-road": "background load during this zone" },
+    runs: ["contaminated (Port Gellhorn road only)"] },
+  { name: "absinthe 0.0.2", short: "0.0.2", version: "(PRIVATE)", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#c08cff",
+    url: "",
+    fps: 10.818, p99: 137.487,
+    zones: { "abismo-key-road": [11.60, 98.9], "vice-city-downtown-1": [11.11, 130.2], "atlantic-coast": [10.49, 106.5], "port-gellhorn-road": [11.14, 104.2], "jason-house": [11.13, 129.4], "fast-drive": [10.38, 143.3] },
+    runs: ["complete"] }
 ];
 
 (function render() {
@@ -558,7 +560,7 @@ const BUILDS = [
     return `<span class="bl">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="inline-link" style="color:${b.color}">` : `<span style="color:${b.color}">`}${esc(r.name || nm(b))} ${esc(ver(b))}${b.url ? "</a>" : "</span>"} <small style="color:var(--text-dim)">· ${esc(r.note || b.note)} · benched ${esc(b.date)}</small></span>`; }).join("");
 
   document.getElementById("bm-tiles").innerHTML = B.map(b => {
-    const diff = b.fps === best ? "fastest" : `${Math.round((b.fps / best - 1) * 100)}% vs. fastest`;
+    const diff = b.fps === best ? "fastest" : `${((b.fps / best - 1) * 100).toFixed(1)}% vs. fastest`;
     return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(nm(b))} ${ups(b)} <small>${esc(ver(b))} · ${esc(b.note)} · ${esc(b.date)}</small></div>
       <div class="tile"><div class="lbl">AVG FPS</div><div class="val" style="color:${b.color}">${f1(b.fps)}</div><div class="sub">${diff}</div></div>
       <div class="tile"><div class="lbl">1% LOW</div><div class="val" style="color:${b.color}">${f1(low(b.p99))}</div><div class="sub">fps</div></div>
@@ -568,16 +570,29 @@ const BUILDS = [
   document.getElementById("bm-legend").innerHTML = B.map(b =>
     `<span><i class="sw" style="background:${b.color}"></i>${esc(nm(b))} ${esc(ver(b))} ${ups(b)} <small>· ${esc(b.date)}</small></span>`).join("");
 
+  document.getElementById("bm-legend-low").innerHTML = document.getElementById("bm-legend").innerHTML;
+  const flag = (b, id) => b.flagged && b.flagged[id] ? "*" : "";
+  const maxLow = Math.ceil(Math.max(...B.flatMap(b => Object.values(b.zones).map(z => low(z[1])))) / 2) * 2 * 1.08;
+  document.getElementById("bm-lows").innerHTML = ZONES.map(([id, label, info]) =>
+    `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
+    [...B].sort((x, y) => x.zones[id][1] - y.zones[id][1]).map(b => { const v = low(b.zones[id][1]);
+      const tip = `${nm(b)} ${ver(b)} · 1% low ${f1(v)} fps · p99 frame time ${Math.round(b.zones[id][1])} ms${flag(b, id) ? " · " + b.flagged[id] : ""}`;
+      return `<div class="bar" title="${esc(tip)}"><span style="width:${(v / maxLow * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}${flag(b, id)}</i><b>${f1(v)} fps</b></div>`; }).join("") +
+    `</div></div>`).join("") +
+    `<div class="zone"><div class="zn"><b>Overall</b><small>whole track</small></div><div class="bars">` +
+    [...B].sort((x, y) => x.p99 - y.p99).map(b => { const v = low(b.p99);
+      return `<div class="bar" title="${esc(nm(b) + " " + ver(b) + " · overall 1% low " + f1(v) + " fps")}"><span style="width:${(v / maxLow * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}</i><b>${f1(v)} fps</b></div>`; }).join("") + `</div></div>`;
+
   document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
     `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
     [...B].sort((x, y) => y.zones[id][0] - x.zones[id][0]).map(b => { const v = b.zones[id][0];
       const tip = `${nm(b)} ${ver(b)} · ${f1(v)} fps · p99 frame time ${Math.round(b.zones[id][1])} ms`;
-      return `<div class="bar" title="${esc(tip)}"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}</i><b>${f1(v)} fps</b></div>`; }).join("") +
+      return `<div class="bar" title="${esc(tip)}"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}${flag(b, id)}</i><b>${f1(v)} fps</b></div>`; }).join("") +
     `</div></div>`).join("");
 
-  const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS<br>${ups(b)}</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
-  const rows = ZONES.map(([id, label]) => `<tr><td>${label}</td>${B.map(b => `<td style="color:${b.color}">${f1(b.zones[id][0])}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${Math.round(b.zones[id][1])} ms</td>`).join("")}</tr>`).join("");
-  const total = `<tr><td><b>Overall</b></td>${B.map(b => `<td style="color:${b.color}"><b>${f1(b.fps)}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${Math.round(b.p99)} ms</b></td>`).join("")}</tr>`;
+  const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS<br>${ups(b)}</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} 1% LOW</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
+  const rows = ZONES.map(([id, label]) => `<tr><td>${label}</td>${B.map(b => `<td style="color:${b.color}">${f1(b.zones[id][0])}${flag(b, id)}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${f1(low(b.zones[id][1]))}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${Math.round(b.zones[id][1])} ms</td>`).join("")}</tr>`).join("");
+  const total = `<tr><td><b>Overall</b></td>${B.map(b => `<td style="color:${b.color}"><b>${f1(b.fps)}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${f1(low(b.p99))}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${Math.round(b.p99)} ms</b></td>`).join("")}</tr>`;
   document.getElementById("bm-table").innerHTML = head + rows + total;
 
   document.getElementById("bm-runs").innerHTML = "Runs · " + B.map(b =>
@@ -609,28 +624,7 @@ const BUILDS = [
   }).join("");
 })();
 
-/* ===== FAST DRIVE track runs (absinthe-fastdrive, 1 run each unless noted). Oldest first. ===== */
-const FD = [
-  { name: "absinthe 0.0.2", ver: "(PRIVATE)", date: "22.12.2026", note: "fast-drive pass of the full track, median of 2", color: "#c08cff", fps: 10.71, p50: 93.3, p95: 126.1, p99: 138.9 },
-  { name: "absinthe 0.0.5", ver: "5096bc7a", date: "22.12.2026", note: "", color: "#34d6d6", fps: 10.70, p50: 93.0, p95: 127.5, p99: 140.4 },
-  { name: "absinthe 0.0.6 test", ver: "f7a0851a", date: "22.12.2026", note: "lmb hitch fix", color: "#7fa894", fps: 10.63, p50: 93.8, p95: 123.5, p99: 136.7 },
-  { name: "absinthe 0.0.6 test", ver: "17e1690e", date: "22.12.2026", note: "", color: "#9ff5c3", fps: 10.57, p50: 93.9, p95: 122.4, p99: 135.4 },
-  { name: "absinthe 0.0.6 test", ver: "17e1690e", date: "22.12.2026", note: "384 command lists", color: "#f5c542", fps: 10.62, p50: 93.7, p95: 108.5, p99: 117.8 },
-  { name: "absinthe 0.0.6 test", ver: "87d4dd99", date: "22.12.2026", note: "default settings", color: "#3df08a", fps: 10.54, p50: 94.2, p95: 109.6, p99: 116.8 },
-];
-(() => {
-  const e = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const lab = f => `${f.name} ${f.ver}${f.note ? " · " + f.note : ""}`;
-  const max = Math.max(...FD.map(f => f.p99)) * 1.22;
-  const sh = f => `${f.name.replace("absinthe ", "")} ${f.ver}${f.note && f.note.length < 22 ? " · " + f.note : ""}`;
-  document.getElementById("bm-fd").innerHTML = `<div class="bars">` + FD.map(f => {
-    const tip = `${lab(f)} · ${f.fps.toFixed(2)} fps · p95 ${f.p95.toFixed(1)} ms · p99 ${f.p99.toFixed(1)} ms · ${f.date}`;
-    return `<div class="bar" title="${e(tip)}"><span style="width:${(f.p99 / max * 100).toFixed(1)}%;background:linear-gradient(90deg, ${f.color}55, ${f.color})"></span><i>${e(sh(f))}</i><b>p99 ${f.p99.toFixed(1)} ms</b></div>`;
-  }).join("") + `</div>`;
-  document.getElementById("bm-fd-table").innerHTML =
-    `<tr><th>BUILD</th><th>AVG FPS</th><th>P50</th><th>P95</th><th>P99</th><th>1% LOW</th></tr>` +
-    FD.map(f => `<tr><td style="color:${f.color}">${e(lab(f))}</td><td>${f.fps.toFixed(2)}</td><td>${f.p50.toFixed(1)} ms</td><td>${f.p95.toFixed(1)} ms</td><td>${f.p99.toFixed(1)} ms</td><td>${(1000 / f.p99).toFixed(1)}</td></tr>`).join("");
-})();
+
 </script>
 </body>
 </html>

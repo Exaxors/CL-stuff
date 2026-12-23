@@ -409,6 +409,9 @@
   .bar { position: relative; height: 15px; background: rgba(255,255,255,.03); }
   .bar span { display: block; height: 100%; }
   .bar b { position: absolute; right: 6px; top: 0; font-size: .65rem; line-height: 15px; color: var(--text-bright); font-weight: 700; }
+  .bar i { position: absolute; left: 6px; top: 0; font-style: normal; font-size: .6rem; line-height: 15px; font-weight: 700; letter-spacing: .5px; color: var(--text-bright); text-shadow: 0 0 3px #000, 0 0 2px #000; pointer-events: none; }
+  .bar { cursor: help; }
+  .bar:hover span { filter: brightness(1.25); }
   .bm-table-wrap { overflow-x: auto; }
   .bm-table { width: 100%; border-collapse: collapse; font-size: .74rem; }
   .bm-table th, .bm-table td { padding: .4rem .5rem; border-bottom: 1px solid rgba(0,50,153,.5); text-align: right; white-space: nowrap; }
@@ -467,6 +470,13 @@
       <div id="bm-zones"></div>
     </div>
 
+    <div class="bm-box" style="margin-bottom:1.2rem;">
+      <h3>FAST DRIVE · 0.0.6 PROGRESS</h3>
+      <div class="bm-note" style="margin:0 0 .8rem;">Only the fast drive (172 s at 180 km/h), the hardest part of the track, run on its own with a short VIrage track (<code>absinthe-fastdrive</code>). Same settings as above, DLSS Quality + RR confirmed in every log. Bars show the p99 frame time (the slowest 1% of frames, shorter is better). 0.0.6 is still a test build, these are its base runs as it changes.</div>
+      <div id="bm-fd"></div>
+      <div class="bm-table-wrap" style="margin-top:.8rem;"><table class="bm-table" id="bm-fd-table"></table></div>
+    </div>
+
     <div class="bm-box">
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
@@ -497,12 +507,12 @@ const BUILDS = [
     fps: 11.05, p99: 133.1,
     zones: { "abismo-key-road": [11.71, 97.0], "vice-city-downtown-1": [11.40, 127.1], "atlantic-coast": [10.76, 104.4], "port-gellhorn-road": [11.44, 100.8], "jason-house": [11.20, 126.5], "fast-drive": [10.66, 137.8] },
     runs: ["complete", "complete"] },
-  { name: "absinthe 0.0.5 · old picture", short: "0.0.5 OLD PIC", version: "5096bc7a", date: "22.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, 16x AF + texture sharpness off", color: "#9ff5c3",
+  { name: "absinthe 0.0.5 · old picture", short: "0.0.5 OLD PIC", version: "5096bc7a", date: "22.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, 16x AF + texture sharpness off", color: "#34d6d6",
     url: "",
     fps: 11.18, p99: 132.9,
     zones: { "abismo-key-road": [11.93, 94.2], "vice-city-downtown-1": [11.44, 127.0], "atlantic-coast": [10.92, 103.0], "port-gellhorn-road": [11.56, 100.6], "jason-house": [11.54, 126.0], "fast-drive": [10.72, 139.5] },
     runs: ["complete"] },
-  { name: "absinthe 0.0.2", short: "0.0.2", version: "(PRIVATE)", date: "22.12.2026", virage: "0.7.3", note: "median of 2, DLSS Quality + RR", color: "#7fa894",
+  { name: "absinthe 0.0.2", short: "0.0.2", version: "(PRIVATE)", date: "22.12.2026", virage: "0.7.3", note: "median of 2, DLSS Quality + RR", color: "#c08cff",
     url: "",
     fps: 11.16, p99: 133.45,
     zones: { "abismo-key-road": [11.87, 95.8], "vice-city-downtown-1": [11.47, 129.9], "atlantic-coast": [10.86, 103.8], "port-gellhorn-road": [11.51, 101.9], "jason-house": [11.54, 127.0], "fast-drive": [10.71, 138.9] },
@@ -560,7 +570,8 @@ const BUILDS = [
   document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
     `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
     [...B].sort((x, y) => y.zones[id][0] - x.zones[id][0]).map(b => { const v = b.zones[id][0];
-      return `<div class="bar"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><b>${f1(v)} fps</b></div>`; }).join("") +
+      const tip = `${nm(b)} ${ver(b)} · ${f1(v)} fps · p99 frame time ${Math.round(b.zones[id][1])} ms`;
+      return `<div class="bar" title="${esc(tip)}"><span style="width:${(v / maxZone * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}</i><b>${f1(v)} fps</b></div>`; }).join("") +
     `</div></div>`).join("");
 
   const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS<br>${ups(b)}</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
@@ -595,6 +606,29 @@ const BUILDS = [
       <div class="bm-table-wrap"><table class="bm-table">${head}${rows}</table></div>
       <div class="bm-note">${verdict} Only the newest public version is in the comparison above. Same rig, same VIrage track, median of 3 runs per version. Green = better, red = worse, grey = within 1%.</div></div>`;
   }).join("");
+})();
+
+/* ===== FAST DRIVE track runs (absinthe-fastdrive, 1 run each unless noted). Oldest first. ===== */
+const FD = [
+  { name: "absinthe 0.0.2", ver: "(PRIVATE)", date: "22.12.2026", note: "fast-drive pass of the full track, median of 2", color: "#c08cff", fps: 10.71, p50: 93.3, p95: 126.1, p99: 138.9 },
+  { name: "absinthe 0.0.5", ver: "5096bc7a", date: "22.12.2026", note: "", color: "#34d6d6", fps: 10.70, p50: 93.0, p95: 127.5, p99: 140.4 },
+  { name: "absinthe 0.0.6 test", ver: "f7a0851a", date: "22.12.2026", note: "lmb hitch fix", color: "#7fa894", fps: 10.63, p50: 93.8, p95: 123.5, p99: 136.7 },
+  { name: "absinthe 0.0.6 test", ver: "17e1690e", date: "22.12.2026", note: "", color: "#9ff5c3", fps: 10.57, p50: 93.9, p95: 122.4, p99: 135.4 },
+  { name: "absinthe 0.0.6 test", ver: "17e1690e", date: "22.12.2026", note: "384 command lists", color: "#f5c542", fps: 10.62, p50: 93.7, p95: 108.5, p99: 117.8 },
+  { name: "absinthe 0.0.6 test", ver: "87d4dd99", date: "22.12.2026", note: "default settings", color: "#3df08a", fps: 10.54, p50: 94.2, p95: 109.6, p99: 116.8 },
+];
+(() => {
+  const e = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const lab = f => `${f.name} ${f.ver}${f.note ? " · " + f.note : ""}`;
+  const max = Math.max(...FD.map(f => f.p99)) * 1.22;
+  const sh = f => `${f.name.replace("absinthe ", "")} ${f.ver}${f.note && f.note.length < 22 ? " · " + f.note : ""}`;
+  document.getElementById("bm-fd").innerHTML = `<div class="bars">` + FD.map(f => {
+    const tip = `${lab(f)} · ${f.fps.toFixed(2)} fps · p95 ${f.p95.toFixed(1)} ms · p99 ${f.p99.toFixed(1)} ms · ${f.date}`;
+    return `<div class="bar" title="${e(tip)}"><span style="width:${(f.p99 / max * 100).toFixed(1)}%;background:linear-gradient(90deg, ${f.color}55, ${f.color})"></span><i>${e(sh(f))}</i><b>p99 ${f.p99.toFixed(1)} ms</b></div>`;
+  }).join("") + `</div>`;
+  document.getElementById("bm-fd-table").innerHTML =
+    `<tr><th>BUILD</th><th>AVG FPS</th><th>P50</th><th>P95</th><th>P99</th><th>1% LOW</th></tr>` +
+    FD.map(f => `<tr><td style="color:${f.color}">${e(lab(f))}</td><td>${f.fps.toFixed(2)}</td><td>${f.p50.toFixed(1)} ms</td><td>${f.p95.toFixed(1)} ms</td><td>${f.p99.toFixed(1)} ms</td><td>${(1000 / f.p99).toFixed(1)}</td></tr>`).join("");
 })();
 </script>
 </body>

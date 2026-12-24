@@ -438,7 +438,7 @@
       </div>
     </header>
 
-    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">Absinthe 0.0.6: same FPS, 22% better 1% lows</span></div>
+    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">Absinthe 0.0.6: 14% better 1% lows, better reflections</span></div>
 
     <div class="bm-grid">
       <div class="bm-box">
@@ -462,28 +462,28 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>New round (23.12.2026):</b> 0.0.6, 0.0.5 and 0.0.2 were each run once on the same day with the same settings, DLSS Quality at 2560×1440 with ray reconstruction confirmed in every log. Older runs aren't mixed in: the PC was 2–3% slower that day for every version, so numbers from other days don't compare. <b>The headline:</b> average FPS is a tie (the GPU is the limit), but 0.0.6's 1% lows are 8.9 fps vs. 7.3 for both older versions (+22%), so much less stutter.</div>
+    <div class="bm-warn"><b>New round (24.12.2026):</b> 0.0.6 and 0.0.5 run once each with the same settings, DLSS Quality at 2560×1440 with ray reconstruction confirmed in every log. <b>The headline:</b> 0.0.6's 1% lows are 8.4 fps vs. 7.4 for 0.0.5 (<b>+14%</b>, less stutter). Its average FPS is about <b>5% lower</b>, because 0.0.6 turns on <b>Raw reflections</b> by default (sharper ray-traced reflections, cleaned by ray reconstruction). You can turn them off: the earlier 0.0.6 build without them (6a93959f, run on 23.12, when 0.0.5 measured the same 10.75 fps) had the same average FPS as 0.0.5. On the short track, the same build ran 11.15 fps with Raw reflections off and 10.63 with them on.</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
-      <h3>AVG FPS PER ZONE · A TIE, THE GPU IS THE LIMIT</h3>
+      <h3>AVG FPS PER ZONE · RAW REFLECTIONS COST ABOUT 5%</h3>
       <div class="bm-legend" id="bm-legend"></div>
       <div class="bm-note" style="margin:0 0 .9rem;border-left:2px solid var(--gold);padding-left:.6rem;color:var(--text);"><b style="color:var(--gold);">HINT:</b> absinthe 0.0.5 has <b>16x anisotropic filtering</b> and <b>texture sharpness</b> turned on by default for a better picture. In an earlier test (22.12) turning both off gave about 1% more FPS. If you need every frame, turn these two settings off.</div>
       <div id="bm-zones"></div>
-      <div class="bm-note">Bars start at 0 fps, so small differences look as small as they are. All three are within about 2% in every zone.</div>
+      <div class="bm-note">Bars start at 0 fps, so small differences look as small as they are. Without Raw reflections 0.0.6 and 0.0.5 are within about 2% in every zone (the GPU is the limit); with them, 0.0.6 is 3–7% lower. * = background load during that zone.</div>
     </div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>1% LOW PER ZONE · HIGHER IS BETTER</h3>
       <div class="bm-legend" id="bm-legend-low"></div>
       <div id="bm-lows"></div>
-      <div class="bm-note">1% low = 1000 / p99 frame time, the slowest 1% of frames. 0.0.6 is better in Vice City downtown, Port Gellhorn road, Jason's house and the fast drive. Abismo Key road and Atlantic coast didn't improve: 0.0.6 is 1–2% lower there. * = background load during that zone in the 0.0.5 run. One run per version, same day.</div>
+      <div class="bm-note">1% low = 1000 / p99 frame time, the slowest 1% of frames. With its default settings 0.0.6 is better than 0.0.5 in Vice City downtown (+19%), Jason's house (+6%) and the fast drive (+16%), the same in Port Gellhorn road, and about 5% lower in Abismo Key road and Atlantic coast. Without Raw reflections the 1% lows are higher still (8.9 fps overall). * = background load during that zone. One run per version.</div>
     </div>
 
     <div class="bm-box">
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
       <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.3 (track <code>virage-reference</code>, about 7½ min measured per run). Same settings for every run, DLSS and ray reconstruction confirmed in each log. One run per version, all on 23.12.2026; the 0.0.5 run had background load in Port Gellhorn road. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.3 (track <code>virage-reference</code>, about 7½ min measured per run). Same settings for every run, DLSS and ray reconstruction confirmed in each log. One run per version: 0.0.6 default and 0.0.5 on 24.12.2026, 0.0.6 with Raw reflections off (earlier build 6a93959f) on 23.12.2026. Zones marked * had background load. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
     </div>
 
     <div id="bm-own"></div>
@@ -504,22 +504,23 @@ const ZONES = [
   ["fast-drive", "Fast drive", "172 s · 180 km/h"]
 ];
 const BUILDS = [
-  { name: "absinthe 0.0.6 (test build)", short: "0.0.6", version: "6a93959f", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#ff944d",
+  { name: "absinthe 0.0.6 · default (Raw reflections on)", short: "0.0.6", version: "test5 45ac60a9", date: "24.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, Raw reflections on", color: "#ff944d",
+    url: "",
+    fps: 10.21, p99: 119.31,
+    zones: { "abismo-key-road": [10.86, 103.7], "vice-city-downtown-1": [10.23, 109.8], "atlantic-coast": [10.05, 112.2], "port-gellhorn-road": [10.68, 102.7], "jason-house": [10.42, 126.6], "fast-drive": [9.83, 123.2] },
+    flagged: { "fast-drive": "background load during this zone" },
+    runs: ["contaminated (fast drive only)"] },
+  { name: "absinthe 0.0.6 · Raw reflections off (earlier 0.0.6 build)", short: "0.0.6 raw off", version: "6a93959f", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, earlier 0.0.6 build without Raw reflections", color: "#ffc58f",
     url: "",
     fps: 10.777, p99: 112.729,
     zones: { "abismo-key-road": [11.46, 99.9], "vice-city-downtown-1": [11.19, 101.6], "atlantic-coast": [10.49, 108.4], "port-gellhorn-road": [11.09, 100.2], "jason-house": [11.17, 106.8], "fast-drive": [10.29, 117.5] },
     runs: ["complete"] },
-  { name: "absinthe 0.0.5", short: "0.0.5", version: "5096bc7a", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#3df08a",
+  { name: "absinthe 0.0.5", short: "0.0.5", version: "5096bc7a", date: "24.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#3df08a",
     url: "",
-    fps: 10.752, p99: 137.779,
-    zones: { "abismo-key-road": [11.52, 98.6], "vice-city-downtown-1": [10.98, 130.6], "atlantic-coast": [10.47, 106.8], "port-gellhorn-road": [10.90, 106.5], "jason-house": [11.11, 131.3], "fast-drive": [10.36, 142.9] },
-    flagged: { "port-gellhorn-road": "background load during this zone" },
-    runs: ["contaminated (Port Gellhorn road only)"] },
-  { name: "absinthe 0.0.2", short: "0.0.2", version: "(PRIVATE)", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#c08cff",
-    url: "",
-    fps: 10.818, p99: 137.487,
-    zones: { "abismo-key-road": [11.60, 98.9], "vice-city-downtown-1": [11.11, 130.2], "atlantic-coast": [10.49, 106.5], "port-gellhorn-road": [11.14, 104.2], "jason-house": [11.13, 129.4], "fast-drive": [10.38, 143.3] },
-    runs: ["complete"] }
+    fps: 10.728, p99: 135.76,
+    zones: { "abismo-key-road": [11.47, 98.5], "vice-city-downtown-1": [10.97, 130.8], "atlantic-coast": [10.41, 106.1], "port-gellhorn-road": [11.03, 102.6], "jason-house": [11.09, 134.3], "fast-drive": [10.30, 142.3] },
+    flagged: { "vice-city-downtown-1": "background load during this zone", "port-gellhorn-road": "background load during this zone" },
+    runs: ["contaminated (Vice City downtown, Port Gellhorn road)"] }
 ];
 
 (function render() {

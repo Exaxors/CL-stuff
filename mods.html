@@ -223,6 +223,11 @@
     background: rgba(106, 122, 144, 0.06);
   }
 
+  .lb-card.ps5 {
+    border-color: var(--orange);
+    background: rgba(255, 148, 77, 0.04);
+    box-shadow: 0 0 15px rgba(255, 148, 77, 0.08);
+  }
   .glow-box.is-grey { background: var(--text-dim); box-shadow: 0 0 8px rgba(106, 122, 144, 0.8); animation: blink 3s ease-in-out infinite; }
   .tag-soon { color: var(--text-dim); }
 
@@ -370,16 +375,16 @@
 
     <div class="intro-box">
       <p>
-        Mods that work on the current builds (mainly LARP / VODKA, and most likely larp more better too). Descriptions are pulled from each mod's own README, so check the release notes before updating and always grab them from the official release pages linked here.
+        Mods that work on the current builds (VODKA and its forks like absinthe, Vodka Continued and tequila, the larp family incl. larp more better, VIctory / darner). Descriptions are pulled from each mod's own README, so check the release notes before updating and always grab them from the official release pages linked here.
       </p>
       <p style="margin-top: 0.5rem;">
-        Most of them need a mod loader (ViceHook or VISE) in your <code>mods</code> folder. Kerosene ships its own ViceHook, so if you install that first the others usually just work.
+        Most of them need a mod loader (ViceHook or VISE). Kerosene ships its own ViceHook, so if you install that first the others usually just work. Only use <strong>one</strong> loader's <code>ViceHook.dll</code> / <code>xinput1_4.dll</code> at a time.
       </p>
       <p style="margin-top: 0.5rem;">
-        <strong>Heads up, F10:</strong> VODKA's settings menu, larp more better's quick menu and VISE's shared mods hub all sit on F10. If two of them pop up at once, change the key in one of them (VISE: <code>vise.ini</code> / VISE Menu settings).
+        <strong>Heads up, hotkeys:</strong> VODKA's (and absinthe's) settings menu and larp more better's quick menu sit on F10. VISE's shared mods hub moved to <strong>F7</strong>, which is also Kerosene's key on VIctory / foxhound / Ocean Drive, and VI-Stance and Kerosene on darner both use F6. If two things pop up at once, change the key in one of them.
       </p>
       <p style="margin-top: 0.5rem;">
-        <strong>larp more better:</strong> none of these mods list it officially yet, but it uses the same LARP layout (<code>bin\larp.exe</code>) and has its own plugin loader, so the LARP versions should work. Not confirmed by the mod authors though, so if something breaks that's probably why.
+        <strong>Native renderers</strong> (larp more better 0.9, tequila 0.8 native, darner, Suspect Native) are new: VISE 1.1+ and Kerosene 0.15 support them, other mods may not yet. If something breaks there, try the classic engine first.
       </p>
     </div>
 
@@ -391,7 +396,7 @@
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="https://github.com/VIrage-bench/VIrage/releases/latest" target="_blank" rel="noopener noreferrer">VIrage (v0.7.2)</a></span>
+            <span class="lb-title"><a href="https://github.com/VIrage-bench/VIrage/releases/latest" target="_blank" rel="noopener noreferrer">VIrage (v1.0.0)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-allrounder">BENCHMARK TOOL</span>
@@ -399,13 +404,14 @@
           </div>
         </div>
         <div class="lb-desc">
-          Not a gameplay mod but a benchmark tool: it flies the camera along the exact same recorded routes every run (a highway into the city at 180 km/h, a walk through Jason's house and more) under the same conditions and keeps the raw results. So you can actually compare builds, settings or updates fairly instead of eyeballing FPS (mean FPS plus p95 / p99 frame times). BuildWatch used it for its benchmarks too. A full run takes about 11 minutes, starts a new game by itself and never touches your saves.
+          Not a gameplay mod but a benchmark tool: it flies the camera along the exact same recorded routes every run under the same conditions and keeps the raw results, so you can compare builds, settings or updates fairly instead of eyeballing FPS (mean FPS, 1% and 0.1% lows, frame times). New in 1.0: VIrage and BenchFlight are one tool now, with a Windows app (<code>VIrage-App.exe</code>) that installs the mod into your port, runs the benchmark and builds a <code>report.html</code> with graphs, a settings seal (it marks runs with different settings as a mismatch) and A/B comparisons. My absinthe benchmarks use it too.
         </div>
-        <div class="lb-notes"><em>Needs:</em> Windows 10/11 x64, the game's Xbox 1.0.2.1 files and any port that runs them (LARP forks, VODKA, VIctory …). The port needs no changes, VIrage loads its own <code>virage.dll</code> into it. Grab <code>virage-v&lt;version&gt;-win-x64.zip</code>, unpack it and run <code>virage.exe --track virage-reference</code> with <code>--executable</code> (your port's exe) and <code>--game</code> (<code>game_scarlett_master.exe</code>). Don't run another script hook or trainer at the same time. Unsigned, so Windows may warn you. The last pass at 220 km/h can stop with <code>camera_not_on_route</code> if your port can't stream fast enough, that's the port's limit, not a broken run.</div>
+        <div class="lb-notes"><em>Needs:</em> Windows 10/11 x64, the game's Xbox 1.0.2.1 files and any port that runs them (actively tested on VODKA). <em>Easy way:</em> grab <code>virage-v&lt;version&gt;-headless-win-x64.zip</code>, extract it anywhere (<strong>not</strong> into the game folder), open <code>VIrage-App.exe</code>, pick your port's <code>.exe</code> and <code>mods\</code> folder, click <strong>Install / Update</strong>, then <strong>Start Benchmark Series</strong>. The headless build starts about 10 s after the world is live and closes the game when the results are written. Don't touch mouse or keyboard during the run. The in-game F6 key and live overlay aren't in the 1.0.0 downloads yet (planned for 1.0.1). <em>Multi-zone tracks:</em> the command-line <code>virage.exe</code> is in <code>virage-v&lt;version&gt;-win-x64.zip</code>. Unsigned, so Windows may warn you.</div>
         <div class="lb-actions">
           <a href="https://github.com/VIrage-bench/VIrage/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
           <a href="https://github.com/VIrage-bench/VIrage" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
         </div>
+      </div>
     </div>
 
     <div class="section-label">
@@ -416,7 +422,7 @@
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="https://github.com/letilav0/VISE/releases/latest" target="_blank" rel="noopener noreferrer">VISE (v0.7.1)</a></span>
+            <span class="lb-title"><a href="https://github.com/letilav0/VISE/releases/latest" target="_blank" rel="noopener noreferrer">VISE (v1.2.0)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-allrounder">MOD LOADER + MENU</span>
@@ -424,20 +430,18 @@
           </div>
         </div>
         <div class="lb-desc">
-          The base most other mods sit on. VISE (VI Script Extender) loads <code>.asi</code> plugins and hot-reloading <code>.luau</code> scripts, has ViceHook / ScriptHook-VI compatibility built in (so Kerosene runs on it) and a <code>mods/</code> folder for loose file overrides. It also comes with its own trainer menu: 400+ vehicles incl. My Garage, 117 weapons, story flow / mission skip, NPC model changer and wardrobe, free-cam / photo mode, money, wanted level and more, in 9 languages.
+          The base most other mods sit on. VISE (VI Script Extender) loads <code>.asi</code> plugins and hot-reloading <code>.luau</code> scripts, runs ViceHook and ScriptHook-VI mods too (so Kerosene runs on it) and has a <code>mods/</code> folder for file overrides. Comes with its own trainer menu: 400+ vehicles incl. My Garage, weapons, story flow / mission skip, NPC model changer and wardrobe, free-cam / photo mode, money, wanted level and more. New since 1.1: <strong>VISE Manager</strong> finds your saves across every build, keeps named save backups and mod profiles and only installs signed updates. It now supports tequila, larp more better 0.9.1 and the other native runners, and PlayStation pads work without extra tools.
         </div>
-        <div class="lb-notes"><em>Works with:</em> VODKA (0.7.0+ even has a built-in <strong>Mods → VISE</strong> tab), GIMZZY, CNF and most other LARP / VIctory forks, also Linux. larp more better isn't listed officially, but it has the same <code>bin\larp.exe</code> layout, so it should work too. <em>Install:</em> grab <code>VISE-Runner-Bundle-*-windows-x64.zip</code>, extract it and run <code>Install-VISE.cmd</code>, it finds your runner by itself and lets you pick your trainer: <strong>VISE Menu</strong>, <strong>Kerosene + VISE Menu</strong> or <strong>Kerosene only</strong> (Kerosene comes bundled in the release, so that's the easiest way to install it). Everything lands next to the runner exe: <code>.asi</code> mods go in <code>plugins\</code>, <code>.luau</code> in <code>scripts\</code>, file overrides in <code>mods\</code>. <em>Opens with:</em> <strong>Insert</strong> for the VISE Menu (F4 if you upgraded from an older VISE), LB + D-Pad Right on a pad. <strong>F10</strong> opens the shared mods hub (LB + RB), see the F10 note above. Don't put another loader's <code>xinput1_4.dll</code> over VISE's. After the first start a <code>vise.log</code> next to the exe shows if it loaded.</div>
+        <div class="lb-notes"><em>Works with:</em> VODKA (0.7.0+ has a built-in <strong>Mods → VISE</strong> tab), Vodka Continued, tequila, LarpCity / CNF, larp more better, VIctory, darner and 40+ other forks, also Linux (PengVIn). <em>Install:</em> grab <code>VISE-Runner-Bundle-*-windows-x64.zip</code>, extract it and run <code>Install-VISE.cmd</code>, it finds your runner by itself and lets you pick your trainer: <strong>VISE Menu</strong>, <strong>Kerosene + VISE Menu</strong> or <strong>Kerosene only</strong> (Kerosene comes bundled, so that's the easiest way to install it). On tequila it goes beside <code>tequila.exe</code>, not into <code>native\</code>. <code>.asi</code> mods go in <code>plugins\</code>, <code>.luau</code> in <code>scripts\</code>, file overrides in <code>mods\</code>. <em>Opens with:</em> <strong>Insert</strong> for the VISE Menu (F4 if you upgraded from an older VISE), LB + D-Pad Right on a pad. <strong>F7</strong> opens the shared mods hub (LB + RB). Its settings are also in the game's own pause menu now (VISE Plugins / VISE Settings). After the first start a <code>vise.log</code> next to the exe shows if it loaded.</div>
         <div class="lb-actions">
           <a href="https://github.com/letilav0/VISE/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
           <a href="https://github.com/letilav0/VISE" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
         </div>
       </div>
-      </div>
-
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="https://github.com/ACDevkit/Kerosene/releases/latest" target="_blank" rel="noopener noreferrer">Kerosene (v0.13.0-alpha)</a></span>
+            <span class="lb-title"><a href="https://github.com/ACDevkit/Kerosene/releases/latest" target="_blank" rel="noopener noreferrer">Kerosene (v0.15.0-alpha)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-allrounder">MOD MENU</span>
@@ -446,75 +450,120 @@
           </div>
         </div>
         <div class="lb-desc">
-          Story-mode mod menu built on the ViceHook SDK, offline only. Weapon customization (every part, finish and camo on 85 guns), every weapon in the game incl. unique variants, an item spawner for all 1,627 items, search + favorites, vehicle pictures and a weather fix. Also ships its own ViceHook, which other mods can use as their loader.
+          Story-mode mod menu built on the ViceHook SDK, offline only. Weapon customization, every weapon in the game, an item spawner, search + favorites, a Workshop for themes and addons, and with 0.15: <strong>KERO Radio</strong> (your own songs as a station on the car radio), a <strong>Handling Tuner</strong> (weight, grip, brakes, steering and gears per car, with Drift / Grip / Heavy presets), your own license plate, a screenshot button and police heat that clears again. Ships ViceHook 0.33, which other mods can use as their loader.
         </div>
-        <div class="lb-notes"><em>Works with:</em> LARP and its forks (GIMZZY, bandaid, …), VODKA, VIctory, foxhound, Ocean Drive, darner. Two zips: <code>-larp</code> for LARP / VODKA, <code>-victory-darner</code> for the rest. <code>install.bat</code> finds your game and tells you if you grabbed the wrong one. Easier: pick <strong>Kerosene</strong> in the VISE installer and it gets installed together with VISE. <em>Opens with:</em> <strong>F4</strong> on LARP / VODKA / GIMZZY / bandaid (F7 on VIctory, foxhound, Ocean Drive · F6 on darner), RB + D-Pad Left on a pad. Change it in Settings &gt; Hotkeys.</div>
+        <div class="lb-notes"><em>Works with:</em> larp and its forks (larp more better, LarpCity, GIMZZY, bandaid …), VODKA, vodka-rdna, VIctory, foxhound, Ocean Drive, darner. New in <code>install.bat</code>: Vodka Continued, tequila and VIctory Bogdy (not checked by the author yet). Two zips: <code>-larp</code> for larp / VODKA, <code>-victory-darner</code> for the rest; <code>install.bat</code> tells you if you grabbed the wrong one. There's also a new <strong>Kerosene Installer</strong> app, or pick Kerosene in the VISE installer. Keep only one copy in your mods folder. <em>Opens with:</em> <strong>F4</strong> on larp / VODKA and forks (F7 on VIctory, foxhound, Ocean Drive · F6 on darner), RB + D-Pad Left on a pad. Change it in Settings &gt; Hotkeys.</div>
         <div class="lb-actions">
           <a href="https://github.com/ACDevkit/Kerosene/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
           <a href="https://kerosene.gg/" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">SITE &amp; DOCS ↗</a>
         </div>
       </div>
-
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="https://github.com/SirReborn/wardrobe-studio/releases/latest" target="_blank" rel="noopener noreferrer">Wardrobe Studio (v1.0.2)</a></span>
+            <span class="lb-title"><a href="https://github.com/SirReborn/leonida-outfitters/releases/latest" target="_blank" rel="noopener noreferrer">Leonida Outfitters, formerly Wardrobe Studio (v2.3.3)</a></span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-allrounder">NPC CLOTHING</span>
-            <span class="card-tag tag-allrounder">VODKA · LARPCITY</span>
+            <span class="card-tag tag-allrounder">CLOTHING · SALON · TATTOOS</span>
+            <span class="card-tag tag-allrounder">VICEHOOK · VISE</span>
             <span class="card-tag tag-status">STORY MODE</span>
           </div>
         </div>
         <div class="lb-desc">
-          Try on NPC clothing as Jason or Lucia right in the game's own wardrobe page (new Wardrobe row in the pause menu). Over 24,000 added pieces and 2,300+ complete outfits, all free, hand-reviewed, renamed and re-sorted into proper categories (costumes, crop tops, piercings, badges …). Keep what you like and it waits in your safehouse wardrobe.
+          Wardrobe Studio grew up and got renamed. Over 24,000 NPC clothing pieces and 3,100 full outfits, 2,800+ salon looks (hair, nails, make-up, contacts, piercings) and 1,500+ tattoos for Jason and Lucia, all free. One zip, three versions you pick during install: <strong>Wardrobe Studio</strong> (a free store in your pause menu, like before), <strong>Immersive</strong> (the game's own clothing stores and salons sell the pieces, its own store on Ocean Beach and 530 outfits to find around the world) or <strong>Immersive + Pause Menu</strong>. 2.3.3 lets you own several bulletproof vests and fixes a lot of Immersive bugs.
         </div>
-        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 with VODKA (or LarpCity), plus a mod loader in your <code>mods</code> folder: ViceHook (or the copy that comes with Kerosene) or VISE 0.6.0+. No game files included, the setup builds the wardrobe from your own copy (~2.5 GB free space during install). <em>Opens with:</em> pause menu → <strong>Wardrobe</strong> row.</div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 and a mod loader that's already installed: ViceHook (or the copy that comes with Kerosene) or VISE 1.0.0 (0.6.2 to 0.9.10 work too, but not 0.9.0). No game files included, the installer builds everything from your own copy (~2.5 GB free space during install, ~590 MB after). Run <code>Install.bat</code> from a new, empty folder, don't copy the files by hand. Knows VODKA, Vodka Continued and VIctory Bogdy; anything else, just try it. <em>Opens with:</em> pause menu → <strong>Wardrobe Studio</strong> row, or the game's own stores with Immersive.</div>
         <div class="lb-actions">
-          <a href="https://github.com/SirReborn/wardrobe-studio/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="https://github.com/SirReborn/leonida-outfitters/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
         </div>
       </div>
-
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="https://github.com/embrayage/VI-Stance/releases" target="_blank" rel="noopener noreferrer">VI-Stance (v0.8.4-alpha.1)</a></span>
+            <span class="lb-title"><a href="https://github.com/embrayage/VI-Stance/releases" target="_blank" rel="noopener noreferrer">VI-Stance (v0.8.8-alpha.2)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-allrounder">VEHICLE STANCE</span>
-            <span class="card-tag tag-allrounder">LARP RUNNERS</span>
+            <span class="card-tag tag-allrounder">VISE</span>
             <span class="card-tag tag-status">ALPHA</span>
           </div>
         </div>
         <div class="lb-desc">
-          Stance your cars: ride height, camber, track width, wheel diameter and wheel width per axle, live from an F6 panel (or an optional in-game phone app). Save up to three presets, Airfit mode animates between them when you start / stop / park, and Static mode keeps the stance and only changes suspension behaviour. Saved cars get their stance before you even get in.
+          Stance your cars: ride height, camber, track width, wheel diameter and wheel width per axle. The new compact <strong>F6</strong> panel has four pages (Stance, Presets, Suspension, Options) with sliders and fine +/− steps per axle. Save up to three presets, Airfit mode animates between them when you start / stop / park, Static keeps the stance. Also a Drift mode, motorbike wheels, Shop access for Pay 'n' Spray and an optional Stance app on the in-game phone. Works with frame generation.
         </div>
-        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1, VISE (v0.3.2 or compatible) with the official Luau plugin, and <code>enable_overlay</code> + <code>enable_luau_watch</code> set in <code>vise.ini</code>. Extract next to the runner exe (normally <code>Larp/bin/</code>). Still alpha, the physical travel limit is experimental. <em>Opens with:</em> <strong>F6</strong> (Escape or B on a pad closes it), or the Stance app on the in-game phone.</div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 and official VISE with the Luau plugin, with <code>enable_overlay</code> + <code>enable_luau_watch</code> set in <code>vise.ini</code> (the phone app needs VISE 0.5.0+). Extract both folders from the zip next to the runner exe. 0.8.8 fixes mouse issues on larp more better. Still alpha. <em>Opens with:</em> <strong>F6</strong>, or the Stance app on the phone.</div>
         <div class="lb-actions">
           <a href="https://github.com/embrayage/VI-Stance/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
         </div>
       </div>
-
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-title"><a href="https://git.gtahub.st/seven/homestead/releases" target="_blank" rel="noopener noreferrer">Homestead (RC10)</a></span>
+            <span class="lb-title"><a href="https://git.gtahub.st/seven/homestead/releases" target="_blank" rel="noopener noreferrer">Homestead (v0.5.2)</a></span>
           </div>
           <div class="tag-row">
-            <span class="card-tag tag-allrounder">PROPERTY &amp; FURNISHING</span>
-            <span class="card-tag tag-allrounder">VODKA · LARPCITY</span>
-            <span class="card-tag tag-status">RELEASE CANDIDATE</span>
+            <span class="card-tag tag-allrounder">HOMES · GARAGES · FURNITURE</span>
+            <span class="card-tag tag-allrounder">VODKA · LARP · VICTORY</span>
+            <span class="card-tag tag-status">BACK UP YOUR SAVES</span>
           </div>
         </div>
         <div class="lb-desc">
-          Buy and furnish your own homes in free roam. 13 homes up for sale, lock doors, reserve a parking spot, sell a home again for credit and change the prices in the settings. Furnishing comes with 400+ pieces you place with the mouse. Opens from the pause menu under Settings.
+          Buy and furnish up to 17 homes and 20 garages in free roam. Over 3,000 pieces of furniture, your own workshop for your cars, steal cars for scrap, keep boats at your dock, throw a party, let Jason or Lucia live in one, arcade machines and a pet for every home. All 13 game languages included.
         </div>
-        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 on VODKA 0.7.6 (RC10) or LarpCity 1.3.1 NVIDIA, Windows 64-bit with WebView2. ViceHook is optional. Download <strong>both</strong> zips from the releases page into the same new folder, close the game, run <code>Homestead.exe</code> (unsigned, so Windows may warn you) and let setup find your game. Buying works on pad, furnishing needs keyboard + mouse. It's a release candidate, so back up your save folder first. <em>Opens with:</em> pause menu → <strong>Settings</strong> → Homestead.</div>
+        <div class="lb-notes"><em>Needs:</em> game build 1.0.2.1 and a launcher that loads native mods from a <code>mods</code> folder (tested: VODKA 0.7.6 to 0.9.2, Vodka Continued 1.1.1, Vodka RDNA, LarpCity NVIDIA 1.3.1, larp more better 0.6.x, VIctory Bogdy, AmericasLauncher), Windows 64-bit with WebView2, or Linux with PengVIn (experimental). ViceHook isn't needed. <em>Install:</em> back up your save folder, then grab <code>Homestead.exe</code> from the installer releases, pick <strong>Install</strong> beside your game and turn on native mods in your launcher. Save manually after buying a home and after moving cash. <em>Opens with:</em> <strong>H</strong> on foot in free roam, or both sticks in on a pad.</div>
         <div class="lb-actions">
           <a href="https://git.gtahub.st/seven/homestead/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="https://git.gtahub.st/seven/homestead-installer/releases/latest" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">INSTALLER ↗</a>
         </div>
       </div>
+    </div>
 
+    <div class="section-label">
+      <span class="glow-box is-orange"></span> PS5 (jailbroken)
+    </div>
+    <div class="section-desc">Not for the PC ports: these run on a jailbroken PS5. Listed because the first PC mods are getting ported over.</div>
+    <div class="leaderboard-list">
+
+      <div class="lb-card ps5">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/meneerkrabs/Vicewave/releases" target="_blank" rel="noopener noreferrer">How PS5 modding works · Vicewave (v0.2.0-alpha)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-emulator">PS5 · JAILBREAK ONLY</span>
+            <span class="card-tag tag-emulator">PPSA38500 · 01.002.001</span>
+            <span class="card-tag tag-status">EXPERIMENTAL</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          There's no mod support on a normal PS5. On a jailbroken one, mods are <strong>payloads</strong> (<code>.elf</code> files) you send from your PC or phone to the console's payload loader on port <code>9021</code> while GTA VI runs. A loader (LeonidaLoader, from AlexZero's Leonida menu, or its open-source rebuild OpenLeonidaLoader) uses <code>ps5debug</code> to put the menu code into the running game and hooks it into the game's input and updates. That's how the PS5 menus, the 60 FPS / frame gen patches and VI-Patch work. <strong>Vicewave</strong> builds on that loader and goes one step further: it runs VISE's <strong>Luau</strong> script engine inside the PS5 game, so scripts written for the PC can run on the console after being compiled to <code>.luauc</code> bytecode. PC <code>.asi</code> / DLL mods don't run there, only their logic can be ported. The first PC mod being ported is <strong>PandaMart</strong> (the phone shop from VODKA): buying and selling a cat with the controller worked on an earlier test build, the fix for the newest one hasn't been tested on a console yet.
+        </div>
+        <div class="lb-notes"><em>Needs:</em> a jailbroken PS5, GTA VI <code>01.002.001</code> (PPSA38500), <code>ps5debug</code> and a payload sender. Grab <code>LeonidaLoader.elf</code>, <code>LeonidaMenu.elf</code> and <code>SHA256SUMS</code> from the release, check them with <code>sha256sum -c SHA256SUMS</code>, then send <code>LeonidaLoader.elf</code> to port 9021 with the game running. <em>Opens with:</em> <strong>L3 + Square</strong>. Prerelease, some menu entries don't work yet and the connection to the PC tools isn't stable yet. A payload has kernel-level access to your console, so only send files from the official release pages. Other game versions will crash.</div>
+        <div class="lb-actions">
+          <a href="https://github.com/meneerkrabs/Vicewave/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="https://github.com/meneerkrabs/Vicewave" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+          <a href="https://github.com/bizkut/OpenLeonidaLoader" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">OPENLEONIDALOADER ↗</a>
+        </div>
+      </div>
+      <div class="lb-card ps5">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-title"><a href="https://github.com/FruitBasket-mod/FruitBasket/releases" target="_blank" rel="noopener noreferrer">FruitBasket</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-allrounder">PHONE APP STORE</span>
+            <span class="card-tag tag-emulator">PS5 + PC</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          An app store for the iFruit phone in the game ("Cydia on your in-game phone"): install, update and remove phone apps and payloads right from the phone. One of the few things that runs on both sides, a jailbroken PS5 and the PC ports (CNF, VODKA, larp more better …). Apps include frame generation (ps5-mvfg fork) with a phone menu, FruityMusic (Jellyfin, Plex or local music on the car radio), PedSwitcher (copy another ped's look onto Jason or Lucia) and a few games. Up to 8 apps run at once.
+        </div>
+        <div class="lb-notes"><em>PS5:</em> send the FruitBasket payload to port 9021 once per boot, before you start GTA VI (01.002.001). If GTA VI won't start again after closing it while LeonidaLoader runs, restart the console (that comes from LeonidaLoader / ps5debug, not FruitBasket). <em>PC:</em> run <code>FruitBasket-Setup-x64.7z</code>'s installer before starting the game (Linux: <code>FruitBasket-Linux-x64.run</code>). More app sources go in <code>/data/fruitbasket/sources.txt</code>. GPL-3.0.</div>
+        <div class="lb-actions">
+          <a href="https://github.com/FruitBasket-mod/FruitBasket/releases" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="https://github.com/FruitBasket-mod/FruitBasket" class="btn" target="_blank" rel="noopener noreferrer" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+        </div>
+      </div>
     </div>
 
     <div class="footer">

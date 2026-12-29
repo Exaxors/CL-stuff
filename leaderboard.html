@@ -414,7 +414,7 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 29.12.2026 · 08:00 UTC</div>
+        <div class="update-date">LATEST UPDATE: 29.12.2026 · 07:55 UTC</div>
       </div>
     </div>
 
@@ -464,15 +464,19 @@
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#2</span>
-            <span class="lb-title">absinthe (v0.0.4) · MY OWN</span>
+            <span class="lb-title">absinthe (v0.0.6) · MY OWN</span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
             <span class="card-tag tag-status">PLAYABLE · MY OWN BUILD</span>
+            <span class="card-tag" style="color: var(--gold); border-color: var(--gold);">0.0.7 SOON</span>
           </div>
         </div>
         <div class="lb-desc">
           My own build, started as a VODKA fork with parts from larp more better, tequila and VCRR. With VODKA discontinued, absinthe won't follow it as a base anymore: after the holidays I'll continue absinthe on its own and keep adding the best parts of the other LARP builds. In my <a href="./benchmarks.html" class="inline-link">benchmark</a> at 4K with DLSS Quality + ray reconstruction, the 0.0.6 test build has 14% better 1% lows than 0.0.5. It's my own build, so take my ranking with a grain of salt. No public links yet.
+        </div>
+        <div class="lb-notes" style="border-left: 2px solid var(--gold); padding-left: 0.6rem;">
+          <em>Heads up:</em> if you're waiting for absinthe, <strong>wait for 0.0.7</strong>, it's coming soon. It's the big one: my own <strong>native renderer</strong> next to the classic engine (with automatic fallback), fixes from the other builds and a lot of smaller stuff. 0.0.6 stays a test build.
         </div>
       </div>
       <!-- 3. larp more better -->
@@ -480,15 +484,16 @@
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#3</span>
-            <span class="lb-title"><a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" target="_blank">larp more better (v0.7.0-hotfix2)</a></span>
+            <span class="lb-title"><a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" target="_blank">larp more better (v0.9.1 "Moonshot")</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
             <span class="card-tag tag-status">PLAYABLE · BUILDWATCH #1</span>
+            <span class="card-tag tag-status">NATIVE RENDERER</span>
           </div>
         </div>
         <div class="lb-desc">
-          #3 on my rig behind tequila and my own absinthe, and BuildWatch's final leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier.
+          #3 on my rig behind tequila and my own absinthe, and BuildWatch's final leader at 96% (verified). Built around NVIDIA with DLSS + frame gen (3–6x multi-frame gen on RTX 40), a bundled shader pack since v0.6.0 that saves around 1.2 GB of VRAM, and its own launcher where you pick your game folder and a profile and go. Setup is basically the same as vodka, if anything even a bit easier. Since 0.9 "Moonshot" it's a full native renderer: it converts the game into a PC program and bakes the shaders from your own copy first, then nothing is translated while you play (bindless D3D12, real async compute, a reworked ray reconstruction that saves almost 2 GB of VRAM on 12 GB cards). Currently #4 on PortWatch VI (95.4%).
         </div>
         <div class="lb-actions">
           <a href="https://git.gtahub.st/larp-more-better/larp-more-better/releases" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
@@ -517,33 +522,12 @@
         </div>
       </div>
 
-      <!-- 5. whiskey/larp (fork of vodka) -->
-      <div class="lb-card playable">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#5</span>
-            <span class="lb-title">whiskey (fork of vodka)</span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">PLAYABLE</span>
-            <span class="card-tag tag-guide">BUILD GUIDE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          A fork of vodka and right behind it — same easy setup and solid performance.
-        </div>
-        <div class="lb-actions">
-          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
-        </div>
-      </div>
-
       <!-- 6. gimzzy/larp (V5-1) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
-            <span class="lb-rank">#6</span>
-            <span class="lb-title"><a href="https://git.gtahub.st/gimzzy/GimzzyLarp/releases" target="_blank">gimzzy (V5-1)</a></span>
+            <span class="lb-rank">#5</span>
+            <span class="lb-title"><a href="https://git.gtahub.st/gimzzy/GimzzyLarp/releases" target="_blank">gimzzy (V6)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
@@ -552,56 +536,11 @@
           </div>
         </div>
         <div class="lb-desc">
-          Now on V5-1 (new engine, own launcher, shadow / texture / sky fixes, DualSense support) and looks absolutely stunning — visually the best LARP build right now. Performance hasn't kept up with the visuals though, so it doesn't perform as well as vodka despite looking better.
+          Now on V6 (28.12, with a new V6 launcher and the latest fixes; V5 brought the new engine, shadow / texture / sky fixes and DualSense support) and looks absolutely stunning — visually the best LARP build right now. Performance hasn't kept up with the visuals though, so it doesn't perform as well as vodka despite looking better.
         </div>
         <div class="lb-actions">
           <a href="https://git.gtahub.st/gimzzy/GimzzyLarp/releases" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GIMZZY RELEASES ↗</a>
           <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
-        </div>
-      </div>
-
-      <!-- 7. bandaid/larp -->
-      <div class="lb-card playable">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#7</span>
-            <span class="lb-title"><a href="https://github.com/dasidk/bandaid" target="_blank">bandaid (v1.0.7 + fixes 0.0.4)</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">PLAYABLE</span>
-            <span class="card-tag tag-guide">BUILD GUIDE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          Good across the board and especially worth a look if you're on lower-end hardware — that's where it seems to shine the most. Last of the NVIDIA picks in Playable for now, but solid all around.
-        </div>
-        <div class="lb-actions">
-          <a href="https://github.com/dasidk/bandaid" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
-          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
-        </div>
-      </div>
-
-      <!-- 8. Ocean Drive -->
-      <div class="lb-card playable">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#8</span>
-            <span class="lb-title"><a href="https://oceanport.site/SpaYco/OceanDrive/releases" target="_blank">Ocean Drive (v0.9.44)</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">PLAYABLE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          Made the jump to Playable. Offers specific advantages for NVIDIA cards (DLSS / Frame Gen) and keeps pushing the boundaries, sits last in Playable for now.
-        </div>
-        <div class="lb-notes">
-          <em>Status:</em> Playable now, behind the LARP forks.
-        </div>
-        <div class="lb-actions">
-          <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">OCEAN DRIVE SITE ↗</a>
         </div>
       </div>
 
@@ -636,11 +575,15 @@
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
             <span class="card-tag tag-status">STALLING</span>
+            <span class="card-tag" style="color: var(--gold); border-color: var(--gold);">BIG UPDATE SOON</span>
             <span class="card-tag tag-guide">BUILD GUIDE</span>
           </div>
         </div>
         <div class="lb-desc">
           #1 Visual Parity build: very, very, very stable at 16 FPS with barely a single dropped frame, best graphics and anti-aliasing, and incredible ray tracing. Hasn't really moved since, while the LARP forks built on it kept going, so it's stalling for now.
+        </div>
+        <div class="lb-notes" style="border-left: 2px solid var(--gold); padding-left: 0.6rem;">
+          <em>Coming:</em> CNF is said to drop a big update around New Year, a rewrite of the whole larp base (from Rust to C++ by CNF's own words). Reportedly it'll be free but the final build will be <strong>closed source</strong>, and CNF plans to leave the project afterwards. Nothing confirmed by tests yet.
         </div>
         <div class="lb-notes">
           <em>Stats:</em> Avg FPS: 16 · Stability: 90% · Graphics: 92% · Story: N/A
@@ -655,22 +598,90 @@
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#2</span>
-            <span class="lb-title"><a href="https://discord.gg/HvDUsXwWj" target="_blank">XEL (formerly XCL)</a></span>
+            <span class="lb-title"><a href="https://discord.gg/HvDUsXwWj" target="_blank">XEL (built on XCL)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-emulator">EMULATOR</span>
             <span class="card-tag tag-status">REVIVED / CONTINUING</span>
+            <span class="card-tag tag-status">VULKAN IN THE WORKS</span>
             <span class="card-tag tag-dmca">NUKED / DMCA</span>
           </div>
         </div>
         <div class="lb-desc">
-          I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). Renamed to XEL after Prime took over. As the sole emulator on the list, it claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
+          I actually tried this one first, since it was the very first project to get me into the main menu on the day the EXE dropped (if I remember correctly). XEL is Prime's project built on XCL's code base (XCL stays credited), now being rewritten into its own thing. As the sole emulator on the list, it claims to have solved the unified memory problem, got hit by a DMCA takedown, and is reviving / continuing.
         </div>
         <div class="lb-notes">
-          <em>Status:</em> Sitting at #2; nuked by DMCA (03.12), updates only on their Discord now. 18.12 update: after Kelvaroq shut down, Antoine joined XEL's dev team and they're taking over Kelvaroq's work (native PC mesh shaders, stricter triangle culling, VRAM only for streamed-in mips, a shader cache that survives updates). 14 devs, tester applications open, no new build yet. Still no launcher, DLSS or frame gen on purpose, they want it to run natively on lower-end rigs. Claims around unified memory still need solid public proof.
+          <em>Status:</em> Sitting at #2; nuked by DMCA (03.12), updates only on their Discord now. <strong>21.12 update:</strong> XEL is moving to <strong>Vulkan</strong>, not as a D3D-to-Vulkan translator but the emulation layer itself running on Vulkan, next to their D3D layer. Prime says it's not a magic fix for memory or FPS, but it makes problems easier to see and memory easier to tune; they report big progress on shader timing, the mesh pipeline and BCPack. Their first "main" Vulkan build plus their own launcher (still no DLSS or frame gen, on purpose) should drop "in the next few days", but as of 29.12 there's still no new build. Tester slots are filled (Windows and Linux), moderator applications open, dev applications closed. Prime also made clear: XEL is not XCL (it uses XCL's code base, fully credited) and not "Kelvaroq 2.0" (they took over parts of Kelvaroq's open-source work, but have their own code). Claims around unified memory still need solid public proof.
         </div>
         <div class="lb-actions">
           <a href="https://discord.gg/HvDUsXwWj" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">XEL DISCORD ↗</a>
+        </div>
+      </div>
+
+
+      <!-- 5. whiskey/larp (fork of vodka) -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#3</span>
+            <span class="lb-title">whiskey (fork of vodka)</span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · STALLING</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          A fork of vodka and right behind it — same easy setup and solid performance.
+        </div>
+        <div class="lb-actions">
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
+      </div>
+
+      <!-- 7. bandaid/larp -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#4</span>
+            <span class="lb-title"><a href="https://github.com/dasidk/bandaid" target="_blank">bandaid (v1.0.7 + fixes 0.0.4)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · STALLING</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Good across the board and especially worth a look if you're on lower-end hardware — that's where it seems to shine the most. Solid all around, but no new release in a while, so it moved to Stalling.
+        </div>
+        <div class="lb-actions">
+          <a href="https://github.com/dasidk/bandaid" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
+        </div>
+      </div>
+
+      <!-- 8. Ocean Drive -->
+      <div class="lb-card">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#5</span>
+            <span class="lb-title"><a href="https://oceanport.site/SpaYco/OceanDrive/releases" target="_blank">Ocean Drive (v0.9.44)</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · STALLING</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          Made the jump to Playable. Offers specific advantages for NVIDIA cards (DLSS / Frame Gen) and used to keep pushing the boundaries, but has been quiet lately, so it moved to Stalling.
+        </div>
+        <div class="lb-notes">
+          <em>Status:</em> Still playable, but no updates lately.
+        </div>
+        <div class="lb-actions">
+          <a href="https://oceanport.site/SpaYco/OceanDrive" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">OCEAN DRIVE SITE ↗</a>
         </div>
       </div>
 

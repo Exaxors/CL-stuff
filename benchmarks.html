@@ -438,7 +438,7 @@
       </div>
     </header>
 
-    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">Absinthe 0.0.6: 14% better 1% lows, better reflections</span></div>
+    <div class="section-label"><span class="glow-box is-green"></span> <span id="bm-title">Absinthe 0.0.7: the new Native renderer is the fastest and steadiest</span></div>
 
     <div class="bm-grid">
       <div class="bm-box">
@@ -452,7 +452,7 @@
           <dt>Game</dt><dd>Xbox 1.0.2.1</dd>
           <dt>Builds</dt><dd id="bm-builds"></dd>
           <dt>Output</dt><dd>3840×2160 (4K), DLSS Quality (2560×1440) + ray reconstruction, frame gen off</dd>
-          <dt>Tool</dt><dd><a href="https://github.com/VIrage-bench/VIrage/releases/tag/v0.7.3" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage v0.7.3</a> (latest on 22.12.2026), track <code>virage-reference</code></dd>
+          <dt>Tool</dt><dd><a href="https://github.com/VIrage-bench/VIrage/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage v1.0.0</a>, track <code>virage-reference</code> (seven flights, about 10½ min)</dd>
         </dl>
         <div class="bm-note">These runs are on my own PC. If I add benchmarks from other people, their specs go right next to their numbers.</div>
       </div>
@@ -462,28 +462,28 @@
       </div>
     </div>
 
-    <div class="bm-warn"><b>New round (24.12.2026):</b> 0.0.6 and 0.0.5 run once each with the same settings, DLSS Quality at 2560×1440 with ray reconstruction confirmed in every log. <b>The headline:</b> 0.0.6's 1% lows are 8.4 fps vs. 7.4 for 0.0.5 (<b>+14%</b>, less stutter). Its average FPS is about <b>5% lower</b>, because 0.0.6 turns on <b>Raw reflections</b> by default (sharper ray-traced reflections, cleaned by ray reconstruction). You can turn them off: the earlier 0.0.6 build without them (6a93959f, run on 23.12, when 0.0.5 measured the same 10.75 fps) had the same average FPS as 0.0.5. On the short track, the same build ran 11.15 fps with Raw reflections off and 10.63 with them on.</div>
+    <div class="bm-warn"><b>New round (30.12.2026), VIrage 1.0.0:</b> 0.0.6, 0.0.7 Classic and 0.0.7 Native, one run each with the same settings (4K output, DLSS Quality + ray reconstruction and Raw reflections on, checked in every log). <b>The headline:</b> the new <b>Native</b> renderer is the best of the three: <b>10.3 fps</b> average vs. 10.1 for 0.0.6 (+2%), the slowest 1% of frames take <b>113 ms</b> instead of 118 (−4%), and it gains the most in the fast drive (+3%). 0.0.7 Classic stays within about 1% of 0.0.6. The low numbers come from 4K on an RTX 3060, chosen so the card is the limit. Older rounds were measured with VIrage 0.7.3, which measures differently, so they aren't on this page anymore (0.0.6 vs. 0.0.5 on 24.12: +14% 1% lows).</div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
-      <h3>AVG FPS PER ZONE · RAW REFLECTIONS COST ABOUT 5%</h3>
+      <h3>AVG FPS PER ZONE · NATIVE AHEAD IN 6 OF 7</h3>
       <div class="bm-legend" id="bm-legend"></div>
-      <div class="bm-note" style="margin:0 0 .9rem;border-left:2px solid var(--gold);padding-left:.6rem;color:var(--text);"><b style="color:var(--gold);">HINT:</b> absinthe 0.0.5 has <b>16x anisotropic filtering</b> and <b>texture sharpness</b> turned on by default for a better picture. In an earlier test (22.12) turning both off gave about 1% more FPS. If you need every frame, turn these two settings off.</div>
+      <div class="bm-note" style="margin:0 0 .9rem;border-left:2px solid var(--gold);padding-left:.6rem;color:var(--text);"><b style="color:var(--gold);">HINT:</b> absinthe has <b>16x anisotropic filtering</b>, <b>texture sharpness</b> and <b>Raw reflections</b> on by default for a better picture. Turning the first two off gave about 1% more FPS in an earlier test, Raw reflections cost about 5%. If you need every frame, turn them off, or try the new <b>Max FPS</b> preset.</div>
       <div id="bm-zones"></div>
-      <div class="bm-note">Bars start at 0 fps, so small differences look as small as they are. Without Raw reflections 0.0.6 and 0.0.5 are within about 2% in every zone (the GPU is the limit); with them, 0.0.6 is 3–7% lower. * = background load during that zone.</div>
+      <div class="bm-note">Bars start at 0 fps, so small differences look as small as they are. Native vs. 0.0.6: Port Gellhorn road +3%, both fast drives +3%, Vice City downtown and Atlantic coast +1%, Abismo Key road the same, Jason's house −0.4%. The GPU is the limit, so the gaps stay small.</div>
     </div>
 
     <div class="bm-box" style="margin-bottom:1.2rem;">
       <h3>1% LOW PER ZONE · HIGHER IS BETTER</h3>
       <div class="bm-legend" id="bm-legend-low"></div>
       <div id="bm-lows"></div>
-      <div class="bm-note">1% low = 1000 / p99 frame time, the slowest 1% of frames. With its default settings 0.0.6 is better than 0.0.5 in Vice City downtown (+19%), Jason's house (+6%) and the fast drive (+16%), the same in Port Gellhorn road, and about 5% lower in Abismo Key road and Atlantic coast. Without Raw reflections the 1% lows are higher still (8.9 fps overall). * = background load during that zone. One run per version.</div>
+      <div class="bm-note">1% low = the average of the slowest 1% of frames, as VIrage 1.0 measures it. Native is best in Port Gellhorn road (+7% vs. 0.0.6), Atlantic coast (+3%), Vice City downtown (+2%) and both fast drives (+1%), the same in Abismo Key road and 1% lower in Jason's house. One run per version.</div>
     </div>
 
     <div class="bm-box">
       <h3>ALL NUMBERS</h3>
       <div class="bm-table-wrap"><table class="bm-table" id="bm-table"></table></div>
       <div class="runs" id="bm-runs" style="margin-top:.7rem;"></div>
-      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v0.7.3 (track <code>virage-reference</code>, about 7½ min measured per run). Same settings for every run, DLSS and ray reconstruction confirmed in each log. One run per version: 0.0.6 default and 0.0.5 on 24.12.2026, 0.0.6 with Raw reflections off (earlier build 6a93959f) on 23.12.2026. Zones marked * had background load. 1% low = 1000 / p99 frametime. Lower frametime is better. "Contaminated" = background load above VIrage's 15% CPU limit in some zones, numbers still recorded.</div>
+      <div class="bm-note">Measured with <a href="https://github.com/VIrage-bench/VIrage" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> v1.0.0 (track <code>virage-reference</code>, seven flights, about 10½ min per run), all three on 30.12.2026. Same settings for every run, DLSS Quality, ray reconstruction and Raw reflections confirmed in each log. 1% low = average of the slowest 1% of frames, p99 = the frame time 99% of frames stay under (lower is better). VIrage 1.0 marks all three runs "contaminated" because about 9–12% of the CPU went to other programs (Windows and drivers); that's the same for all three, so they compare fairly with each other, but take single zones with a grain of salt.</div>
     </div>
 
     <div id="bm-own"></div>
@@ -496,31 +496,31 @@
    A build can set its own `color` (e.g. a lighter tint for a second run of the same build). Everything on the page is sorted by FPS, highest first. ===== */
 const PALETTE = ["#34d6d6", "#f5c542", "#b47cff", "#60c33a", "#ff3355", "#ff944d", "#5aa0ff", "#ff7ad9"];
 const ZONES = [
-  ["abismo-key-road", "Abismo Key road", "60 s · 18 km/h"],
-  ["vice-city-downtown-1", "Vice City downtown", "60 s · 18 km/h"],
-  ["atlantic-coast", "Atlantic coast", "60 s · 18 km/h"],
-  ["port-gellhorn-road", "Port Gellhorn road", "51 s · 18 km/h"],
-  ["jason-house", "Jason's house", "46 s · walk"],
-  ["fast-drive", "Fast drive", "172 s · 180 km/h"]
+  ["abismo", "Abismo Key road", "60 s · 18 km/h"],
+  ["vice", "Vice City downtown", "60 s · 18 km/h"],
+  ["atlantic", "Atlantic coast", "60 s · 18 km/h"],
+  ["gellhorn", "Port Gellhorn road", "60 s · 18 km/h"],
+  ["jason", "Jason's house", "walk"],
+  ["fast150", "Fast drive 150 km/h", "drive"],
+  ["fast220", "Fast drive 220 km/h", "drive"]
 ];
+/* zones: [avg fps, p99 ms, 1% low fps] as VIrage 1.0 reports them */
 const BUILDS = [
-  { name: "absinthe 0.0.6 · default (Raw reflections on)", short: "0.0.6", version: "test5 45ac60a9", date: "24.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, Raw reflections on", color: "#ff944d",
-    url: "",
-    fps: 10.21, p99: 119.31,
-    zones: { "abismo-key-road": [10.86, 103.7], "vice-city-downtown-1": [10.23, 109.8], "atlantic-coast": [10.05, 112.2], "port-gellhorn-road": [10.68, 102.7], "jason-house": [10.42, 126.6], "fast-drive": [9.83, 123.2] },
-    flagged: { "fast-drive": "background load during this zone" },
-    runs: ["contaminated (fast drive only)"] },
-  { name: "absinthe 0.0.6 · Raw reflections off (earlier 0.0.6 build)", short: "0.0.6 raw off", version: "6a93959f", date: "23.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR, earlier 0.0.6 build without Raw reflections", color: "#ffc58f",
-    url: "",
-    fps: 10.777, p99: 112.729,
-    zones: { "abismo-key-road": [11.46, 99.9], "vice-city-downtown-1": [11.19, 101.6], "atlantic-coast": [10.49, 108.4], "port-gellhorn-road": [11.09, 100.2], "jason-house": [11.17, 106.8], "fast-drive": [10.29, 117.5] },
-    runs: ["complete"] },
-  { name: "absinthe 0.0.5", short: "0.0.5", version: "5096bc7a", date: "24.12.2026", virage: "0.7.3", note: "1 run, DLSS Quality + RR", color: "#3df08a",
-    url: "",
-    fps: 10.728, p99: 135.76,
-    zones: { "abismo-key-road": [11.47, 98.5], "vice-city-downtown-1": [10.97, 130.8], "atlantic-coast": [10.41, 106.1], "port-gellhorn-road": [11.03, 102.6], "jason-house": [11.09, 134.3], "fast-drive": [10.30, 142.3] },
-    flagged: { "vice-city-downtown-1": "background load during this zone", "port-gellhorn-road": "background load during this zone" },
-    runs: ["contaminated (Vice City downtown, Port Gellhorn road)"] }
+  { name: "absinthe 0.0.7 · Native", short: "0.0.7 Native", version: "dc85a77f", date: "30.12.2026", virage: "1.0.0", note: "1 run, DLSS Quality + RR, Raw reflections on", color: "#ff3355",
+    url: "https://git.gtahub.st/n0ne/absinthe/releases",
+    fps: 10.318, p99: 113.4, low: 8.4,
+    zones: { abismo: [10.78, 104.2, 9.51], vice: [10.41, 106.1, 9.19], atlantic: [10.28, 106.9, 9.28], gellhorn: [10.85, 97.5, 10.17], jason: [10.35, 123.1, 7.97], fast150: [10.18, 115.0, 8.35], fast220: [10.09, 114.5, 8.31] },
+    runs: ["contaminated (background CPU ~10%, like the others)"] },
+  { name: "absinthe 0.0.7 · Classic", short: "0.0.7 Classic", version: "dc85a77f", date: "30.12.2026", virage: "1.0.0", note: "1 run, DLSS Quality + RR, Raw reflections on", color: "#ff944d",
+    url: "https://git.gtahub.st/n0ne/absinthe/releases",
+    fps: 10.005, p99: 119.5, low: 8.1,
+    zones: { abismo: [10.51, 106.8, 9.28], vice: [10.17, 110.4, 8.99], atlantic: [10.10, 110.4, 8.85], gellhorn: [10.50, 102.2, 9.70], jason: [10.26, 121.9, 7.93], fast150: [9.78, 120.1, 8.14], fast220: [9.74, 122.4, 7.93] },
+    runs: ["contaminated (background CPU ~10%, like the others)"] },
+  { name: "absinthe 0.0.6", short: "0.0.6", version: "0d9ef475", date: "30.12.2026", virage: "1.0.0", note: "1 run, DLSS Quality + RR, Raw reflections on", color: "#3df08a",
+    url: "https://git.gtahub.st/n0ne/absinthe/releases/tag/v0.0.6",
+    fps: 10.087, p99: 117.6, low: 8.3,
+    zones: { abismo: [10.76, 104.4, 9.52], vice: [10.27, 107.3, 9.02], atlantic: [10.14, 108.0, 8.99], gellhorn: [10.58, 102.2, 9.53], jason: [10.39, 119.7, 8.06], fast150: [9.85, 118.7, 8.26], fast220: [9.77, 119.5, 8.23] },
+    runs: ["contaminated (background CPU ~10%, like the others)"] }
 ];
 
 (function render() {
@@ -551,6 +551,8 @@ const BUILDS = [
   const B = ALL.filter(b => !b.own || b === bestOwn[b.name]).map(b => b.own ? { ...b, color: base[b.name] } : b).sort(byFps);
   const f1 = n => n.toFixed(1);
   const low = p => 1000 / p;
+  const lowZ = (b, id) => b.zones[id][2] != null ? b.zones[id][2] : lowZ(b, id);
+  const lowO = b => b.low != null ? b.low : lowO(b);
   const best = Math.max(...B.map(b => b.fps));
   const maxZone = Math.ceil(Math.max(...B.flatMap(b => Object.values(b.zones).map(z => z[0]))) / 5) * 5;
   const dates = [...new Set(B.map(b => b.date))];
@@ -564,7 +566,7 @@ const BUILDS = [
     const diff = b.fps === best ? "fastest" : `${((b.fps / best - 1) * 100).toFixed(1)}% vs. fastest`;
     return `<div class="brow"><div class="bname" style="color:${b.color}">${esc(nm(b))} ${ups(b)} <small>${esc(ver(b))} · ${esc(b.note)} · ${esc(b.date)}</small></div>
       <div class="tile"><div class="lbl">AVG FPS</div><div class="val" style="color:${b.color}">${f1(b.fps)}</div><div class="sub">${diff}</div></div>
-      <div class="tile"><div class="lbl">1% LOW</div><div class="val" style="color:${b.color}">${f1(low(b.p99))}</div><div class="sub">fps</div></div>
+      <div class="tile"><div class="lbl">1% LOW</div><div class="val" style="color:${b.color}">${f1(lowO(b))}</div><div class="sub">fps</div></div>
       <div class="tile"><div class="lbl">P99</div><div class="val" style="color:${b.color}">${Math.round(b.p99)}</div><div class="sub">ms frametime</div></div></div>`;
   }).join("");
 
@@ -573,15 +575,15 @@ const BUILDS = [
 
   document.getElementById("bm-legend-low").innerHTML = document.getElementById("bm-legend").innerHTML;
   const flag = (b, id) => b.flagged && b.flagged[id] ? "*" : "";
-  const maxLow = Math.ceil(Math.max(...B.flatMap(b => Object.values(b.zones).map(z => low(z[1])))) / 2) * 2 * 1.08;
+  const maxLow = Math.ceil(Math.max(...B.flatMap(b => Object.values(b.zones).map(z => z[2] != null ? z[2] : low(z[1])))) / 2) * 2 * 1.08;
   document.getElementById("bm-lows").innerHTML = ZONES.map(([id, label, info]) =>
     `<div class="zone"><div class="zn">${label}<small>${info}</small></div><div class="bars">` +
-    [...B].sort((x, y) => x.zones[id][1] - y.zones[id][1]).map(b => { const v = low(b.zones[id][1]);
+    [...B].sort((x, y) => lowZ(y, id) - lowZ(x, id)).map(b => { const v = lowZ(b, id);
       const tip = `${nm(b)} ${ver(b)} · 1% low ${f1(v)} fps · p99 frame time ${Math.round(b.zones[id][1])} ms${flag(b, id) ? " · " + b.flagged[id] : ""}`;
       return `<div class="bar" title="${esc(tip)}"><span style="width:${(v / maxLow * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}${flag(b, id)}</i><b>${f1(v)} fps</b></div>`; }).join("") +
     `</div></div>`).join("") +
     `<div class="zone"><div class="zn"><b>Overall</b><small>whole track</small></div><div class="bars">` +
-    [...B].sort((x, y) => x.p99 - y.p99).map(b => { const v = low(b.p99);
+    [...B].sort((x, y) => lowO(y) - lowO(x)).map(b => { const v = lowO(b);
       return `<div class="bar" title="${esc(nm(b) + " " + ver(b) + " · overall 1% low " + f1(v) + " fps")}"><span style="width:${(v / maxLow * 100).toFixed(1)}%;background:linear-gradient(90deg, ${b.color}55, ${b.color})"></span><i>${esc(b.short)}</i><b>${f1(v)} fps</b></div>`; }).join("") + `</div></div>`;
 
   document.getElementById("bm-zones").innerHTML = ZONES.map(([id, label, info]) =>
@@ -592,8 +594,8 @@ const BUILDS = [
     `</div></div>`).join("");
 
   const head = `<tr><th>ZONE</th>${B.map(b => `<th style="color:${b.color}">${esc(b.short)} FPS<br>${ups(b)}</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} 1% LOW</th>`).join("")}${B.map(b => `<th style="color:${b.color}">${esc(b.short)} P99</th>`).join("")}</tr>`;
-  const rows = ZONES.map(([id, label]) => `<tr><td>${label}</td>${B.map(b => `<td style="color:${b.color}">${f1(b.zones[id][0])}${flag(b, id)}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${f1(low(b.zones[id][1]))}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${Math.round(b.zones[id][1])} ms</td>`).join("")}</tr>`).join("");
-  const total = `<tr><td><b>Overall</b></td>${B.map(b => `<td style="color:${b.color}"><b>${f1(b.fps)}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${f1(low(b.p99))}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${Math.round(b.p99)} ms</b></td>`).join("")}</tr>`;
+  const rows = ZONES.map(([id, label]) => `<tr><td>${label}</td>${B.map(b => `<td style="color:${b.color}">${f1(b.zones[id][0])}${flag(b, id)}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${f1(lowZ(b, id))}</td>`).join("")}${B.map(b => `<td style="color:${b.color}">${Math.round(b.zones[id][1])} ms</td>`).join("")}</tr>`).join("");
+  const total = `<tr><td><b>Overall</b></td>${B.map(b => `<td style="color:${b.color}"><b>${f1(b.fps)}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${f1(lowO(b))}</b></td>`).join("")}${B.map(b => `<td style="color:${b.color}"><b>${Math.round(b.p99)} ms</b></td>`).join("")}</tr>`;
   document.getElementById("bm-table").innerHTML = head + rows + total;
 
   document.getElementById("bm-runs").innerHTML = "Runs · " + B.map(b =>
@@ -611,13 +613,13 @@ const BUILDS = [
       const d = (a, b, lb) => dCell(prev ? pct(a, b) : null, lb);
       return `<tr><td style="color:${v.color}"><b>${esc(ver(v))}</b> <small>· ${esc(v.date)}</small></td>
         <td style="color:${v.color}">${f1(v.fps)} ${d(v.fps, prev && prev.fps)}</td>
-        <td style="color:${v.color}">${f1(low(v.p99))} ${d(low(v.p99), prev && low(prev.p99))}</td>
+        <td style="color:${v.color}">${f1(lowO(v))} ${d(lowO(v), prev && lowO(prev))}</td>
         <td style="color:${v.color}">${Math.round(v.p99)} ms ${d(v.p99, prev && prev.p99, true)}</td>` +
         ZONES.map(([id]) => `<td style="color:${v.color}">${f1(v.zones[id][0])} ${d(v.zones[id][0], prev && prev.zones[id][0])}</td>`).join("") + `</tr>`; }).join("");
     const head = `<tr><th>VERSION</th><th>AVG FPS</th><th>1% LOW</th><th>P99</th>${ZONES.map(([, l]) => `<th>${l.toUpperCase()}</th>`).join("")}</tr>`;
     const latest = V[0], prev = V[1];
     const verdict = !prev ? `Only ${esc(ver(latest))} so far, the next version shows up here with its change vs. this one.`
-      : `${esc(ver(latest))} vs. ${esc(ver(prev))}: ${pct(latest.fps, prev.fps) >= 0 ? "+" : ""}${pct(latest.fps, prev.fps).toFixed(1)}% avg FPS, ${pct(low(latest.p99), low(prev.p99)) >= 0 ? "+" : ""}${pct(low(latest.p99), low(prev.p99)).toFixed(1)}% 1% low.`;
+      : `${esc(ver(latest))} vs. ${esc(ver(prev))}: ${pct(latest.fps, prev.fps) >= 0 ? "+" : ""}${pct(latest.fps, prev.fps).toFixed(1)}% avg FPS, ${pct(lowO(latest), lowO(prev)) >= 0 ? "+" : ""}${pct(lowO(latest), lowO(prev)).toFixed(1)}% 1% low.`;
     return `<div class="section-label" style="margin-top:1.6rem;"><span class="glow-box is-green"></span> ${esc(name)} (MY OWN) · version history</div>
       <div class="bm-box"><h3>EVERY VERSION, NEWEST FIRST · % = CHANGE VS. THE VERSION BELOW</h3>
       <div class="bm-table-wrap"><table class="bm-table">${head}${rows}</table></div>

@@ -345,7 +345,7 @@
     <header class="header">
       <div>
         <h1>n0ne's CYBERLEEK · ABSINTHE BUILD &amp; RUN GUIDE</h1>
-        <div class="sub">MY OWN BUILD · VODKA FORK WITH TEQUILA &amp; LARP MORE BETTER CHANGES · WINDOWS 10/11 X64 · NVIDIA RTX (AMD EXPERIMENTAL)</div>
+        <div class="sub">MY OWN BUILD · 0.0.7 · NATIVE D3D12 + CLASSIC RENDERER · WINDOWS 10/11 X64 · NVIDIA RTX (AMD EXPERIMENTAL)</div>
         <div class="badge-row">
           <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>ABSINTHE</span>
           <span class="card-tag tag-orange">Launcher · PC Setup · Shaders</span>
@@ -353,7 +353,8 @@
         </div>
       </div>
       <div class="btn-group">
-        <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ ABSINTHE DISCORD (BUILDS &amp; SOURCE) ↗</a>
+        <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ ABSINTHE SOURCE &amp; RELEASES (GTA HUB) ↗</a>
+        <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ ABSINTHE DISCORD ↗</a>
         <a href="./benchmarks.html" class="btn btn-repo">◈ MY BENCHMARKS →</a>
         <a href="./leaderboard.html" class="btn btn-repo">◈ LEADERBOARD →</a>
         <a href="./index.html" class="btn btn-back">← BACK TO HUB</a>
@@ -361,7 +362,11 @@
     </header>
 
     <div class="verify-box" style="border-left-color: var(--gold); margin: 0 0 1rem 0;">
-      <strong style="color: var(--gold);">◈ EARLY TEST BUILDS:</strong> absinthe is my own build and still in early testing (0.0.x). Builds and the source code are shared on the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>, not on GitHub. The built-in updater is off, so you update by unpacking a new zip (see <em>Updates</em> at the bottom). Please report absinthe problems to me, not to VODKA, tequila or larp more better.
+      <strong style="color: var(--gold);">◈ EARLY TEST BUILDS:</strong> absinthe is my own build and still in early testing (0.0.x). Source and releases are on <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/n0ne/absinthe</a>, help and test builds on the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>. Since 0.0.6 the launcher's updater is on and checks the releases page. Please report absinthe problems to me, not to VODKA, tequila or larp more better.
+    </div>
+
+    <div class="verify-box" style="border-left-color: var(--orange); margin: 0 0 1rem 0;">
+      <strong style="color: var(--orange);">◈ 0.0.7 IS OUT (30.12):</strong> absinthe now has <strong>two renderers</strong>. The new <strong>Native</strong> one draws the game with D3D12 directly instead of translating each of its commands, <strong>Classic</strong> is 0.0.6's engine and stays. Pick one under <strong>Settings → Graphics → Renderer</strong>; saves, settings, F9, F10 and the Progress page are the same in both. Native is where most of the work happens now, so try both and keep the one that runs better for you. <strong>Updating from 0.0.6:</strong> the launcher's update should work. If anything goes wrong, download 0.0.7 from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and extract it into a new folder, your saves and settings stay.
     </div>
 
     <!-- QUICK FIXES -->
@@ -378,7 +383,8 @@
           <li><strong>No DLSS / looks like the game's own upscaler:</strong> Keep the <code>dlss</code> and <code>fsr</code> folders next to <code>absinthe.exe</code>. Since 0.0.5 absinthe finds them by itself, also when started without the launcher.</li>
           <li><strong>"Shader replacements: Fix needed" after unpacking a new version:</strong> Start the launcher from the <strong>new</strong> folder. Since 0.0.5 it switches to the <code>absinthe.exe</code> next to it.</li>
           <li><strong>Launcher won't open / WebView2 missing:</strong> Install or repair the Microsoft Edge <strong>WebView2 Evergreen Runtime</strong>. <code>absinthe.exe</code> on the command line works without it.</li>
-          <li><strong>Cache too big:</strong> <strong>Launcher → Folders</strong> shows its size and clears it. The pipeline lists your sessions learned stay, so the next start is still prepared well.</li>
+          <li><strong>Cache too big:</strong> <strong>Launcher → Folders</strong> shows its size and clears it. The pipeline lists your sessions learned stay, so the next start is still prepared well. <strong>Clear cache</strong> also clears Native's prepared shaders.</li>
+          <li><strong>Native runs worse or acts up on your PC:</strong> switch to <strong>Classic</strong> under Settings → Graphics → Renderer (and tell me on the Discord with your specs). Classic is still maintained.</li>
           <li><strong>Something odd after trying a test switch:</strong> Turn the switches under <strong>Advanced → Testing</strong> off again. They are opt-in on purpose.</li>
           <li><strong>PlayStation controller not responding:</strong> Set <strong>Settings → Controls → DualSense Controller → PlayStation input</strong> to <strong>SDL</strong> and restart the game.</li>
           <li><strong>Random hitches:</strong> Start with <code>LARP_LOG_HITCH_DETAIL=1</code> and search the log for <code>hitch: frame interval</code>. Since 0.0.6 it also says which limit held the frame back.</li>
@@ -396,10 +402,11 @@
       </div>
       <div id="about-cnf-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>What it is:</strong> A fork of <strong>VODKA</strong> by skuza (0.0.6 is based on VODKA 0.9.1). VODKA was discontinued on 24.12, so after the holidays absinthe continues on its own, without VODKA as a base, which itself comes from <strong>LARP</strong>, the D3D12 compatibility layer CNF started on top of VIctory. It runs the Xbox Series build of the game on PC from your own copy. No game files are included.</li>
+          <li><strong>What it is:</strong> A fork of <strong>VODKA</strong> by skuza (started from VODKA 0.9.1; 0.0.7's Native renderer starts from tequila 0.8.2, which builds on Hustler by CoinTosser and Darner by TrustNo1). VODKA was discontinued on 24.12, so absinthe now continues on its own, without VODKA as a base. VODKA itself comes from <strong>LARP</strong>, the D3D12 compatibility layer CNF started on top of VIctory. It runs the Xbox Series build of the game on PC from your own copy. No game files are included.</li>
           <li><strong>What's different:</strong> I port selected changes from <strong>tequila</strong> (recompdev) and <strong>larp more better</strong> one by one, plus ideas from VCRR, and test every version with VIrage on my own PC (RTX 3060, 4K, DLSS Quality + Ray Reconstruction). <code>UPSTREAM.md</code> and <code>CREDITS.md</code> in the build name the source of every change.</li>
-          <li><strong>Where it stands:</strong> 0.0.6 has the same average FPS as earlier versions but about <strong>22% better 1% lows</strong> (less stutter), see <a href="./benchmarks.html" class="inline-link">my benchmarks</a>.</li>
-          <li><strong>License:</strong> GPL-3.0-or-later, like VODKA, tequila and larp more better. The source zip is on the Discord next to each build.</li>
+          <li><strong>Where it stands:</strong> in <a href="./benchmarks.html" class="inline-link">my benchmarks</a> (4K, DLSS Quality + RR, VIrage 1.0) 0.0.7 Native runs <strong>10.3 fps</strong> vs. 10.1 for 0.0.6, and the slowest 1% of frames take 113 ms instead of 118. 0.0.7 Classic is within about 1% of 0.0.6.</li>
+          <li><strong>New in 0.0.7:</strong> the Native renderer, one row of graphics presets, absinthe's options in the game's own Settings menu, and fixes from Darner, Suspect, Shiraz, Vodka Continued and LarpCity. Everything is listed in the <a href="https://git.gtahub.st/n0ne/absinthe/src/branch/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="inline-link">changelog</a>, every source is credited in <code>CREDITS.md</code>.</li>
+          <li><strong>License:</strong> GPL-3.0-or-later, like VODKA, tequila and larp more better. The source is on <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/n0ne/absinthe</a>.</li>
         </ul>
       </div>
     </section>
@@ -411,8 +418,8 @@
       </div>
       <div id="headsup-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>System requirements:</strong> Windows 10/11 x64, a CPU with <strong>AVX2</strong> (x86-64-v3), an <strong>NVIDIA GeForce RTX</strong> card with 8 GB+ VRAM and a current driver (the tested setup; AMD RDNA 2+ is experimental), and your own Xbox Series game files (the folder with <code>game_scarlett_master.exe</code>).</li>
-          <li><strong>Only from me:</strong> Get absinthe only from the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a> and check the SHA-256 hash (Step 1). Anything else calling itself absinthe isn't mine.</li>
+          <li><strong>System requirements:</strong> Windows 10/11 x64, a CPU with <strong>AVX2</strong> (x86-64-v3), an <strong>NVIDIA RTX</strong> card (the tested setup) or <strong>AMD Radeon RX 6000+</strong> (experimental), 8 GB+ VRAM and a current driver with D3D12 enhanced barriers, Shader Model 6.6 and Resource Binding Tier 3; ray tracing needs DXR. GPUs without mesh shaders may show missing objects. Plus your own Xbox Series game files, version 1.0.2.1 (the folder with <code>game_scarlett_master.exe</code>).</li>
+          <li><strong>Only from me:</strong> Get absinthe only from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe releases page</a> or the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>, and check the SHA-256 hash (Step 1). Anything else calling itself absinthe isn't mine, and fake "build" copies of other ports are spreading malware right now.</li>
           <li><strong>Folder:</strong> Extract to a writable folder <strong>outside</strong> your game directory (e.g. <code>C:\Games\absinthe</code>), not inside <code>Program Files</code>.</li>
           <li><strong>Linux (experimental):</strong> The build has a <code>linux</code> folder with the scripts from VODKA. Since 0.0.6 they keep saves and cache in <code>absinthe</code> folders.</li>
         </ul>
@@ -434,7 +441,7 @@
         <span class="card-tag tag-external">Part 1 · Download</span>
       </div>
       <ul class="info-list">
-        <li>Get <code>absinthe-win64-&lt;version&gt;.zip</code> and the matching <code>SHA256SUMS-&lt;version&gt;.txt</code> from the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>.</li>
+        <li>Get <code>absinthe-win64.zip</code> and <code>SHA256SUMS.txt</code> from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe releases page</a> (or the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>).</li>
         <li>Check the hash in PowerShell and compare it with the line in the SHA256SUMS file:</li>
       </ul>
       <div class="code-block">
@@ -442,7 +449,7 @@
           <span>POWERSHELL · VERIFY THE DOWNLOAD</span>
           <button type="button" class="btn copy-btn" data-target="cmd-hash">COPY</button>
         </div>
-        <pre id="cmd-hash" class="code-pre"><span class="c-cmd">Get-FileHash</span> -Algorithm SHA256 .\absinthe-win64-0.0.6.zip</pre>
+        <pre id="cmd-hash" class="code-pre"><span class="c-cmd">Get-FileHash</span> -Algorithm SHA256 .\absinthe-win64.zip</pre>
       </div>
       <ul class="info-list">
         <li>Extract the zip to its own folder. The runtimes already come with it (D3D12 Agility SDK, DLSS, FSR, XeSS, Streamline, MFG-Unlocker, SDL3), there's nothing extra to download.</li>
@@ -502,13 +509,13 @@
           <span class="step-num">4</span>
           <div>
             <div class="panel-title">First Launch &amp; Shader Prewarm</div>
-            <div class="panel-desc">Est. time: a few minutes once · Shaders get translated for your PC.</div>
+            <div class="panel-desc">Est. time: a few minutes once · Shaders get prepared for your PC.</div>
           </div>
         </div>
         <span class="card-tag tag-internal">Part 4 · First Run</span>
       </div>
       <ul class="info-list">
-        <li>Press <strong>Play</strong>. The launcher prepares the shaders first, so the first run takes longer. Since 0.0.6 more workers build pipelines while the game waits at its menu (up to 16 with 32 GB of RAM), so a fresh start is quicker.</li>
+        <li>Press <strong>Play</strong>. The first start prepares the shaders first, so it takes longer. On <strong>Native</strong> it prepares the shaders that play really uses (about 950 of them came from our own sessions); if one is still missing, its object, glass or decal shows up a moment later instead of the game stopping. <strong>Settings → Advanced → Shader preparation</strong>: Full (default), Balanced or Fast.</li>
         <li>To prewarm by hand (e.g. after an update), run:</li>
       </ul>
       <div class="code-block">
@@ -539,7 +546,11 @@
         <span class="card-tag tag-external">Part 5 · In-Game</span>
       </div>
       <ul class="info-list">
-        <li><strong>What I play and test with (RTX):</strong> DLSS <strong>Quality</strong> + <strong>Ray Reconstruction</strong>. Add DLSS frame gen 2x + Reflex if you want more smoothness.</li>
+        <li><strong>Renderer:</strong> <strong>Settings → Graphics → Renderer</strong>, Native or Classic. Both use the same saves and settings.</li>
+        <li><strong>Presets (new in 0.0.7):</strong> one row on the Graphics page: <strong>Max FPS</strong>, <strong>Series S</strong>, <strong>Series X</strong>, <strong>PS5 Pro</strong>, <strong>n0ne</strong> (my optimized profile: PS5 Pro detail with Raw reflections and DLSS Quality, turned down only where it costs FPS and isn't seen) and Custom. Each one sets everything. PS5 Pro and n0ne need 12 GB of VRAM. <strong>Recommended settings</strong> picks one for your card (Series S for 8 and 10 GB, n0ne from 12 GB). No preset turns frame generation on.</li>
+        <li><strong>What I play and test with (RTX):</strong> the <strong>n0ne</strong> preset, i.e. DLSS <strong>Quality</strong> + <strong>Ray Reconstruction</strong> with Raw reflections. Add DLSS frame gen 2x + Reflex if you want more smoothness.</li>
+        <li><strong>In the game's own menu:</strong> since 0.0.7 absinthe's options are also under Pause → Settings (under Display, plus a Graphics tab), in both renderers, and they always match F10.</li>
+        <li><strong>Native extras:</strong> Even frame pacing (F10 → Frame pacing, from Darner, off by default) for steadier frames below the frame limit, menus at 60 FPS, mouse-wheel zoom on scopes, and Photo Mode pictures saved next to the F12 screenshots.</li>
         <li><strong>F10 → Graphics:</strong> Since 0.0.6 the main quality settings (ray tracing, global illumination, reflections, mirrors, shadows, fog, water, particles, trees) are on the first page, Low to Ultra, and <strong>Default</strong> gives the game's own value back.</li>
         <li><strong>Picture options:</strong> <strong>16x anisotropic filtering</strong> and <strong>texture sharpness</strong> are on by default. Turning both off gave about 1% more FPS in my test. <strong>Full-detail reflections</strong> and raw reflections for Ray Reconstruction are off by default.</li>
         <li><strong>Advanced → Testing (launcher):</strong> Opt-in switches I'm still benchmarking, e.g. <code>LARP_HEAP_DIRECT</code> (less CPU work per frame, needs Resizable BAR). They apply for one play session.</li>
@@ -589,7 +600,7 @@
       </div>
       <div id="bench-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li>Results from other PCs help a lot. Use <a href="https://github.com/VIrage-bench/VIrage/releases" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> (v0.7.3), run it <strong>3 times in a row</strong>, and send me the run folders plus your settings and specs as a zip on the Discord.</li>
+          <li>Results from other PCs help a lot. Use the launcher's <strong>Benchmark</strong> page (it uses <a href="https://github.com/VIrage-bench/VIrage/releases" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> 1.0.0) or VIrage itself; tell me the version, since 0.7.3 and 1.0 results can't be compared. Run it <strong>3 times in a row</strong>, and send me the run folders plus your settings and specs as a zip on the Discord.</li>
           <li>From the VIrage folder (adjust the paths):</li>
         </ul>
         <div class="code-block">
@@ -651,11 +662,11 @@
       </div>
       <div id="src-vt-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li><strong>absinthe builds &amp; source:</strong> <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>. Every build comes with its SHA256SUMS file and the source zip (GPL-3.0-or-later).</li>
+          <li><strong>absinthe source &amp; releases:</strong> <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/n0ne/absinthe</a> (GPL-3.0-or-later). Every release comes with its SHA256SUMS file. Test builds and help: <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>.</li>
           <li><strong>Upstream:</strong> VODKA (discontinued 24.12) · <a href="https://github.com/recompdev/tequila" target="_blank" rel="noopener noreferrer" class="inline-link">tequila</a> · <a href="https://git.gtahub.st/larp-more-better/larp-more-better" target="_blank" rel="noopener noreferrer" class="inline-link">larp more better</a> · <a href="https://git.larpcity.xyz/larpcity/larp" target="_blank" rel="noopener noreferrer" class="inline-link">CNF / LarpCity</a></li>
         </ul>
         <div class="verify-box">
-          <strong>Check:</strong> You downloaded from the absinthe Discord and the SHA-256 hash matches.
+          <strong>Check:</strong> You downloaded from the absinthe releases page or the Discord, and the SHA-256 hash matches.
         </div>
       </div>
     </section>
@@ -667,13 +678,15 @@
           <span class="step-num">U</span>
           <div>
             <div class="panel-title">Updating absinthe</div>
-            <div class="panel-desc">No auto-updater yet, so a new version is a new folder. Saves and cache stay put.</div>
+            <div class="panel-desc">The launcher updates itself and says when a fresh download is the safer way.</div>
           </div>
         </div>
         <span class="card-tag tag-future">Updates</span>
       </div>
       <ul class="info-list">
-        <li>New builds are posted on the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>. Check the hash, then unpack the new zip into its <strong>own folder</strong> next to the old one.</li>
+        <li><strong>Normal updates:</strong> the launcher checks the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and offers new versions. 0.0.6 → 0.0.7 should work this way; if anything goes wrong, do it by hand (below), your saves and settings stay.</li>
+        <li><strong>Big updates:</strong> since 0.0.7 the launcher tells you when a full download is the safer way. Then it recommends a new folder and opens the download page; "Update anyway" still updates in place.</li>
+        <li><strong>By hand:</strong> download the zip from the releases page, check the hash, then unpack it into its <strong>own folder</strong> next to the old one.</li>
         <li>Start <code>absinthe-launcher.exe</code> from the new folder. It uses the <code>absinthe.exe</code> next to it, and your settings, saves and cache carry over.</li>
         <li><strong>Keep your shader cache.</strong> The first start after an update can take longer while pipelines are prepared again.</li>
         <li>Something broke? Start the launcher from the old folder, it still works.</li>
@@ -684,7 +697,7 @@
       </div>
     </section>
 
-    <div class="footer">provided by n0ne · absinthe guide · checked against absinthe 0.0.6 · <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe discord</a> · <a href="./benchmarks.html" class="inline-link">benchmarks</a></div>
+    <div class="footer">provided by n0ne · absinthe guide · checked against absinthe 0.0.7 · <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe on gta hub</a> · <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe discord</a> · <a href="./benchmarks.html" class="inline-link">benchmarks</a></div>
   </div>
 
   <div id="copy-toast" class="toast">✓ Copied to clipboard</div>

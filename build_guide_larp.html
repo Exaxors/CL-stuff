@@ -345,17 +345,17 @@
     <header class="header">
       <div>
         <h1>n0ne's CYBERLEEK · ABSINTHE BUILD &amp; RUN GUIDE</h1>
-        <div class="sub">MY OWN BUILD · 0.0.7 · NATIVE D3D12 + CLASSIC RENDERER · WINDOWS 10/11 X64 · NVIDIA RTX (AMD EXPERIMENTAL)</div>
+        <div class="sub">MY OWN BUILD · 0.0.8 · NATIVE, VULKAN + CLASSIC RENDERER · WINDOWS 10/11 X64 · NVIDIA RTX (AMD EXPERIMENTAL)</div>
         <div class="badge-row">
           <span class="card-tag tag-internal"><span class="glow-box" aria-hidden="true"></span>ABSINTHE</span>
-          <span class="card-tag tag-orange">Launcher · PC Setup · Shaders</span>
+          <span class="card-tag tag-orange">Launcher · PC recommendations · Shaders</span>
           <span class="card-tag tag-external">DLSS + Ray Reconstruction</span>
         </div>
       </div>
       <div class="btn-group">
         <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ ABSINTHE SOURCE &amp; RELEASES (GTA HUB) ↗</a>
         <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="btn btn-repo">◈ ABSINTHE DISCORD ↗</a>
-        <a href="./benchmarks.html" class="btn btn-repo">◈ MY BENCHMARKS →</a>
+        <!-- hidden for now: <a href="./benchmarks.html" class="btn btn-repo">◈ MY BENCHMARKS →</a> -->
         <a href="./leaderboard.html" class="btn btn-repo">◈ LEADERBOARD →</a>
         <a href="./index.html" class="btn btn-back">← BACK TO HUB</a>
       </div>
@@ -366,7 +366,7 @@
     </div>
 
     <div class="verify-box" style="border-left-color: var(--orange); margin: 0 0 1rem 0;">
-      <strong style="color: var(--orange);">◈ 0.0.7 IS OUT (30.12):</strong> absinthe now has <strong>two renderers</strong>. The new <strong>Native</strong> one draws the game with D3D12 directly instead of translating each of its commands, <strong>Classic</strong> is 0.0.6's engine and stays. Pick one under <strong>Settings → Graphics → Renderer</strong>; saves, settings, F9, F10 and the Progress page are the same in both. Native is where most of the work happens now, so try both and keep the one that runs better for you. <strong>Updating from 0.0.6:</strong> the launcher's update should work. If anything goes wrong, download 0.0.7 from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and extract it into a new folder, your saves and settings stay.
+      <strong style="color: var(--orange);">◈ 0.0.8 IS OUT (31.12):</strong> absinthe now has <strong>three renderers</strong>, in this order: <strong>Native</strong> draws the game with D3D12 directly and is where most of the work happens; the new <strong>Vulkan</strong> one (experimental, meant for AMD cards) is QFV by lewisdoesstuff, so no DLSS, no presets and fewer options yet; <strong>Classic</strong> is the old translation engine, still maintained but it will fall behind over time. Pick one under <strong>Settings → Graphics → Renderer</strong>; saves, settings, F9 and F10 are the same in all three. Also new: a new launcher and F10 look, hotkeys you can change or turn off, and a steadier Native. <strong>AMD players:</strong> please try Vulkan and Native and send me your card, the FPS with each and the log (System → Logs → Save log for sharing). <strong>Updating from 0.0.7:</strong> the launcher's update should work; if anything goes wrong, download 0.0.8 from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> into a new folder, your saves and settings stay. The first start prepares the shaders again, which can take 30 minutes or more.
     </div>
 
     <!-- QUICK FIXES -->
@@ -377,20 +377,23 @@
       </div>
       <div id="quick-fixes-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>First thing to try:</strong> Open the <strong>PC Setup</strong> page in <code>absinthe-launcher.exe</code> and press <strong>Apply all recommended</strong>. It checks the NVIDIA shader-heap profile, pagefile, GPU scheduling, driver version, overlays, RAM / disk space, game files and dual-GPU selection.</li>
+          <li><strong>First thing to try:</strong> In <code>absinthe-launcher.exe</code> open <strong>System → Health → PC recommendations</strong> and press <strong>Apply all recommended</strong>. It checks the page file, GPU selection, driver, NVIDIA shader cache profile, GPU scheduling, game files, controller remappers, overlays, RAM, disk space and VRAM settings. Page file and GPU scheduling need admin approval and a restart.</li>
           <li><strong>Long first start / stutter after an update:</strong> Normal while shaders and pipelines are prepared. Keep your shader cache when updating. Prepare Shaders also builds the pipelines your earlier sessions recorded, so later starts are fast again.</li>
-          <li><strong>GPU device removed / crashes on load:</strong> Usually the NVIDIA shader heap. Re-run <strong>Apply all recommended</strong> on the PC Setup page and update your driver.</li>
+          <li><strong>GPU device removed / crashes on load:</strong> Usually the NVIDIA shader heap. Re-run <strong>Apply all recommended</strong> in PC recommendations (System → Health) and update your driver.</li>
           <li><strong>No DLSS / looks like the game's own upscaler:</strong> Keep the <code>dlss</code> and <code>fsr</code> folders next to <code>absinthe.exe</code>. Since 0.0.5 absinthe finds them by itself, also when started without the launcher.</li>
           <li><strong>"Shader replacements: Fix needed" after unpacking a new version:</strong> Start the launcher from the <strong>new</strong> folder. Since 0.0.5 it switches to the <code>absinthe.exe</code> next to it.</li>
           <li><strong>Launcher won't open / WebView2 missing:</strong> Install or repair the Microsoft Edge <strong>WebView2 Evergreen Runtime</strong>. <code>absinthe.exe</code> on the command line works without it.</li>
           <li><strong>Cache too big:</strong> <strong>Launcher → Folders</strong> shows its size and clears it. The pipeline lists your sessions learned stay, so the next start is still prepared well. <strong>Clear cache</strong> also clears Native's prepared shaders.</li>
-          <li><strong>Native runs worse or acts up on your PC:</strong> switch to <strong>Classic</strong> under Settings → Graphics → Renderer (and tell me on the Discord with your specs). Classic is still maintained.</li>
+          <li><strong>Native runs worse or acts up on your PC:</strong> switch to <strong>Vulkan</strong> (AMD) or <strong>Classic</strong> under Settings → Graphics → Renderer, and tell me on the Discord with your specs.</li>
+          <li><strong>Long freezes on NVIDIA:</strong> in the launcher's settings, search "NVIDIA" and press <strong>Apply NV Profile</strong>.</li>
+          <li><strong>Lights glow red with Ray Reconstruction:</strong> happens on some PCs. Try F10 → RR Preset → Auto, or turn Ray Reconstruction off.</li>
+          <li><strong>Long first start after updating to 0.0.8:</strong> normal, the shaders get prepared again (Native now prepares all 84,000 of the game's graphics shaders before play, so the first hour doesn't stutter). It can take 30 minutes or more on slower PCs.</li>
           <li><strong>Something odd after trying a test switch:</strong> Turn the switches under <strong>Advanced → Testing</strong> off again. They are opt-in on purpose.</li>
           <li><strong>PlayStation controller not responding:</strong> Set <strong>Settings → Controls → DualSense Controller → PlayStation input</strong> to <strong>SDL</strong> and restart the game.</li>
           <li><strong>Random hitches:</strong> Start with <code>LARP_LOG_HITCH_DETAIL=1</code> and search the log for <code>hitch: frame interval</code>. Since 0.0.6 it also says which limit held the frame back.</li>
           <li><strong>Not sure where your data / cache lives:</strong> Run <code>.\absinthe.exe config</code>, it prints the active paths.</li>
-          <li><strong>On an AMD card:</strong> Radeon RDNA 2+ is experimental, like in VODKA. Use FSR, leave frame generation off at first, and expect missing objects on GPUs without mesh shaders.</li>
-          <li><strong>Reporting an issue:</strong> Post your GPU, driver, CPU, RAM and the absinthe version on the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>. A log zip helps a lot.</li>
+          <li><strong>On an AMD card:</strong> Radeon RX 6000+ (RDNA 2+) is experimental and can crash, miss textures or not start. Try the new <strong>Vulkan</strong> renderer and Native, start with FSR and frame generation off, and expect missing objects on cards without mesh shaders. Your results help a lot.</li>
+          <li><strong>Reporting an issue:</strong> Post your GPU, driver, CPU, RAM, the absinthe version and the renderer on the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>, with the log from <strong>System → Logs → Save log for sharing</strong> (it leaves out your Windows and PC name, e-mail, network addresses and folders).</li>
         </ul>
       </div>
     </section>
@@ -402,10 +405,10 @@
       </div>
       <div id="about-cnf-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>What it is:</strong> A fork of <strong>VODKA</strong> by skuza (started from VODKA 0.9.1; 0.0.7's Native renderer starts from tequila 0.8.2, which builds on Hustler by CoinTosser and Darner by TrustNo1). VODKA was discontinued on 24.12, so absinthe now continues on its own, without VODKA as a base. VODKA itself comes from <strong>LARP</strong>, the D3D12 compatibility layer CNF started on top of VIctory. It runs the Xbox Series build of the game on PC from your own copy. No game files are included.</li>
+          <li><strong>What it is:</strong> A fork of <strong>VODKA</strong> by skuza (now on VODKA's final 0.9.2). Its Native renderer started from tequila (which builds on Hustler by CoinTosser and Darner by TrustNo1) and has everything tequila 1.0.0 has for the engine as of 0.0.8; the Vulkan renderer is QFV by lewisdoesstuff. VODKA was discontinued on 24.12, so absinthe now continues on its own, without VODKA as a base. VODKA itself comes from <strong>LARP</strong>, the D3D12 compatibility layer CNF started on top of VIctory. It runs the Xbox Series build of the game on PC from your own copy. No game files are included.</li>
           <li><strong>What's different:</strong> I port selected changes from <strong>tequila</strong> (recompdev) and <strong>larp more better</strong> one by one, plus ideas from VCRR, and test every version with VIrage on my own PC (RTX 3060, 4K, DLSS Quality + Ray Reconstruction). <code>UPSTREAM.md</code> and <code>CREDITS.md</code> in the build name the source of every change.</li>
-          <li><strong>Where it stands:</strong> in <a href="./benchmarks.html" class="inline-link">my benchmarks</a> (4K, DLSS Quality + RR, VIrage 1.0) 0.0.7 Native runs <strong>10.3 fps</strong> vs. 10.1 for 0.0.6, and the slowest 1% of frames take 113 ms instead of 118. 0.0.7 Classic is within about 1% of 0.0.6.</li>
-          <li><strong>New in 0.0.7:</strong> the Native renderer, one row of graphics presets, absinthe's options in the game's own Settings menu, and fixes from Darner, Suspect, Shiraz, Vodka Continued and LarpCity. Everything is listed in the <a href="https://git.gtahub.st/n0ne/absinthe/src/branch/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="inline-link">changelog</a>, every source is credited in <code>CREDITS.md</code>.</li>
+          <li><strong>Where it stands:</strong> in my benchmarks (4K, DLSS Quality + RR, VIrage 1.0) 0.0.7 Native ran <strong>10.3 fps</strong> vs. 10.1 for 0.0.6, with the slowest 1% of frames at 113 ms instead of 118. There's no VIrage run of 0.0.8 yet; on an RTX 3060, Ray Reconstruction is about 9% faster in 0.0.8 (model F instead of E).</li>
+          <li><strong>New in 0.0.8:</strong> the Vulkan renderer, a new launcher (sidebar with search, a one-page Progress view) and F10 look, hotkeys you can change or turn off (F3 is free for other mods), one Exit Game button in Native, debug logs you can turn off, fewer freezes and no more black roads on 8 GB cards in fast drives. Everything is in the <a href="https://git.gtahub.st/n0ne/absinthe/src/branch/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="inline-link">changelog</a>, every source is credited in <code>CREDITS.md</code>.</li>
           <li><strong>License:</strong> GPL-3.0-or-later, like VODKA, tequila and larp more better. The source is on <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/n0ne/absinthe</a>.</li>
         </ul>
       </div>
@@ -418,7 +421,7 @@
       </div>
       <div id="headsup-body" class="collapsible-body">
         <ul class="info-list">
-          <li><strong>System requirements:</strong> Windows 10/11 x64, a CPU with <strong>AVX2</strong> (x86-64-v3), an <strong>NVIDIA RTX</strong> card (the tested setup) or <strong>AMD Radeon RX 6000+</strong> (experimental), 8 GB+ VRAM and a current driver with D3D12 enhanced barriers, Shader Model 6.6 and Resource Binding Tier 3; ray tracing needs DXR. GPUs without mesh shaders may show missing objects. Plus your own Xbox Series game files, version 1.0.2.1 (the folder with <code>game_scarlett_master.exe</code>).</li>
+          <li><strong>System requirements:</strong> Windows 10/11 x64, a CPU with <strong>AVX2</strong> (x86-64-v3), an <strong>NVIDIA RTX</strong> card (the tested setup) or <strong>AMD Radeon RX 6000+</strong> (RDNA 2+, experimental, try the Vulkan renderer), 8 GB+ VRAM and a current driver with D3D12 enhanced barriers, Shader Model 6.6 and Resource Binding Tier 3; ray tracing needs DXR. GPUs without mesh shaders may show missing objects. Plus your own Xbox Series game files, version 1.0.2.1 (the folder with <code>game_scarlett_master.exe</code>).</li>
           <li><strong>Only from me:</strong> Get absinthe only from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe releases page</a> or the <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe Discord</a>, and check the SHA-256 hash (Step 1). Anything else calling itself absinthe isn't mine, and fake "build" copies of other ports are spreading malware right now.</li>
           <li><strong>Folder:</strong> Extract to a writable folder <strong>outside</strong> your game directory (e.g. <code>C:\Games\absinthe</code>), not inside <code>Program Files</code>.</li>
           <li><strong>Linux (experimental):</strong> The build has a <code>linux</code> folder with the scripts from VODKA. Since 0.0.6 they keep saves and cache in <code>absinthe</code> folders.</li>
@@ -487,18 +490,18 @@
         <div class="step-left">
           <span class="step-num">3</span>
           <div>
-            <div class="panel-title">Run PC Setup &amp; Apply Recommended Fixes</div>
+            <div class="panel-title">Run PC Recommendations &amp; Apply Recommended Fixes</div>
             <div class="panel-desc">Est. time: ~1 min · Sets the NVIDIA shader heap for you.</div>
           </div>
         </div>
-        <span class="card-tag tag-future">Part 3 · PC Setup</span>
+        <span class="card-tag tag-future">Part 3 · PC recommendations</span>
       </div>
       <ul class="info-list">
-        <li>Open <strong>PC Setup</strong> and press <strong>Apply all recommended</strong>. It sets the NVIDIA shader-heap profile (prevents "GPU device removed") and fixes or flags pagefile, GPU scheduling, outdated drivers, overlays, controller remappers, low RAM / disk and the wrong GPU on dual-GPU laptops. Pagefile and GPU scheduling ask for admin approval and a <strong>restart</strong>.</li>
+        <li>Open <strong>System → Health → PC recommendations</strong> and press <strong>Apply all recommended</strong>. It sets the NVIDIA shader cache profile (prevents "GPU device removed" and long freezes), checks the page file, GPU scheduling, driver, overlays, RAM, disk space and VRAM settings, and applies the eligible fixes together. Page file and GPU scheduling changes need admin approval and a restart.</li>
         <li>Close overlays and controller remappers it flags (Steam overlay, DS4Windows etc.).</li>
       </ul>
       <div class="verify-box">
-        <strong>Check:</strong> PC Setup shows no remaining red items.
+        <strong>Check:</strong> PC recommendations shows no remaining red items.
       </div>
     </article>
 
@@ -546,15 +549,16 @@
         <span class="card-tag tag-external">Part 5 · In-Game</span>
       </div>
       <ul class="info-list">
-        <li><strong>Renderer:</strong> <strong>Settings → Graphics → Renderer</strong>, Native or Classic. Both use the same saves and settings.</li>
-        <li><strong>Presets (new in 0.0.7):</strong> one row on the Graphics page: <strong>Max FPS</strong>, <strong>Series S</strong>, <strong>Series X</strong>, <strong>PS5 Pro</strong>, <strong>n0ne</strong> (my optimized profile: PS5 Pro detail with Raw reflections and DLSS Quality, turned down only where it costs FPS and isn't seen) and Custom. Each one sets everything. PS5 Pro and n0ne need 12 GB of VRAM. <strong>Recommended settings</strong> picks one for your card (Series S for 8 and 10 GB, n0ne from 12 GB). No preset turns frame generation on.</li>
+        <li><strong>Renderer:</strong> <strong>Settings → Graphics → Renderer</strong>: Native (best on NVIDIA), Vulkan (experimental, for AMD, no DLSS or presets yet, its shaders get built once, about 8 minutes) or Classic. All three use the same saves and settings.</li>
+        <li><strong>Presets:</strong> one row on the Graphics page: <strong>Max FPS</strong>, <strong>Series S</strong>, <strong>Series X</strong>, <strong>PS5 Pro</strong>, <strong>n0ne</strong> (my optimized profile: PS5 Pro detail with Raw reflections and DLSS Quality, turned down only where it costs FPS and isn't seen) and Custom. Each one sets everything. PS5 Pro and n0ne need 12 GB of VRAM. <strong>Recommended settings</strong> picks one for your card (Series S for 8 and 10 GB, n0ne from 12 GB). No preset turns frame generation on.</li>
         <li><strong>What I play and test with (RTX):</strong> the <strong>n0ne</strong> preset, i.e. DLSS <strong>Quality</strong> + <strong>Ray Reconstruction</strong> with Raw reflections. Add DLSS frame gen 2x + Reflex if you want more smoothness.</li>
         <li><strong>In the game's own menu:</strong> since 0.0.7 absinthe's options are also under Pause → Settings (under Display, plus a Graphics tab), in both renderers, and they always match F10.</li>
         <li><strong>Native extras:</strong> Even frame pacing (F10 → Frame pacing, from Darner, off by default) for steadier frames below the frame limit, menus at 60 FPS, mouse-wheel zoom on scopes, and Photo Mode pictures saved next to the F12 screenshots.</li>
         <li><strong>F10 → Graphics:</strong> Since 0.0.6 the main quality settings (ray tracing, global illumination, reflections, mirrors, shadows, fog, water, particles, trees) are on the first page, Low to Ultra, and <strong>Default</strong> gives the game's own value back.</li>
         <li><strong>Picture options:</strong> <strong>16x anisotropic filtering</strong> and <strong>texture sharpness</strong> are on by default. Turning both off gave about 1% more FPS in my test. <strong>Full-detail reflections</strong> and raw reflections for Ray Reconstruction are off by default.</li>
         <li><strong>Advanced → Testing (launcher):</strong> Opt-in switches I'm still benchmarking, e.g. <code>LARP_HEAP_DIRECT</code> (less CPU work per frame, needs Resizable BAR). They apply for one play session.</li>
-        <li><strong>F9:</strong> Performance HUD (FPS, frame time, memory, actual render / output size).</li>
+        <li><strong>Keys:</strong> F7 first person and back, F9 performance overlay (small, full, off; the full panel shows every CPU thread, the card's temperature and power, VRAM, frame times and the running preset), F10 settings, F12 screenshot. Change or turn off hotkeys at the top of <strong>F10 → Key bindings</strong> (Enter = another key, Delete = none). F3 only switches Neural Rendering once you turned it on.</li>
+        <li><strong>Themes:</strong> seven of them (Absinthe, Vodka, Obsidian, Louche, Macca, n0ne, Leonida) for the launcher, F9 and F10.</li>
         <li><strong>F5</strong> force on-foot · <strong>F6</strong> cursor lock / unlock · <strong>F7</strong> first-person view · <strong>F8</strong> vehicle camera auto-center · <strong>[ / ]</strong> live aim sensitivity.</li>
         <li><strong>Keyboard &amp; mouse:</strong> 1:1 raw mouse aim, keybinds under <strong>Settings → Controls</strong> or in <code>bindings.ini</code> (reloads live). Xbox and PlayStation pads both work.</li>
       </ul>
@@ -600,7 +604,7 @@
       </div>
       <div id="bench-body" class="collapsible-body hidden">
         <ul class="info-list">
-          <li>Results from other PCs help a lot. Use the launcher's <strong>Benchmark</strong> page (it uses <a href="https://github.com/VIrage-bench/VIrage/releases" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> 1.0.0) or VIrage itself; tell me the version, since 0.7.3 and 1.0 results can't be compared. Run it <strong>3 times in a row</strong>, and send me the run folders plus your settings and specs as a zip on the Discord.</li>
+          <li>Results from other PCs help a lot. Use the launcher's <strong>Benchmark</strong> page (since 0.0.8 it uses <a href="https://github.com/VIrage-bench/VIrage/releases" target="_blank" rel="noopener noreferrer" class="inline-link">VIrage</a> 1.1.1) or VIrage itself; tell me the version, since results of different VIrage versions can't be compared. Run it <strong>3 times in a row</strong>, and send me the run folders plus your settings and specs as a zip on the Discord.</li>
           <li>From the VIrage folder (adjust the paths):</li>
         </ul>
         <div class="code-block">
@@ -684,7 +688,7 @@
         <span class="card-tag tag-future">Updates</span>
       </div>
       <ul class="info-list">
-        <li><strong>Normal updates:</strong> the launcher checks the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and offers new versions. 0.0.6 → 0.0.7 should work this way; if anything goes wrong, do it by hand (below), your saves and settings stay.</li>
+        <li><strong>Normal updates:</strong> the launcher checks the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and offers new versions. 0.0.7 → 0.0.8 should work this way; if anything goes wrong, do it by hand (below), your saves and settings stay.</li>
         <li><strong>Big updates:</strong> since 0.0.7 the launcher tells you when a full download is the safer way. Then it recommends a new folder and opens the download page; "Update anyway" still updates in place.</li>
         <li><strong>By hand:</strong> download the zip from the releases page, check the hash, then unpack it into its <strong>own folder</strong> next to the old one.</li>
         <li>Start <code>absinthe-launcher.exe</code> from the new folder. It uses the <code>absinthe.exe</code> next to it, and your settings, saves and cache carry over.</li>
@@ -697,7 +701,7 @@
       </div>
     </section>
 
-    <div class="footer">provided by n0ne · absinthe guide · checked against absinthe 0.0.7 · <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe on gta hub</a> · <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe discord</a> · <a href="./benchmarks.html" class="inline-link">benchmarks</a></div>
+    <div class="footer">provided by n0ne · absinthe guide · checked against absinthe 0.0.8 · <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe on gta hub</a> · <a href="https://discord.gg/jHu2KURh3" target="_blank" rel="noopener noreferrer" class="inline-link">absinthe discord</a> <!-- · <a href="./benchmarks.html" class="inline-link">benchmarks</a> --></div>
   </div>
 
   <div id="copy-toast" class="toast">✓ Copied to clipboard</div>

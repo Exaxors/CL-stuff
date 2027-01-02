@@ -398,7 +398,7 @@
         <div class="sub">SUBJECTIVE RANKING · NO BOTS, NO AUTO-FETCHING · JUST MY OWN TESTS</div>
       </div>
       <div class="btn-group">
-        <a href="./benchmarks.html" class="btn">BENCHMARKS →</a>
+        <!-- hidden for now: <a href="./benchmarks.html" class="btn">BENCHMARKS →</a> -->
         <a href="./index.html" class="btn">← BACK TO HUB</a>
       </div>
     </header>
@@ -414,15 +414,17 @@
         <div>
           <strong>My Rig:</strong> AMD Ryzen 9 5900X · MSI MPG X570 GAMING PLUS · NVIDIA GeForce RTX 3060 12GB · 32GB DDR4-3200 · Samsung 970 EVO Plus 1TB NVMe + Samsung 850 EVO 1TB SATA
         </div>
-        <div class="update-date">LATEST UPDATE: 31.12.2026 · 16:35 UTC</div>
+        <div class="update-date">LATEST UPDATE: 02.01.2027 · 10:25 UTC</div>
       </div>
     </div>
 
+    <!-- hidden for now
     <a href="./benchmarks.html" class="bm-strip">
       <span class="bm-strip-tag">NEW</span>
       <span><b>My Benchmarks:</b> absinthe 0.0.7: the new Native renderer is the fastest and steadiest · DLSS Quality + RR · VIrage 1.0.0</span>
       <span class="bm-strip-go">10.3 vs. 10.1 fps, 113 vs. 118 ms p99 at 4K →</span>
     </a>
+    -->
 
     <!-- PLAYABLE SECTION -->
     <div class="section-label">
@@ -433,12 +435,38 @@
     </div>
     <div class="leaderboard-list">
 
-      <!-- 1. tequila/larp (fork of vodka) -->
+      <!-- 1. absinthe (MY OWN) -->
       <div class="lb-card playable">
         <div class="lb-header">
           <div class="lb-title-row">
             <span class="lb-rank">#1</span>
-            <span class="lb-title"><a href="https://github.com/recompdev/tequila/releases/latest" target="_blank">tequila (v0.8.2)</a></span>
+            <span class="lb-title"><a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer">absinthe (v0.0.8) · MY OWN</a></span>
+          </div>
+          <div class="tag-row">
+            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
+            <span class="card-tag tag-status">PLAYABLE · MY OWN BUILD</span>
+            <span class="card-tag tag-status">NATIVE RENDERER</span>
+            <span class="card-tag tag-guide">BUILD GUIDE</span>
+          </div>
+        </div>
+        <div class="lb-desc">
+          My own build, started as a VODKA fork with parts from larp more better, tequila and VCRR. With VODKA discontinued, absinthe now goes on its own way and keeps adding the best parts of the other builds. Since <strong>0.0.8</strong> (31.12) it has three renderers: <strong>Native</strong> draws the game with D3D12 directly (it started from tequila, which builds on Hustler and Darner, and now has everything tequila 1.0.0 has for the engine), the new <strong>Vulkan</strong> one (experimental, meant for AMD cards) is QFV by lewisdoesstuff, and <strong>Classic</strong> is the old translation engine; you pick one under Settings → Graphics → Renderer. 0.0.8 also brings a new launcher and F10 look, hotkeys you can change or turn off, about 9% faster Ray Reconstruction on RTX 20 / 30 cards, all of the game's shaders prepared before play in Native, and no more black roads on 8 GB cards in fast drives. In my benchmark at 4K with DLSS Quality + ray reconstruction, 0.0.7 Native beat 0.0.6 with 10.3 vs. 10.1 fps and a 113 vs. 118 ms p99; 0.0.8 hasn't been benchmarked yet. It's my own build, so take my ranking with a grain of salt. Source and releases on <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/n0ne/absinthe</a>.
+        </div>
+        <div class="lb-notes" style="border-left: 2px solid var(--gold); padding-left: 0.6rem;">
+          <em>AMD players:</em> please try Vulkan and Native and send me your card, the FPS with each and the log (System → Logs → Save log for sharing). <em>Updating from 0.0.7:</em> the launcher's update should work, the first start prepares the shaders again (30 minutes or more). If anything goes wrong, download 0.0.8 from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and extract it into a new folder, your saves and settings stay. Native is where most of the work happens now; Classic is still maintained but will fall behind over time.
+        </div>
+        <div class="lb-actions">
+          <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="btn" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
+          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">absinthe GUIDE →</a>
+          <!-- hidden for now: <a href="./benchmarks.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">BENCHMARKS →</a> -->
+        </div>
+      </div>
+      <!-- 2. tequila/larp (fork of vodka) -->
+      <div class="lb-card playable">
+        <div class="lb-header">
+          <div class="lb-title-row">
+            <span class="lb-rank">#2</span>
+            <span class="lb-title"><a href="https://github.com/recompdev/tequila/releases/latest" target="_blank">tequila (v2.0.0)</a></span>
           </div>
           <div class="tag-row">
             <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
@@ -449,7 +477,7 @@
           </div>
         </div>
         <div class="lb-desc">
-          Another fork of vodka (by recompdev) with its own launcher, pulling in fixes from larp more better and others. Since 0.8 it also has an experimental <strong>native renderer</strong> (based on Hustler / Darner) next to the classic vodka engine, which falls back to classic by itself if native can't start. Users report it as the fastest right now, but with more stutters. 0.8.2 added a Mod Manager, XeSS frame gen and faster startup. #1 on my rig in my older runs, basically tied with my own absinthe but with weaker 1% lows. Those runs didn't have DLSS active, so it's off the benchmark page until it's re-run with real DLSS.
+          Another fork of vodka (by recompdev) with its own launcher, pulling in fixes from larp more better and others. Since 0.8 it has a <strong>native renderer</strong> (based on Hustler / Darner). Users report it as the fastest right now, but with more stutters. <strong>2.0.0</strong> (02.01) runs Native only (Classic lives on as <code>2.0.0-legacy</code>) and brings a new launcher look, a VIrage benchmark button, a Pre-build Cache for the Fast-Stream Cache (now LZ4, about 90 GB instead of 190 GB), "Tune my PC" in F10, a free-camera photo mode, a Mod Tool and lots of DualSense extras. The shaders get prepared once more after updating. It was #1 on my rig in my older runs, basically tied with my own absinthe but with weaker 1% lows. Those runs didn't have DLSS active, so they don't count until it's re-run with real DLSS.
         </div>
         <div class="lb-notes" style="border-left: 2px solid var(--gold); padding-left: 0.6rem;">
           <em>Heads up (29.12):</em> tequila got taken off the PortWatch VI leaderboard. PortWatch hasn't said publicly why. It came right after tequila hit #1, while a tequila memecoin was being promoted with that ranking, and the Suspect dev asked PortWatch's admin to check for pushed votes. The tequila and Suspect devs are now arguing about it in public. What it's <strong>not</strong> about is the code: the official repo <code>recompdev/tequila</code> on GitHub is open source (GPL-3.0) and fine. What <em>is</em> dangerous are fake copies: never grab a "build-tequila" <code>.7z</code> or any tequila download that isn't from the official releases page.
@@ -457,32 +485,6 @@
         <div class="lb-actions">
           <a href="https://github.com/recompdev/tequila" class="btn" target="_blank" style="border-color: var(--cyan); color: var(--cyan);">GITHUB ↗</a>
           <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">larp GUIDE →</a>
-        </div>
-      </div>
-      <!-- 2. absinthe (MY OWN) -->
-      <div class="lb-card playable">
-        <div class="lb-header">
-          <div class="lb-title-row">
-            <span class="lb-rank">#2</span>
-            <span class="lb-title"><a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer">absinthe (v0.0.7) · MY OWN</a></span>
-          </div>
-          <div class="tag-row">
-            <span class="card-tag tag-nvidia">NVIDIA LEANING</span>
-            <span class="card-tag tag-status">PLAYABLE · MY OWN BUILD</span>
-            <span class="card-tag tag-status">NATIVE RENDERER</span>
-            <span class="card-tag tag-guide">BUILD GUIDE</span>
-          </div>
-        </div>
-        <div class="lb-desc">
-          My own build, started as a VODKA fork with parts from larp more better, tequila and VCRR. With VODKA discontinued, absinthe now goes on its own way and keeps adding the best parts of the other builds. <strong>0.0.7</strong> (30.12) brings two renderers: the new <strong>Native</strong> one draws the game with D3D12 directly (it starts from tequila 0.8.2, which builds on Hustler and Darner), and <strong>Classic</strong> is 0.0.6's translation engine; you pick one under Settings → Graphics → Renderer. Also new: one row of presets (Max FPS, Series S, Series X, PS5 Pro, n0ne, Custom), absinthe's options in the game's own Settings menu, and fixes from Darner, Suspect, Shiraz, Vodka Continued and LarpCity. In my <a href="./benchmarks.html" class="inline-link">benchmark</a> at 4K with DLSS Quality + ray reconstruction, Native beats 0.0.6 with 10.3 vs. 10.1 fps and a 113 vs. 118 ms p99. It's my own build, so take my ranking with a grain of salt. Source and releases on <a href="https://git.gtahub.st/n0ne/absinthe" target="_blank" rel="noopener noreferrer" class="inline-link">git.gtahub.st/n0ne/absinthe</a>.
-        </div>
-        <div class="lb-notes" style="border-left: 2px solid var(--gold); padding-left: 0.6rem;">
-          <em>Updating from 0.0.6:</em> the launcher's update should work. If anything goes wrong, download 0.0.7 from the <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="inline-link">releases page</a> and extract it into a new folder, your saves and settings stay. Native is where most of the work happens now; Classic is still maintained, so try both and keep the one that runs better for you.
-        </div>
-        <div class="lb-actions">
-          <a href="https://git.gtahub.st/n0ne/absinthe/releases" target="_blank" rel="noopener noreferrer" class="btn" style="border-color: var(--cyan); color: var(--cyan);">RELEASES ↗</a>
-          <a href="./build_guide_larp.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">absinthe GUIDE →</a>
-          <a href="./benchmarks.html" class="btn" style="border-color: var(--cyan); color: var(--cyan);">BENCHMARKS →</a>
         </div>
       </div>
       <!-- 3. larp more better -->
